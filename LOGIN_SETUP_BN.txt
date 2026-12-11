@@ -1,0 +1,36 @@
+MY DIGITAL FOOTPRINT — LOGIN & SIGN UP SETUP
+============================================
+
+WHAT WAS ADDED
+- Supabase email/password Sign Up and Login.
+- Account panel with the user's own profile name.
+- Profile creation and update through public.profiles.
+- The existing website design, travel content, and images are retained.
+
+IMPORTANT SECURITY NOTE
+- The Supabase anon/public key belongs in the browser and is intended for public client use.
+- NEVER paste a service_role key, secret key, database password, or personal password into a website file or chat.
+- RLS policies protect profile rows. This login feature does not make all public travel pages private; only profile operations use the profiles table.
+
+ONE REQUIRED SETUP STEP
+1. Open supabase-config.js in a text editor.
+2. Replace PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE with the anon/public key shown in Supabase Project Settings → API Keys (or the publishable key if your dashboard shows that format). The Project URL is already filled in.
+3. Save the file. Do not change anything else in that file.
+
+EXPECTED PROFILE TABLE
+The auth code expects public.profiles to contain these columns:
+- id (uuid, references auth.users.id, default auth.uid())
+- full_name (text)
+- email (text)
+The created_at column may keep its existing default. Other optional columns are left untouched.
+
+EXPECTED RLS POLICIES (authenticated role)
+SELECT: USING (auth.uid() = id)
+INSERT: WITH CHECK (auth.uid() = id)
+UPDATE: USING (auth.uid() = id) WITH CHECK (auth.uid() = id)
+
+EMAIL CONFIRMATION
+If Supabase email confirmation is enabled, a new user must confirm their email before logging in. The website will show a message asking them to check their inbox.
+
+DEPLOYMENT
+Upload the full extracted project folder to the same GitHub repository / hosting location, preserving the folders and image files. Make sure supabase-config.js and auth.js are uploaded alongside index.html, app.js, styles.css, data.js, image_slot.js, data/, img/, and icons/.

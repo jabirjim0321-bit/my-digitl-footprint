@@ -20,6 +20,7 @@
     </a>
     <nav class="nav-links" id="navLinks"></nav>
     <div class="nav-r">
+      <button class="auth-open-btn" id="authOpenBtn" type="button">Log in</button>
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="en" class="on">EN</button><button data-lang="bn">বাং</button>
       </div>
@@ -74,7 +75,7 @@
     </div>
     <div class="reveal">
       <div class="eyebrow" data-i18n="introEy"></div>
-      <h2 class="intro-name">Muhtasim</h2>
+      <h2 class="intro-name">Tahsin <em>Ahmed</em></h2>
       <div class="intro-role" data-i18n="introRole"></div>
       <p class="intro-bio" data-i18n="introBio"></p>
       <div class="intro-cols">
@@ -228,12 +229,12 @@
       <div class="glass about-p reveal">
         <div class="portrait" style="aspect-ratio:4/5;position:relative"><image-slot id="mdf-about" shape="rect" placeholder="Drop a portrait here" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
         <div>
-          <h3>Jabir Jim</h3>
+          <h3>Tahsin Ahmed</h3>
           <div class="intro-role" style="margin-top:8px" data-i18n="introRole"></div>
           <div class="kv">
             <div><span>Based in</span><b>Dhaka, Bangladesh</b></div>
-            <div><span>Email</span><b>jabirjim0328@gmail.com</b></div>
-            <div><span>Phone</span><b>+880 1767 328706</b></div>
+            <div><span>Email</span><b>hello@mdf.com.bd</b></div>
+            <div><span>Phone</span><b>+880 1700 000000</b></div>
           </div>
           <div class="mini-soc" id="miniSoc1"></div>
         </div>
@@ -272,10 +273,10 @@
       <div class="eyebrow" data-i18n="cEy"></div>
       <h2 class="h2" data-i18n-html="cH"></h2>
       <p class="lede" data-i18n="cL"></p>
-      <p class="big"><a href="jabirjim0328@gmail.com">jabirjim0328@gmail.com</a></p>
+      <p class="big"><a href="mailto:hello@mdf.com.bd">hello@mdf.com.bd</a></p>
       <div class="cinfo">
         <div><span class="ic"><i class="ico" style="--i:url(icons/map-pin.svg)"></i></span><div><small>LOCATION</small>Dhaka, Bangladesh</div></div>
-        <div><span class="ic"><i class="ico" style="--i:url(icons/phone.svg)"></i></span><div><small>PHONE</small>+880 1767 3287006</div></div>
+        <div><span class="ic"><i class="ico" style="--i:url(icons/phone.svg)"></i></span><div><small>PHONE</small>+880 1700 000000</div></div>
       </div>
       <div class="mini-soc" id="miniSoc2"></div>
     </div>
@@ -316,9 +317,47 @@
 <div class="toast glass" id="toast"></div>
 <button class="totop glass" id="totop" aria-label="Back to top">↑</button>
 
+<!-- Supabase authentication -->
+<div class="auth-modal" id="authModal" aria-hidden="true">
+  <section class="auth-card glass" role="dialog" aria-modal="true" aria-labelledby="mdfAuthTitle">
+    <button class="auth-close" id="authCloseBtn" type="button" aria-label="Close">×</button>
+    <div class="auth-brand"><span class="mark">M<b>d</b>F</span><div><strong>MY DIGITAL FOOTPRINT</strong><small>YOUR PERSONAL SPACE</small></div></div>
+    <div id="mdfFormsPanel">
+      <div class="auth-heading"><h2 id="mdfAuthTitle">Welcome</h2><p>Sign in or create your personal account.</p></div>
+      <div class="auth-tabs"><button id="mdfLoginTab" class="active" type="button">Log in</button><button id="mdfSignupTab" type="button">Create account</button></div>
+      <form id="mdfLoginForm" class="auth-form">
+        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+        <button class="btn btn-pri auth-submit" type="submit">Log in <span>→</span></button>
+      </form>
+      <form id="mdfSignupForm" class="auth-form" hidden>
+        <label>Full name<input name="full_name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required></label>
+        <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" placeholder="Re-enter your password" minlength="6" required></label>
+        <button class="btn btn-pri auth-submit" type="submit">Create account <span>→</span></button>
+      </form>
+      <p class="auth-privacy">Your profile is protected by Supabase Row Level Security.</p>
+    </div>
+    <div id="mdfAccountPanel" hidden>
+      <div class="auth-heading"><h2>My Account</h2><p id="mdfAccountEmail"></p></div>
+      <div class="auth-user"><span class="auth-avatar">M</span><strong id="mdfAccountName">Account</strong></div>
+      <form id="mdfProfileForm" class="auth-form">
+        <label>Full name<input id="mdfProfileName" name="full_name" type="text" maxlength="100" required></label>
+        <button class="btn btn-pri auth-submit" type="submit">Save profile <span>→</span></button>
+      </form>
+      <button class="auth-signout" id="mdfSignOutBtn" type="button">Sign out</button>
+    </div>
+    <p class="auth-message" id="mdfAuthMessage" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
 <script src="image_slot.js"></script>
 <script src="data/bd-map.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
 </body>
 </html>
