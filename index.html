@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MY DIGITAL FOOTPRINT — Explore. Travel. Capture. Remember.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#home" class="logo" aria-label="MY DIGITAL FOOTPRINT home">
+      <span class="mark">M<b>d</b>F</span>
+      <span class="logo-txt">MY DIGITAL<span>FOOTPRINT</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="on">EN</button><button data-lang="bn">বাং</button>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu"><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer"><button class="drawer-x" id="drawerX" aria-label="Close">✕</button><div id="drawerLinks"></div></div>
+
+<!-- HERO -->
+<section class="hero" id="home" data-screen-label="01 Home">
+  <div class="hero-bg"></div>
+  <div class="mist a"></div><div class="mist b"></div>
+  <div class="hero-meta">
+    <div><span class="live">●</span> SAJEK VALLEY, RANGAMATI</div>
+    <div>23.38°N &nbsp; 92.29°E</div>
+    <div>ELEV. 1,800 FT</div>
+  </div>
+  <div class="wrap hero-in">
+    <div class="eyebrow fade-up" style="animation-delay:.1s">Explore. Travel. Capture. Remember.</div>
+    <h1 id="heroH" style="margin-top:22px"></h1>
+    <div class="hero-row">
+      <div>
+        <p class="sub fade-up" style="animation-delay:1s" data-i18n="heroSub"></p>
+        <div class="hero-cta fade-up" style="animation-delay:1.2s">
+          <a href="#journey" class="btn btn-pri"><span data-i18n="cta1"></span><span class="arr">→</span></a>
+          <a href="#map" class="btn btn-ghost"><span data-i18n="cta2"></span><span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="hero-stats glass fade-up" style="animation-delay:1.4s">
+        <div><b id="stD">31</b><span data-i18n="st.0"></span></div>
+        <div><b>8<sup>/8</sup></b><span data-i18n="st.1"></span></div>
+        <div><b>2.4K</b><span data-i18n="st.2"></span></div>
+        <div><b>47</b><span data-i18n="st.3"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"></div>
+</section>
+
+<div class="marq"><div class="marq-t" id="marq"></div></div>
+
+<!-- INTRO -->
+<section class="sec" id="intro" data-screen-label="02 Introduction">
+  <div class="wrap intro-g">
+    <div class="portrait-w reveal">
+      <div class="portrait">
+        <image-slot id="mdf-profile" shape="rect" placeholder="Drop your profile photo here" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+      </div>
+      <div class="float-chip glass fc1"><span class="ic"><i class="ico" style="--i:url(icons/map-pin.svg)"></i></span><div><small data-i18n="fc1"></small><b data-i18n="fc1b"></b></div></div>
+      <div class="float-chip glass s fc2"><span class="ic"><i class="ico" style="--i:url(icons/camera.svg)"></i></span><div><small data-i18n="fc2"></small><b data-i18n="fc2b"></b></div></div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow" data-i18n="introEy"></div>
+      <h2 class="intro-name">Muhtasim</h2>
+      <div class="intro-role" data-i18n="introRole"></div>
+      <p class="intro-bio" data-i18n="introBio"></p>
+      <div class="intro-cols">
+        <div><h4 data-i18n="tInt"></h4><div class="chips" id="intT"></div></div>
+        <div><h4 data-i18n="pInt"></h4><div class="chips" id="phT"></div></div>
+      </div>
+      <a href="#about" class="btn btn-ghost"><span data-i18n="more"></span><span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="sec" id="map" data-screen-label="03 Bangladesh Map">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i18n="mapEy"></div><h2 class="h2" data-i18n-html="mapH"></h2><p class="lede" data-i18n="mapL"></p></div>
+      <div class="chips" id="divChips"></div>
+    </div>
+    <div class="map-g">
+      <div class="map-card glass reveal">
+        <div class="map-top">
+          <div class="legend">
+            <span><i style="background:#10B981"></i><span data-i18n="visited"></span></span>
+            <span><i style="background:#334155"></i><span data-i18n="unvisited"></span></span>
+            <span><i style="background:#38BDF8"></i><span data-i18n="selected"></span></span>
+          </div>
+          <label class="chip" style="cursor:pointer"><input type="checkbox" id="lblT" style="accent-color:#10B981"> Labels</label>
+        </div>
+        <svg class="map-svg" id="mapSvg" role="img" aria-label="Map of Bangladesh districts"></svg>
+        <div class="map-tip glass" id="mapTip"></div>
+        <div class="map-src">Boundaries: GADM v4.1, ADM2 (64 districts) · simplified for web</div>
+      </div>
+      <div class="side reveal">
+        <div class="search">
+          <i class="ico" style="--i:url(icons/search.svg)"></i>
+          <input id="dSearch" autocomplete="off" data-i18n-ph="search">
+          <div class="sugg glass" id="sugg"></div>
+        </div>
+        <div class="dcard glass" id="dCard"></div>
+        <div class="stat-card glass">
+          <div class="ring">
+            <svg width="128" height="128" viewBox="0 0 128 128"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+              <circle cx="64" cy="64" r="56" fill="none" stroke="#334155" stroke-width="9"/>
+              <circle id="ringC" cx="64" cy="64" r="56" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)"/></svg>
+            <div class="c"><b id="ringN">0</b><small data-i18n="visitedOf"></small></div>
+          </div>
+          <div class="stat-nums">
+            <div><b id="sPct">0%</b><span data-i18n="coverage"></span></div>
+            <div><b id="sRem">64</b><span data-i18n="remaining"></span></div>
+            <div><b id="sDiv">0/8</b><span data-i18n="divisionsTouched"></span></div>
+            <div><b id="sBk">0</b><span data-i18n="bucket"></span></div>
+          </div>
+        </div>
+        <div class="prog glass"><h4 data-i18n="progress"></h4><div id="progRows"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORER -->
+<section class="sec" id="explorer" data-screen-label="04 Travel Explorer">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i18n="expEy"></div><h2 class="h2" data-i18n-html="expH"></h2><p class="lede" data-i18n="expL"></p></div>
+      <div class="bucket-bar glass"><i class="ico" style="--i:url(icons/heart.svg);color:var(--em)"></i><span data-i18n="bucket"></span><b id="bkN">0</b></div>
+    </div>
+    <div class="chips reveal" id="catChips" style="margin-bottom:32px"></div>
+    <div class="dest-g" id="destG"></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="sec" id="journey" data-screen-label="05 My Journey">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow" data-i18n="jEy"></div><h2 class="h2" data-i18n-html="jH"></h2><p class="lede" data-i18n="jL"></p></div></div>
+    <div class="tl" id="tl"><div class="tl-prog" id="tlProg"></div></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery" data-screen-label="06 Photo Gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i18n="gEy"></div><h2 class="h2" data-i18n-html="gH"></h2><p class="lede" data-i18n="gL"></p></div>
+      <div class="chips" id="gChips"></div>
+    </div>
+    <div class="mason" id="mason"></div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="sec" id="videos" data-screen-label="07 Video Gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i18n="vEy"></div><h2 class="h2" data-i18n-html="vH"></h2><p class="lede" data-i18n="vL"></p></div>
+    </div>
+    <div class="chips reveal" id="vChips" style="margin-bottom:28px"></div>
+    <div class="vid-g reveal">
+      <div class="player" id="player">
+        <img id="pImg" alt="">
+        <div class="p-top"><span class="chip" style="height:32px;background:rgba(8,13,23,.5)"><span class="dot"></span>&nbsp;<span data-i18n="nowPlaying"></span></span><span class="tag" id="pCat" style="color:#fff"></span></div>
+        <button class="p-big" id="pBig" aria-label="Play"></button>
+        <div class="p-info"><h3 id="pT"></h3><p id="pD"></p></div>
+        <div class="p-ctrl glass"><button class="p-play" id="pPlay" aria-label="Play/Pause"></button><span id="pCur">00:00</span><div class="p-bar" id="pBar"><i id="pFill"></i></div><span id="pDur">00:00</span><span>HD</span></div>
+      </div>
+      <div class="vlist" id="vlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIARY -->
+<section class="sec" id="diary" data-screen-label="08 Travel Diary">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow" data-i18n="dEy"></div><h2 class="h2" data-i18n-html="dH"></h2><p class="lede" data-i18n="dL"></p></div></div>
+    <div class="diary-g">
+      <div class="dlist glass reveal">
+        <div class="search"><i class="ico" style="--i:url(icons/search.svg)"></i><input id="diarySearch" data-i18n-ph="dSearch"></div>
+        <div class="chips" id="dYears"></div>
+        <div class="dentries" id="dEntries"></div>
+      </div>
+      <article class="journal reveal" id="journal"></article>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="sec" id="memories" data-screen-label="09 My Memories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow" data-i18n="mEy"></div><h2 class="h2" data-i18n-html="mH"></h2><p class="lede" data-i18n="mL"></p></div>
+      <div class="chips" id="mChips"></div>
+    </div>
+    <div class="mem-g" id="memG"></div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="sec" id="social" data-screen-label="10 Social Media">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow" data-i18n="sEy"></div><h2 class="h2" data-i18n-html="sH"></h2><p class="lede" data-i18n="sL"></p></div></div>
+    <div class="soc-g" id="socG"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about" data-screen-label="11 About Me" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow" data-i18n="aEy"></div><h2 class="h2" data-i18n-html="aH"></h2></div></div>
+    <div class="about-hero reveal"><img src="img/bandarban2.jpg" alt="Bandarban ridges"><blockquote><span data-i18n-html="quote"></span><cite>— Tahsin Ahmed</cite></blockquote></div>
+    <div class="about-g">
+      <div class="glass about-p reveal">
+        <div class="portrait" style="aspect-ratio:4/5;position:relative"><image-slot id="mdf-about" shape="rect" placeholder="Drop a portrait here" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+        <div>
+          <h3>Jabir Jim</h3>
+          <div class="intro-role" style="margin-top:8px" data-i18n="introRole"></div>
+          <div class="kv">
+            <div><span>Based in</span><b>Dhaka, Bangladesh</b></div>
+            <div><span>Email</span><b>jabirjim0328@gmail.com</b></div>
+            <div><span>Phone</span><b>+880 1767 328706</b></div>
+          </div>
+          <div class="mini-soc" id="miniSoc1"></div>
+        </div>
+      </div>
+      <div class="glass reveal">
+        <div class="blk"><h4 data-i18n="bio"></h4>
+          <p>Born in Dhaka, raised on my grandmother's stories of river villages in Barishal. I studied architecture, which taught me to look at light and space — and then I started taking that eye on the road.</p>
+          <p>Since 2019 I've travelled to 31 of Bangladesh's 64 districts, mostly by train, launch and bus. My goal: all 64 before I turn 35.</p></div>
+        <div class="blk"><h4 data-i18n="phil"></h4>
+          <p>Travel slow. Eat where the locals eat. Talk to the boatman. Leave nothing but footprints, take nothing but photographs — and always say yes to the second cup of tea.</p></div>
+      </div>
+      <div class="glass reveal">
+        <div class="blk"><h4 data-i18n="inter"></h4>
+          <div class="ilist">
+            <div><b>Trekking</b><span>Hill Tracts, every winter</span></div>
+            <div><b>Rail travel</b><span>Every intercity route</span></div>
+            <div><b>Local food</b><span>Street stalls first</span></div>
+            <div><b>Writing</b><span>A diary for every trip</span></div>
+          </div></div>
+        <div class="blk"><h4 data-i18n="pass"></h4>
+          <p>I shoot for the quiet minutes — blue hour on a river, mist leaving a ridge, a face caught between two thoughts.</p>
+          <div class="kit" style="margin-top:14px">
+            <div><span>Body</span><b>Mirrorless, full-frame</b></div>
+            <div><span>Lenses</span><b>24–70mm · 85mm</b></div>
+            <div><span>Aerial</span><b>Compact drone</b></div>
+          </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" data-screen-label="12 Contact">
+  <div class="wrap contact-g">
+    <div class="contact-l reveal">
+      <div class="eyebrow" data-i18n="cEy"></div>
+      <h2 class="h2" data-i18n-html="cH"></h2>
+      <p class="lede" data-i18n="cL"></p>
+      <p class="big"><a href="jabirjim0328@gmail.com">jabirjim0328@gmail.com</a></p>
+      <div class="cinfo">
+        <div><span class="ic"><i class="ico" style="--i:url(icons/map-pin.svg)"></i></span><div><small>LOCATION</small>Dhaka, Bangladesh</div></div>
+        <div><span class="ic"><i class="ico" style="--i:url(icons/phone.svg)"></i></span><div><small>PHONE</small>+880 1767 3287006</div></div>
+      </div>
+      <div class="mini-soc" id="miniSoc2"></div>
+    </div>
+    <form class="cf glass reveal" id="cf">
+      <div class="fld"><label data-i18n="fName"></label><input required name="name"></div>
+      <div class="fld"><label data-i18n="fEmail"></label><input required type="email" name="email"></div>
+      <div class="fld full"><label data-i18n="fSub"></label><input name="subject"></div>
+      <div class="fld full"><label data-i18n="fMsg"></label><textarea required name="msg"></textarea></div>
+      <div class="send"><span class="note" id="cfNote" data-i18n="fNote"></span><button class="btn btn-pri" type="submit"><span data-i18n="fSend"></span><span class="arr">→</span></button></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <a href="#home" class="logo"><span class="mark">M<b>d</b>F</span><span class="logo-txt">MY DIGITAL<span>FOOTPRINT</span></span></a>
+        <p class="foot-tag">Explore. Travel. Capture. Remember.</p>
+        <div class="mini-soc" id="miniSoc3"></div>
+      </div>
+      <div><h5 data-i18n="quick"></h5><ul id="fq1"></ul></div>
+      <div><h5 data-i18n="more2"></h5><ul id="fq2"></ul></div>
+      <div><h5 data-i18n="connect"></h5><ul id="fq3"></ul></div>
+    </div>
+    <div class="foot-big">MY DIGITAL FOOTPRINT</div>
+    <div class="foot-bot"><span>© 2026 MY DIGITAL FOOTPRINT. <span data-i18n="rights"></span></span><span data-i18n="made"></span></div>
+  </div>
+</footer>
+
+<!-- overlays -->
+<div class="lb" id="lb">
+  <div class="lb-top"><span class="tag" id="lbN"></span><button class="iconbtn" id="lbX" aria-label="Close">✕</button></div>
+  <div class="lb-stage"><button class="lb-nav lb-prev" id="lbP">←</button><img id="lbImg" alt=""><button class="lb-nav lb-next" id="lbNx">→</button></div>
+  <div class="lb-bot"><div class="lb-cap"><b id="lbT"></b><small id="lbL"></small></div><div class="lb-thumbs" id="lbTh"></div></div>
+</div>
+<div class="modal" id="modal"><div class="modal-c" id="modalC"></div></div>
+<div class="toast glass" id="toast"></div>
+<button class="totop glass" id="totop" aria-label="Back to top">↑</button>
+
+<script src="image_slot.js"></script>
+<script src="data/bd-map.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
