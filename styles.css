@@ -648,7 +648,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;background:#060a12;p
     width: 80%;
     max-width: 100%;
     padding-left: 16px;
-    padding-right: 16px;
+    padding-right: 10px;
     box-sizing: border-box;
     text-align: center;
   }
