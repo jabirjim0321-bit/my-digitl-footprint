@@ -8,11 +8,13 @@
   const openButton = $('#authOpenBtn');
   const closeButton = $('#authCloseBtn');
   const loginForm = $('#mdfLoginForm');
-  const signupForm = $('#mdfSignupForm');
+  const resetRequestForm = $('#mdfResetRequestForm');
+  const recoveryForm = $('#mdfRecoveryForm');
+  const forgotPasswordButton = $('#mdfForgotPasswordBtn');
+  const backToLoginButton = $('#mdfBackToLoginBtn');
   const profileForm = $('#mdfProfileForm');
   const message = $('#mdfAuthMessage');
   const loginTab = $('#mdfLoginTab');
-  const signupTab = $('#mdfSignupTab');
   const formsPanel = $('#mdfFormsPanel');
   const accountPanel = $('#mdfAccountPanel');
   const accountName = $('#mdfAccountName');
@@ -23,6 +25,25 @@
   let client = null;
   let currentUser = null;
   let busy = false;
+  let isRecoveringPassword = false;
+
+  // Capture recovery markers before Supabase processes (and cleans) the URL.
+  // Supports both implicit links (hash tokens) and PKCE links (query code).
+  const recoveryUrl = (() => {
+    try {
+      const url = new URL(window.location.href);
+      const query = url.searchParams;
+      const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+      return {
+        isRecovery: query.get('type') === 'recovery' || hash.get('type') === 'recovery' ||
+          query.has('code') || (query.has('token_hash') && query.get('type') === 'recovery'),
+        error: query.get('error_description') || hash.get('error_description') ||
+          query.get('error') || hash.get('error') || ''
+      };
+    } catch (_) {
+      return { isRecovery: false, error: '' };
+    }
+  })();
 
   function setMessage(text, kind = '') {
     if (!message) return;
@@ -59,18 +80,30 @@
     if (formsPanel) formsPanel.hidden = false;
     if (accountPanel) accountPanel.hidden = true;
     const isLogin = mode === 'login';
-    if (loginForm) loginForm.hidden = !isLogin;
-    if (signupForm) signupForm.hidden = isLogin;
+    if (loginForm) loginForm.hidden = !(isLogin);
+    if (resetRequestForm) resetRequestForm.hidden = mode !== 'reset';
+    if (recoveryForm) recoveryForm.hidden = mode !== 'recovery';
     if (loginTab) loginTab.classList.toggle('active', isLogin);
-    if (signupTab) signupTab.classList.toggle('active', !isLogin);
+    if (loginTab) loginTab.hidden = mode === 'reset' || mode === 'recovery';
     setMessage('');
+  }
+
+  function showRecoveryScreen(session) {
+    if (!session?.user) return false;
+    isRecoveringPassword = true;
+    currentUser = session.user;
+    refreshHeader();
+    showModal();
+    showForms('recovery');
+    setMessage('Your reset link is verified. Choose a new password.', 'success');
+    return true;
   }
 
   function showAccount() {
     if (formsPanel) formsPanel.hidden = true;
     if (accountPanel) accountPanel.hidden = false;
     if (currentUser) {
-      const displayName = currentUser.user_metadata?.full_name || currentUser.email || 'My Account';
+      const displayName = currentUser.user_metadata?.full_name || currentUser.email || 'Admin Account';
       if (accountName) accountName.textContent = displayName;
       if (accountEmail) accountEmail.textContent = currentUser.email || '';
       if (profileName) profileName.value = currentUser.user_metadata?.full_name || '';
@@ -81,13 +114,13 @@
   function refreshHeader() {
     if (!openButton) return;
     if (currentUser) {
-      openButton.textContent = 'My Account';
+      openButton.textContent = 'Admin Account';
       openButton.classList.add('signed-in');
       openButton.setAttribute('aria-label', 'Open my account');
     } else {
-      openButton.textContent = 'Log in';
+      openButton.textContent = 'Admin Login';
       openButton.classList.remove('signed-in');
-      openButton.setAttribute('aria-label', 'Log in or create an account');
+      openButton.setAttribute('aria-label', 'Administrator sign in');
     }
   }
 
@@ -125,13 +158,38 @@
   }
 
   async function applySession(user) {
-    currentUser = user || null;
-    refreshHeader();
-    if (!currentUser) {
+    if (!user) {
+      currentUser = null;
+      refreshHeader();
       if (accountPanel) accountPanel.hidden = true;
-      return;
+      return false;
     }
 
+    // Only an account explicitly listed in public.admin_users may access owner controls.
+    // The table is readable only by its own authenticated user through RLS.
+    const { data: adminGrant, error: adminError } = await client
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (adminError || !adminGrant) {
+      currentUser = null;
+      refreshHeader();
+      await client.auth.signOut({ scope: 'local' });
+      showModal();
+      showForms('login');
+      setMessage(
+        adminError
+          ? 'Admin access could not be verified. Please check the admin_users table, Data API exposure, and RLS policy.'
+          : 'This account is not authorized as the website owner.',
+        'error'
+      );
+      return false;
+    }
+
+    currentUser = user;
+    refreshHeader();
     const result = await syncProfile(currentUser);
     if (result.ok) {
       const profile = result.profile || {};
@@ -144,6 +202,7 @@
       setMessage('You are signed in, but the profile could not be loaded. Check the profiles table policies.', 'error');
     }
     if (modal?.classList.contains('open')) showAccount();
+    return true;
   }
 
   if (openButton) openButton.addEventListener('click', showModal);
@@ -155,7 +214,8 @@
     if (event.key === 'Escape' && modal?.classList.contains('open')) hideModal();
   });
   if (loginTab) loginTab.addEventListener('click', () => showForms('login'));
-  if (signupTab) signupTab.addEventListener('click', () => showForms('signup'));
+  if (forgotPasswordButton) forgotPasswordButton.addEventListener('click', () => showForms('reset'));
+  if (backToLoginButton) backToLoginButton.addEventListener('click', () => showForms('login'));
 
   if (!window.supabase?.createClient) {
     if (openButton) openButton.addEventListener('click', () => setMessage('Supabase library did not load. Check your internet connection and refresh the page.', 'error'));
@@ -191,40 +251,50 @@
     const { data, error } = await client.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (error) return setMessage(error.message, 'error');
-    await applySession(data.user);
-    setMessage('Signed in successfully.', 'success');
+    const authorized = await applySession(data.user);
+    if (!authorized) return;
+    setMessage('Admin access verified. Signed in successfully.', 'success');
     window.setTimeout(hideModal, 800);
   });
 
-  signupForm?.addEventListener('submit', async (event) => {
+  resetRequestForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (busy) return;
-    const fullName = signupForm.elements.full_name.value.trim();
-    const email = signupForm.elements.email.value.trim();
-    const password = signupForm.elements.password.value;
-    const confirmPassword = signupForm.elements.confirm_password.value;
+    const email = resetRequestForm.elements.email.value.trim();
+    if (!email) return setMessage('Please enter your account email.', 'error');
+
+    setBusy(true);
+    setMessage('Sending password reset email…');
+    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+    setBusy(false);
+    if (error) return setMessage(error.message, 'error');
+    setMessage('If this email belongs to an account, a password reset link has been sent. Check your inbox and spam folder.', 'success');
+  });
+
+  recoveryForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    const password = recoveryForm.elements.password.value;
+    const confirmPassword = recoveryForm.elements.confirm_password.value;
     if (password.length < 6) return setMessage('Password must be at least 6 characters.', 'error');
     if (password !== confirmPassword) return setMessage('The passwords do not match.', 'error');
 
     setBusy(true);
-    setMessage('Creating your account…');
-    const { data, error } = await client.auth.signUp({
-      email,
-      password,
-      options: { data: { full_name: fullName } }
-    });
+    setMessage('Updating your password…');
+    const { error } = await client.auth.updateUser({ password });
     setBusy(false);
     if (error) return setMessage(error.message, 'error');
 
-    if (data.session && data.user) {
-      await applySession(data.user);
-      setMessage('Account created successfully.', 'success');
-      window.setTimeout(hideModal, 1000);
-    } else {
-      setMessage('Account created. Check your email and confirm the address, then log in.', 'success');
-      signupForm.reset();
-    }
+    isRecoveringPassword = false;
+    await client.auth.signOut();
+    currentUser = null;
+    refreshHeader();
+    recoveryForm.reset();
+    showForms('login');
+    setMessage('Password updated successfully. Log in with your new password.', 'success');
   });
+
 
   profileForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -259,13 +329,37 @@
     window.setTimeout(hideModal, 700);
   });
 
-  client.auth.getSession().then(({ data, error }) => {
-    if (error) console.error('Session check failed:', error);
-    applySession(data?.session?.user || null);
+  client.auth.onAuthStateChange((event, session) => {
+    // PASSWORD_RECOVERY is the normal Supabase signal. The URL marker is a
+    // fallback for cases where the redirect event arrives before the UI is ready.
+    if (event === 'PASSWORD_RECOVERY' || (recoveryUrl.isRecovery && session?.user)) {
+      showRecoveryScreen(session);
+      return;
+    }
+    // Defer profile calls to avoid doing additional Supabase requests inside the auth callback.
+    Promise.resolve().then(() => {
+      if (!isRecoveringPassword) applySession(session?.user || null);
+    });
   });
 
-  client.auth.onAuthStateChange((_event, session) => {
-    // Defer profile calls to avoid doing additional Supabase requests inside the auth callback.
-    Promise.resolve().then(() => applySession(session?.user || null));
+  client.auth.getSession().then(({ data, error }) => {
+    if (error) console.error('Session check failed:', error);
+    const session = data?.session || null;
+
+    // Some browser/version combinations restore the recovery session without
+    // surfacing PASSWORD_RECOVERY to a listener registered during page startup.
+    if (recoveryUrl.isRecovery && session?.user) {
+      showRecoveryScreen(session);
+      return;
+    }
+
+    if (recoveryUrl.error) {
+      showModal();
+      showForms('reset');
+      setMessage('This password reset link could not be verified or has expired. Request a new reset email and open its newest link.', 'error');
+      return;
+    }
+
+    if (!isRecoveringPassword) applySession(session?.user || null);
   });
 })();

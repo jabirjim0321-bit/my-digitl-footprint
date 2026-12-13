@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Owner Dashboard — MY DIGITAL FOOTPRINT</title>
+<link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+<div id="loading" class="main loading">Verifying owner access…</div>
+<div id="denied" class="card auth-error hidden">
+  <div class="eyebrow">MY DIGITAL FOOTPRINT</div><h1>Owner access required</h1>
+  <p>This dashboard is private. Sign in with the approved owner account from the main website.</p>
+  <a href="index.html">← Return to website and sign in</a>
+</div>
+<div id="dashboard" class="shell hidden">
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><span class="mark">M<b>d</b>F</span><span><strong>MY DIGITAL FOOTPRINT</strong><small>OWNER WORKSPACE</small></span></a>
+    <div><div class="nav-label">Workspace</div><nav class="side-nav">
+      <a class="active" href="#overview"><span class="ico">▦</span>Overview</a>
+      <a href="#content-editor"><span class="ico">✧</span>Content</a>
+      <a href="#media"><span class="ico">▧</span>Photo & Video</a>
+      <a href="#travel-manager"><span class="ico">⌖</span>Travel Diary</a>
+      <a href="#journey-manager"><span class="ico">⌁</span>My Journey</a>
+      <a href="#memories-manager"><span class="ico">♡</span>Memories</a>
+      <a href="#profile"><span class="ico">◉</span>My Profile</a>
+      <a href="#settings"><span class="ico">⚙</span>Settings</a>
+    </nav></div>
+    <div class="side-bottom"><a href="index.html">← View public website</a><button id="logoutBtn" type="button">Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar" id="overview">
+      <div><div class="eyebrow">Private administration</div><h1>Owner Dashboard</h1><p class="sub">Manage your personal website from one private place.</p></div>
+      <div class="user-chip"><span class="user-dot"></span><span id="topEmail">Verifying…</span></div>
+    </header>
+
+    <section class="grid" aria-label="Dashboard summary">
+      <article class="card stat"><div class="label">Owner access</div><div class="value ok" id="accessValue">Verified</div><div class="hint">Supabase admin permission</div></article>
+      <article class="card stat"><div class="label">Profile record</div><div class="value" id="profileValue">Checking…</div><div class="hint">Private profile table</div></article>
+      <article class="card stat"><div class="label">Website visibility</div><div class="value">Public</div><div class="hint">Visitors do not need to sign in</div></article>
+      <article class="card stat"><div class="label">Admin account</div><div class="value" id="accountValue">Active</div><div class="hint">Only approved owner can enter here</div></article>
+    </section>
+
+    <div class="section-title"><div><h2>Website management</h2><p>Content, Photo/Video Gallery, Travel Diary and My Memories are connected to Supabase.</p></div></div>
+    <section class="grid">
+      <article class="card module"><div class="module-head"><span class="module-icon">✧</span><span class="pill pill-connected">Connected</span></div><h3>Content Management</h3><p>Create, edit, publish and remove website text content. Use the Content section in the left menu.</p><a class="module-link" href="#content-editor">Open Content Manager →</a></article>
+      <article class="card module" id="media-card"><div class="module-head"><span class="module-icon">▧</span><span class="pill pill-connected">Connected</span></div><h3>Photo & Video Gallery</h3><p>Upload public photos and videos. Only the approved owner can manage gallery items.</p><a class="module-link" href="#media">Open Gallery Manager →</a></article>
+      <article class="card module" id="travel-card"><div class="module-head"><span class="module-icon">⌖</span><span class="pill pill-connected">Connected</span></div><h3>Travel Diary</h3><p>Create, edit, publish and manage travel stories, dates, districts, locations and cover photos.</p><a class="module-link" href="#travel-manager">Open Travel Diary Manager →</a></article>
+      <article class="card module" id="journey-card"><div class="module-head"><span class="module-icon">⌁</span><span class="pill pill-connected">Connected</span></div><h3>My Journey</h3><p>Manage the original timeline trips, dates, places, companions, daily plans and cover photos.</p><a class="module-link" href="#journey-manager">Open My Journey Manager →</a></article>
+      <article class="card module" id="memories-card"><div class="module-head"><span class="module-icon">♡</span><span class="pill pill-connected">Connected</span></div><h3>My Memories</h3><p>Create, edit, publish and manage personal memories with optional photos and videos.</p><a class="module-link" href="#memories-manager">Open Memories Manager →</a></article>
+      <article class="card module" id="profile"><div class="module-head"><span class="module-icon">◉</span><span class="pill pill-connected">Connected</span></div><h3>My Profile</h3><p id="profileSummary">Loading your private profile…</p></article>
+      <article class="card module" id="settings"><div class="module-head"><span class="module-icon">⚙</span><span class="pill">Basic</span></div><h3>Website Settings</h3><p>Public access is enabled. Owner authentication and admin access are checked by Supabase.</p></article>
+    </section>
+
+    <section class="content-manager" id="content-editor">
+      <div class="section-title content-heading"><div><div class="eyebrow">Supabase content table</div><h2>Content Management</h2><p>Save text for your public website. Visitors can read published items; only the approved owner can manage them.</p></div><button type="button" class="btn btn-secondary" id="refreshContentBtn">↻ Refresh list</button></div>
+      <div class="content-layout">
+        <article class="card editor-card">
+          <div class="editor-heading"><div><h3 id="contentFormHeading">Add new content</h3><p>Use a unique key such as <code>home_intro</code> or <code>about_me</code>.</p></div><span class="pill pill-connected">Admin only</span></div>
+          <form id="contentForm" class="editor-form">
+            <input type="hidden" id="contentId">
+            <label for="contentKey">Content key <span>Required · unique</span></label>
+            <input id="contentKey" name="content_key" type="text" required maxlength="80" pattern="[a-zA-Z0-9_-]+" placeholder="home_intro" autocomplete="off">
+            <small class="field-hint">Use English letters, numbers, underscore (_) or hyphen (-). Example: home_intro</small>
+            <label for="contentTitle">Title</label>
+            <input id="contentTitle" name="title" type="text" required maxlength="180" placeholder="Welcome to my journey">
+            <label for="contentBody">Text / Description</label>
+            <textarea id="contentBody" name="body" rows="7" maxlength="12000" placeholder="Write the text you want to save for your website…"></textarea>
+            <label class="publish-toggle"><input id="contentPublished" type="checkbox" checked><span><strong>Publish this content</strong><small>Published content is allowed to be read by public visitors.</small></span></label>
+            <div class="form-actions"><button class="btn btn-primary" id="saveContentBtn" type="submit">Save content</button><button class="btn btn-secondary" id="resetContentBtn" type="button">Clear form</button></div>
+            <p id="contentMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+        <article class="card content-list-card">
+          <div class="editor-heading"><div><h3>Saved content</h3><p id="contentListHint">Loading content from Supabase…</p></div><span class="count-pill" id="contentCount">0</span></div>
+          <div id="contentList" class="content-list" aria-live="polite"><p class="empty-state">Loading…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-manager media-manager" id="media">
+      <div class="section-title content-heading">
+        <div><div class="eyebrow">Supabase Storage · mdf-public-media</div><h2>Photo &amp; Video Gallery</h2><p>Upload public-ready photos and videos. Only your approved owner account can upload, edit, publish or delete items.</p></div>
+        <button type="button" class="btn btn-secondary" id="refreshMediaBtn">↻ Refresh gallery</button>
+      </div>
+      <article class="card legacy-import-card">
+        <div class="legacy-import-copy">
+          <div class="eyebrow">One-time library migration</div>
+          <h3>Bring the original gallery into this manager</h3>
+          <p>Import the 18 original website photos and 7 original video showcase posters from <code>data.js</code> and the <code>img/</code> folder. Existing items are detected by a unique key, so repeating the import will not create duplicates.</p>
+          <small class="field-hint">The original project contains video thumbnails and demo player entries, not actual MP4/video files. Those 7 entries will be imported as editable video-poster cards. You can later replace a poster with a real video file.</small>
+        </div>
+        <div class="legacy-import-actions">
+          <button type="button" class="btn btn-primary" id="importLegacyMediaBtn">Import original photos &amp; video posters</button>
+          <p id="legacyImportMessage" class="form-message" role="status" aria-live="polite">Not imported yet.</p>
+        </div>
+      </article>
+      <div class="content-layout media-layout">
+        <article class="card editor-card">
+          <div class="editor-heading"><div><h3 id="mediaFormHeading">Upload new media</h3><p>Choose one image or video file. Maximum file size: 50 MB.</p></div><span class="pill pill-connected">Admin only</span></div>
+          <form id="mediaForm" class="editor-form" enctype="multipart/form-data">
+            <input type="hidden" id="mediaId">
+            <input type="hidden" id="mediaExistingPath">
+            <input type="hidden" id="mediaExistingType">
+            <input type="hidden" id="mediaExistingPosterOnly">
+            <input type="hidden" id="mediaExistingPosterPath">
+            <input type="hidden" id="mediaLegacyKey">
+            <label for="mediaFile">Photo or video file <span>Required for new uploads</span></label>
+            <input id="mediaFile" name="media_file" type="file" accept="image/*,video/*">
+            <small class="field-hint">For an old video-poster entry, select an image to replace its poster or select a real video file to make it playable. Public files can be viewed by anyone who has their public URL.</small>
+            <label for="mediaTitle">Title</label>
+            <input id="mediaTitle" name="title" type="text" maxlength="180" placeholder="My travel photo" required>
+            <label for="mediaTitleBn">Bengali title (optional)</label>
+            <input id="mediaTitleBn" name="title_bn" type="text" maxlength="180" placeholder="বাংলা শিরোনাম">
+            <label for="mediaDescription">Description</label>
+            <textarea id="mediaDescription" name="description" rows="4" maxlength="4000" placeholder="Add a short description…"></textarea>
+            <label for="mediaDescriptionBn">Bengali description (optional)</label>
+            <textarea id="mediaDescriptionBn" name="description_bn" rows="3" maxlength="4000" placeholder="বাংলায় বিবরণ…"></textarea>
+            <label for="mediaCategory">Category</label>
+            <input id="mediaCategory" name="category" type="text" maxlength="80" placeholder="Nature, Rivers, Travel Videos…">
+            <label for="mediaLocation">Location (optional)</label>
+            <input id="mediaLocation" name="location" type="text" maxlength="160" placeholder="Sylhet, Bangladesh">
+            <label for="mediaDuration">Duration (video only)</label>
+            <input id="mediaDuration" name="duration" type="text" maxlength="20" placeholder="08:42">
+            <label class="publish-toggle"><input id="mediaPublished" type="checkbox" checked><span><strong>Publish this media</strong><small>Published items appear in the public gallery when the public gallery page is connected.</small></span></label>
+            <div class="form-actions"><button class="btn btn-primary" id="saveMediaBtn" type="submit">Upload media</button><button class="btn btn-secondary" id="resetMediaBtn" type="button">Clear form</button></div>
+            <p id="mediaMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+        <article class="card content-list-card">
+          <div class="editor-heading"><div><h3>Saved media</h3><p id="mediaListHint">Loading gallery from Supabase…</p></div><span class="count-pill" id="mediaCount">0</span></div>
+          <div id="mediaList" class="media-list" aria-live="polite"><p class="empty-state">Loading gallery…</p></div>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="content-manager travel-manager" id="travel-manager">
+      <div class="section-title content-heading">
+        <div><div class="eyebrow">Supabase · public.travel_diary</div><h2>Travel Diary Management</h2><p>Create and manage travel stories. Visitors can read only the entries you publish.</p></div>
+        <button type="button" class="btn btn-secondary" id="refreshTravelBtn">↻ Refresh diary</button>
+      </div>
+      <article class="card legacy-import-card travel-legacy-import-card">
+        <div class="legacy-import-copy">
+          <div class="eyebrow">One-time diary migration</div>
+          <h3>Bring your original Travel Diary stories here</h3>
+          <p>Import the five original diary stories from <code>data.js</code>, including their original cover photos from the <code>img/</code> folder. Repeating the import will not create duplicates.</p>
+          <small class="field-hint">The original “My Journey” timeline is separate and will remain unchanged. This import moves the five original Travel Diary articles only.</small>
+        </div>
+        <div class="legacy-import-actions">
+          <button type="button" class="btn btn-primary" id="importLegacyTravelBtn">Import original Travel Diary stories</button>
+          <p id="legacyTravelImportMessage" class="form-message" role="status" aria-live="polite">Not imported yet.</p>
+        </div>
+      </article>
+      <div class="content-layout travel-layout">
+        <article class="card editor-card">
+          <div class="editor-heading"><div><h3 id="travelFormHeading">Add travel entry</h3><p>Save a trip, district, location, date, story and optional cover photo.</p></div><span class="pill pill-connected">Admin only</span></div>
+          <form id="travelForm" class="editor-form">
+            <input type="hidden" id="travelId">
+            <label for="travelTitle">Travel title <span>Required</span></label>
+            <input id="travelTitle" type="text" maxlength="180" required placeholder="A day beside the river">
+            <label for="travelTitleBn">Travel title (বাংলা)</label>
+            <input id="travelTitleBn" type="text" maxlength="180" placeholder="ভ্রমণের শিরোনাম">
+            <label for="travelDistrict">District</label>
+            <input id="travelDistrict" type="text" maxlength="100" placeholder="Sylhet">
+            <label for="travelLocation">Travel place / location</label>
+            <input id="travelLocation" type="text" maxlength="180" placeholder="Bisnakandi, Sylhet">
+            <label for="travelDate">Visit date</label>
+            <input id="travelDate" type="date">
+            <label for="travelStory">Travel story</label>
+            <textarea id="travelStory" rows="7" maxlength="12000" placeholder="Write about the journey, places and memories…"></textarea>
+            <label for="travelStoryBn">Travel story (বাংলা)</label>
+            <textarea id="travelStoryBn" rows="7" maxlength="12000" placeholder="ভ্রমণের গল্প বাংলায় লিখুন…"></textarea>
+            <label for="travelCoverImage">Cover photo (optional)</label>
+            <select id="travelCoverImage">
+              <option value="">No cover photo selected</option>
+            </select>
+            <small class="field-hint">Choose a photo already uploaded in Photo &amp; Video. Upload a new photo there first if needed.</small>
+            <label class="publish-toggle"><input id="travelPublished" type="checkbox"><span><strong>Publish this travel entry</strong><small>Keep this off to save a private draft. Published entries can be read by public visitors.</small></span></label>
+            <div class="form-actions"><button class="btn btn-primary" id="saveTravelBtn" type="submit">Save travel entry</button><button class="btn btn-secondary" id="resetTravelBtn" type="button">Clear form</button></div>
+            <p id="travelMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+        <article class="card content-list-card">
+          <div class="editor-heading"><div><h3>Saved travel entries</h3><p id="travelListHint">Loading travel diary from Supabase…</p></div><span class="count-pill" id="travelCount">0</span></div>
+          <div id="travelList" class="travel-list" aria-live="polite"><p class="empty-state">Loading travel diary…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-manager journey-manager" id="journey-manager">
+      <div class="section-title content-heading">
+        <div><div class="eyebrow">Supabase · public.journey_timeline</div><h2>My Journey Timeline Management</h2><p>Manage the original trip timeline separately from Travel Diary articles. Only published journeys appear on the public timeline.</p></div>
+        <button type="button" class="btn btn-secondary" id="refreshJourneyBtn">↻ Refresh journeys</button>
+      </div>
+      <article class="card legacy-import-card journey-legacy-import-card">
+        <div class="legacy-import-copy">
+          <div class="eyebrow">One-time timeline migration</div>
+          <h3>Bring the five original journeys into this manager</h3>
+          <p>Import the five original timeline trips from <code>data.js</code>, including their cover photos from <code>img/</code>. Existing entries are detected by a unique key, so repeating the import will not create duplicates.</p>
+          <small class="field-hint">These are My Journey timeline trips, not the five Travel Diary articles. The old table columns are preserved; this manager uses the additional <code>mdf_*</code> fields.</small>
+        </div>
+        <div class="legacy-import-actions">
+          <button type="button" class="btn btn-primary" id="importLegacyJourneysBtn">Import original five journeys</button>
+          <p id="legacyJourneyImportMessage" class="form-message" role="status" aria-live="polite">Not imported yet.</p>
+        </div>
+      </article>
+      <div class="content-layout journey-layout">
+        <article class="card editor-card">
+          <div class="editor-heading"><div><h3 id="journeyFormHeading">Add a journey</h3><p>Manage year, bilingual title and story, places, trip facts and daily plan.</p></div><span class="pill pill-connected">Admin only</span></div>
+          <form id="journeyForm" class="editor-form" enctype="multipart/form-data">
+            <input type="hidden" id="journeyLegacyKey">
+            <label for="journeyYear">Year <span>Required</span></label>
+            <input id="journeyYear" type="text" maxlength="8" required placeholder="2025">
+            <label for="journeyTitle">Journey title <span>Required</span></label>
+            <input id="journeyTitle" type="text" maxlength="180" required placeholder="Above the Clouds">
+            <label for="journeyTitleBn">Journey title (বাংলা)</label>
+            <input id="journeyTitleBn" type="text" maxlength="180" placeholder="মেঘের ওপরে">
+            <label for="journeyDateEn">Date range</label>
+            <input id="journeyDateEn" type="text" maxlength="120" placeholder="Aug 14 – 17, 2025">
+            <label for="journeyDateBn">Date range (বাংলা)</label>
+            <input id="journeyDateBn" type="text" maxlength="120" placeholder="১৪–১৭ আগস্ট, ২০২৫">
+            <label for="journeyLocation">Places / locations</label>
+            <input id="journeyLocation" type="text" maxlength="300" placeholder="Sajek Valley · Khagrachhari · Rangamati">
+            <label for="journeyStory">Journey story</label>
+            <textarea id="journeyStory" rows="5" maxlength="12000" placeholder="Write the story of this journey…"></textarea>
+            <label for="journeyStoryBn">Journey story (বাংলা)</label>
+            <textarea id="journeyStoryBn" rows="5" maxlength="12000" placeholder="ভ্রমণের গল্প বাংলায় লিখুন…"></textarea>
+            <div class="journey-facts-grid">
+              <div><label for="journeyDays">Days</label><input id="journeyDays" type="number" min="0" max="365" placeholder="4"></div>
+              <div><label for="journeyDistricts">Districts</label><input id="journeyDistricts" type="number" min="0" max="64" placeholder="3"></div>
+            </div>
+            <label for="journeyCompanions">Travel companions</label>
+            <input id="journeyCompanions" type="text" maxlength="300" placeholder="Friends, family or solo">
+            <label for="journeyPlan">Day-by-day plan <span>One day per line</span></label>
+            <textarea id="journeyPlan" rows="6" placeholder="Day 1 | Dhaka → Khagrachhari overnight bus&#10;Day 2 | Sajek and Konglak hike"></textarea>
+            <label for="journeyCoverFile">Cover photo (optional)</label>
+            <input id="journeyCoverFile" type="file" accept="image/*">
+            <small class="field-hint" id="journeyCoverHint">Choose a photo from your computer. Leave blank when editing to keep the existing cover.</small>
+            <div id="journeyCurrentCoverWrap" class="journey-current-cover hidden"><img id="journeyCurrentCover" alt="Current journey cover"><span>Current cover photo</span></div>
+            <label class="publish-toggle"><input id="journeyPublished" type="checkbox" checked><span><strong>Publish this journey</strong><small>Published journeys appear on the public My Journey timeline. Turn this off to keep a private draft.</small></span></label>
+            <div class="form-actions"><button class="btn btn-primary" id="saveJourneyBtn" type="submit">Save journey</button><button class="btn btn-secondary" id="resetJourneyBtn" type="button">Clear form</button></div>
+            <p id="journeyMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+        <article class="card content-list-card">
+          <div class="editor-heading"><div><h3>Saved journeys</h3><p id="journeyListHint">Loading journeys from Supabase…</p></div><span class="count-pill" id="journeyCount">0</span></div>
+          <div id="journeyList" class="journey-list" aria-live="polite"><p class="empty-state">Loading journeys…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-manager memories-manager" id="memories-manager">
+      <div class="section-title content-heading">
+        <div><div class="eyebrow">Supabase · public.my_memories</div><h2>My Memories Management</h2><p>Save meaningful moments, notes, photos and videos. Visitors can read only the memories you publish.</p></div>
+        <button type="button" class="btn btn-secondary" id="refreshMemoriesBtn">↻ Refresh memories</button>
+      </div>
+      <div class="content-layout memories-layout">
+        <article class="card editor-card">
+          <div class="editor-heading"><div><h3 id="memoryFormHeading">Add a memory</h3><p>Create a text memory or attach one photo/video. Maximum file size: 50 MB.</p></div><span class="pill pill-connected">Admin only</span></div>
+          <form id="memoryForm" class="editor-form" enctype="multipart/form-data">
+            <input type="hidden" id="memoryId">
+            <input type="hidden" id="memoryExistingPath">
+            <label for="memoryTitle">Memory title <span>Required</span></label>
+            <input id="memoryTitle" type="text" maxlength="180" required placeholder="A beautiful moment">
+            <label for="memoryDescription">Memory description</label>
+            <textarea id="memoryDescription" rows="6" maxlength="12000" placeholder="Write about this memory…"></textarea>
+            <label for="memoryDate">Memory date</label>
+            <input id="memoryDate" type="date">
+            <label for="memoryCategory">Category</label>
+            <input id="memoryCategory" type="text" maxlength="80" placeholder="Family, Travel, Friends, Milestone…">
+            <label for="memoryLocation">Location (optional)</label>
+            <input id="memoryLocation" type="text" maxlength="180" placeholder="Dhaka, Bangladesh">
+            <label for="memoryMediaType">Memory type</label>
+            <select id="memoryMediaType">
+              <option value="text">Text / Note only</option>
+              <option value="image">Photo</option>
+              <option value="video">Video</option>
+            </select>
+            <label for="memoryFile">Choose photo or video <span>Optional for text memories</span></label>
+            <input id="memoryFile" type="file" accept="image/*,video/*">
+            <small class="field-hint" id="memoryFileHint">For Photo or Video memories, select a file. On edit, leave this empty to keep the existing file.</small>
+            <label class="publish-toggle"><input id="memoryPublished" type="checkbox"><span><strong>Publish this memory</strong><small>Published memories can be read by public visitors. Keep private memories unpublished.</small></span></label>
+            <div class="form-actions"><button class="btn btn-primary" id="saveMemoryBtn" type="submit">Save memory</button><button class="btn btn-secondary" id="resetMemoryBtn" type="button">Clear form</button></div>
+            <p id="memoryMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+        <article class="card content-list-card">
+          <div class="editor-heading"><div><h3>Saved memories</h3><p id="memoryListHint">Loading memories from Supabase…</p></div><span class="count-pill" id="memoryCount">0</span></div>
+          <div id="memoryList" class="memory-list" aria-live="polite"><p class="empty-state">Loading memories…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="section-title"><div><h2>Security status</h2><p>Current owner access checks.</p></div></div>
+    <section class="grid">
+      <article class="card wide"><div class="status-list">
+        <div class="status"><span>Supabase authentication</span><strong class="ok">Verified</strong></div>
+        <div class="status"><span>Admin allow-list (<code>admin_users</code>)</span><strong class="ok">Verified</strong></div>
+        <div class="status"><span>Private profile RLS</span><strong class="ok">Enabled</strong></div>
+        <div class="status"><span>Content management RLS</span><strong class="ok">Enabled</strong></div>
+        <div class="status"><span>Photo/video Storage and metadata</span><strong class="ok">Configured</strong></div>
+        <div class="status"><span>Travel Diary RLS</span><strong class="ok">Enabled</strong></div><div class="status"><span>My Journey Timeline RLS</span><strong class="ok">Enabled</strong></div><div class="status"><span>My Memories RLS</span><strong class="ok">Enabled</strong></div>
+      </div></article>
+      <article class="card narrow"><div class="notice"><strong>Security note</strong><br>This dashboard is gated by Supabase authentication and the <code>admin_users</code> allow-list. Content access is additionally enforced by Row Level Security. Never place a service-role or secret key in browser files.</div></article>
+    </section>
+    <p class="footer-note">MY DIGITAL FOOTPRINT · Owner workspace · Public visitors cannot use this dashboard. Data access is additionally controlled by Supabase Row Level Security.</p>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="data.js"></script>
+<script src="admin-dashboard.js"></script>
+<script src="admin-contact-inbox.js"></script>
+<script src="admin-site-settings.js"></script>
+<script src="journey-manager.js"></script>
+<script src="admin-overview-stats.js"></script>
+</body>
+</html>

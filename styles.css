@@ -502,6 +502,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;background:#060a12;p
 .auth-submit{width:100%;justify-content:center;margin-top:5px;border:0}
 .auth-submit:disabled{opacity:.6;cursor:wait}
 .auth-submit span{font-size:18px}
+.auth-forgot{justify-self:center;border:0;background:transparent;color:#6ee7b7;font-size:12px;font-weight:700;padding:8px 12px;cursor:pointer}
+.auth-forgot:hover{text-decoration:underline;color:#a7f3d0}
 .auth-privacy{color:var(--mu);font-size:11px;line-height:1.6;margin:16px 0 0;text-align:center}
 .auth-message{min-height:18px;margin:14px 0 0;font-size:12px;line-height:1.5;color:var(--mu);overflow-wrap:anywhere}
 .auth-message.error{color:#fca5a5}.auth-message.success{color:#6ee7b7}

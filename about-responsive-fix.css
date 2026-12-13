@@ -1,0 +1,161 @@
+/* MY DIGITAL FOOTPRINT — About Me responsive layout patch
+   Add this file after styles.css. It changes layout only; it does not alter content or data. */
+
+#about > .wrap {
+  container-name: about-wrap;
+  container-type: inline-size;
+  min-width: 0;
+}
+
+#about .about-g,
+#about .about-g > .glass,
+#about .about-p > div {
+  min-width: 0;
+}
+
+#about .about-g > .glass {
+  overflow-wrap: anywhere;
+}
+
+#about .about-hero {
+  min-height: clamp(300px, 38vw, 440px);
+}
+
+#about .about-hero blockquote {
+  max-width: min(18ch, 100%);
+  overflow-wrap: anywhere;
+}
+
+/* Medium and smaller content widths: keep the profile wide, use two content columns. */
+@container about-wrap (max-width: 1120px) {
+  #about .about-g {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2.2cqi, 24px);
+  }
+
+  #about .about-p {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(170px, 230px) minmax(0, 1fr);
+    gap: clamp(18px, 3cqi, 30px);
+    align-items: center;
+  }
+
+  #about .about-p .portrait {
+    width: 100%;
+    max-width: 230px;
+    margin: 0 auto;
+  }
+
+  #about .about-g > .glass {
+    padding: clamp(18px, 2.4cqi, 26px);
+  }
+}
+
+/* Narrow tablets and phones: stack each About card vertically. */
+@container about-wrap (max-width: 760px) {
+  #about .about-g {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #about .about-p {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+
+  #about .about-p .portrait {
+    width: min(100%, 210px);
+    max-width: 210px;
+    margin: 0 auto 4px;
+  }
+
+  #about .about-p h3 {
+    font-size: clamp(28px, 7cqi, 36px);
+  }
+
+  #about .about-p .kv div {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  #about .about-g h4 {
+    letter-spacing: .14em;
+  }
+
+  #about .about-hero {
+    min-height: 300px;
+    border-radius: 22px;
+    padding: clamp(20px, 5cqi, 32px);
+  }
+
+  #about .about-hero blockquote {
+    font-size: clamp(25px, 7cqi, 38px);
+    line-height: 1.18;
+  }
+}
+
+@container about-wrap (max-width: 440px) {
+  #about .ilist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #about .about-g > .glass {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  #about .about-p .kv {
+    font-size: 13px;
+  }
+}
+
+/* Viewport fallbacks for browsers without CSS container-query support. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 1360px) {
+    #about .about-g {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #about .about-p {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(170px, 230px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    #about .about-p .portrait {
+      max-width: 230px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 760px) {
+    #about .about-g,
+    #about .about-p {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #about .about-p {
+      grid-column: auto;
+    }
+
+    #about .about-p .portrait {
+      width: min(100%, 210px);
+      margin: 0 auto 18px;
+    }
+
+    #about .ilist {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 440px) {
+    #about .ilist {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

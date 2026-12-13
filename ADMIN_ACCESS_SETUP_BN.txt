@@ -1,0 +1,61 @@
+MY DIGITAL FOOTPRINT — PUBLIC WEBSITE + PRIVATE OWNER ACCESS
+
+WHAT THIS PATCH DOES
+- Visitors can browse the existing website without signing in.
+- The top-right button is labelled Admin Login (optional; visitors can ignore it).
+- Public self-registration has been removed from the website UI.
+- A signed-in account is accepted only if its Auth user ID exists in public.admin_users.
+- The admin_users table is read-only to authenticated clients and protected by RLS.
+
+IMPORTANT LIMITATION
+The supplied website version does not currently contain actual My Dashboard or Settings pages.
+This patch secures the owner sign-in gate; it does not invent or claim those pages exist.
+Those private pages and their data tables should be added after the admin sign-in is verified.
+
+STEP 1 — RUN THIS SQL ONCE IN SUPABASE SQL EDITOR
+Replace YOUR_ACCOUNT_EMAIL with the exact email address already present in Supabase Authentication > Users.
+Do not paste any password, publishable key, secret key, or OTP into SQL or chat.
+
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+alter table public.admin_users enable row level security;
+revoke all on table public.admin_users from public, anon, authenticated;
+grant select on table public.admin_users to authenticated;
+
+drop policy if exists "Admins can read own access" on public.admin_users;
+create policy "Admins can read own access"
+on public.admin_users
+for select
+to authenticated
+using (auth.uid() = user_id);
+
+insert into public.admin_users (user_id)
+select id
+from auth.users
+where lower(email) = lower('YOUR_ACCOUNT_EMAIL')
+on conflict (user_id) do nothing;
+
+STEP 2 — CHECK THAT ONE ADMIN ROW WAS ADDED
+Run:
+select au.user_id, au.created_at
+from public.admin_users au;
+
+There should be exactly the intended owner account listed. If no row appears, check that the email in the SQL exactly matches an existing row in Authentication > Users.
+
+STEP 3 — EXPOSE THE TABLE TO THE DATA API
+In Supabase Dashboard > Settings > API (Data API / Exposed schemas or Tables), make sure public.admin_users is exposed.
+Do NOT enable broad automatic exposure of all future tables. RLS remains enabled; the only allowed client operation is SELECT of the signed-in user's own row.
+
+STEP 4 — REPLACE WEBSITE FILES
+Copy index.html and auth.js from this patch into the existing website folder and replace those two files.
+Keep your own supabase-config.js unchanged so your existing Project URL and Publishable Key are preserved.
+Run the site using Live Server (http://127.0.0.1:5500/), not file://.
+
+SECURITY NOTES
+- Do not create an INSERT/UPDATE/DELETE policy for admin_users.
+- Never put a Supabase service_role or secret key in browser files.
+- Public pages are still public. Any personal/private content must not be embedded in public HTML/JS or public storage buckets.
+- Do not treat a hidden button or a URL as security; private data must use RLS and server-side authorization.

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="about-responsive-fix.css">
 </head>
 <body>
 
@@ -20,7 +21,7 @@
     </a>
     <nav class="nav-links" id="navLinks"></nav>
     <div class="nav-r">
-      <button class="auth-open-btn" id="authOpenBtn" type="button">Log in</button>
+      <button class="auth-open-btn" id="authOpenBtn" type="button">Admin Login</button>
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="en" class="on">EN</button><button data-lang="bn">বাং</button>
       </div>
@@ -75,7 +76,7 @@
     </div>
     <div class="reveal">
       <div class="eyebrow" data-i18n="introEy"></div>
-      <h2 class="intro-name">Tahsin <em>Ahmed</em></h2>
+      <h2 class="intro-name">Muhtasim <em>Al Jabir</em></h2>
       <div class="intro-role" data-i18n="introRole"></div>
       <p class="intro-bio" data-i18n="introBio"></p>
       <div class="intro-cols">
@@ -229,20 +230,20 @@
       <div class="glass about-p reveal">
         <div class="portrait" style="aspect-ratio:4/5;position:relative"><image-slot id="mdf-about" shape="rect" placeholder="Drop a portrait here" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
         <div>
-          <h3>Tahsin Ahmed</h3>
+          <h3>Muhtasim</h3>
           <div class="intro-role" style="margin-top:8px" data-i18n="introRole"></div>
           <div class="kv">
             <div><span>Based in</span><b>Dhaka, Bangladesh</b></div>
-            <div><span>Email</span><b>hello@mdf.com.bd</b></div>
-            <div><span>Phone</span><b>+880 1700 000000</b></div>
+            <div><span>Email</span><b>Jabirjim@gmail.com</b></div>
+            <div><span>Phone</span><b>+880 1767 328706</b></div>
           </div>
           <div class="mini-soc" id="miniSoc1"></div>
         </div>
       </div>
       <div class="glass reveal">
         <div class="blk"><h4 data-i18n="bio"></h4>
-          <p>Born in Dhaka, raised on my grandmother's stories of river villages in Barishal. I studied architecture, which taught me to look at light and space — and then I started taking that eye on the road.</p>
-          <p>Since 2019 I've travelled to 31 of Bangladesh's 64 districts, mostly by train, launch and bus. My goal: all 64 before I turn 35.</p></div>
+          <p>Born in Thakurgaon, raised on my grandmother's stories of river villages in Barishal. I studied architecture, which taught me to look at light and space — and then I started taking that eye on the road.</p>
+          <p>Since 2019 I've travelled to 31 of Bangladesh's 64 districts, mostly by train, Bike and bus. My goal: all 64 before I turn 35.</p></div>
         <div class="blk"><h4 data-i18n="phil"></h4>
           <p>Travel slow. Eat where the locals eat. Talk to the boatman. Leave nothing but footprints, take nothing but photographs — and always say yes to the second cup of tea.</p></div>
       </div>
@@ -273,10 +274,10 @@
       <div class="eyebrow" data-i18n="cEy"></div>
       <h2 class="h2" data-i18n-html="cH"></h2>
       <p class="lede" data-i18n="cL"></p>
-      <p class="big"><a href="mailto:hello@mdf.com.bd">hello@mdf.com.bd</a></p>
+      <p class="big"><a href="Jabirjim@gmail.com">Jabirjim@gmail.com</a></p>
       <div class="cinfo">
         <div><span class="ic"><i class="ico" style="--i:url(icons/map-pin.svg)"></i></span><div><small>LOCATION</small>Dhaka, Bangladesh</div></div>
-        <div><span class="ic"><i class="ico" style="--i:url(icons/phone.svg)"></i></span><div><small>PHONE</small>+880 1700 000000</div></div>
+        <div><span class="ic"><i class="ico" style="--i:url(icons/phone.svg)"></i></span><div><small>PHONE</small>+880 1767 328706</div></div>
       </div>
       <div class="mini-soc" id="miniSoc2"></div>
     </div>
@@ -323,29 +324,35 @@
     <button class="auth-close" id="authCloseBtn" type="button" aria-label="Close">×</button>
     <div class="auth-brand"><span class="mark">M<b>d</b>F</span><div><strong>MY DIGITAL FOOTPRINT</strong><small>YOUR PERSONAL SPACE</small></div></div>
     <div id="mdfFormsPanel">
-      <div class="auth-heading"><h2 id="mdfAuthTitle">Welcome</h2><p>Sign in or create your personal account.</p></div>
-      <div class="auth-tabs"><button id="mdfLoginTab" class="active" type="button">Log in</button><button id="mdfSignupTab" type="button">Create account</button></div>
+      <div class="auth-heading"><h2 id="mdfAuthTitle">Owner Access</h2><p>This sign-in is reserved for the website owner. Visitors can browse the public website without an account.</p></div>
       <form id="mdfLoginForm" class="auth-form">
         <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
         <button class="btn btn-pri auth-submit" type="submit">Log in <span>→</span></button>
+        <button class="auth-forgot" id="mdfForgotPasswordBtn" type="button">Forgot password?</button>
       </form>
-      <form id="mdfSignupForm" class="auth-form" hidden>
-        <label>Full name<input name="full_name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required></label>
+      <form id="mdfResetRequestForm" class="auth-form" hidden>
+        <div class="auth-heading"><h2>Reset password</h2><p>Enter your account email. We will send you a secure reset link.</p></div>
         <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-        <label>Password<input name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required></label>
-        <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" placeholder="Re-enter your password" minlength="6" required></label>
-        <button class="btn btn-pri auth-submit" type="submit">Create account <span>→</span></button>
+        <button class="btn btn-pri auth-submit" type="submit">Send reset link <span>→</span></button>
+        <button class="auth-forgot" id="mdfBackToLoginBtn" type="button">Back to log in</button>
       </form>
-      <p class="auth-privacy">Your profile is protected by Supabase Row Level Security.</p>
+      <form id="mdfRecoveryForm" class="auth-form" hidden>
+        <div class="auth-heading"><h2>Choose a new password</h2><p>Enter a new password for your account.</p></div>
+        <label>New password<input name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required></label>
+        <label>Confirm new password<input name="confirm_password" type="password" autocomplete="new-password" placeholder="Enter it again" minlength="6" required></label>
+        <button class="btn btn-pri auth-submit" type="submit">Update password <span>→</span></button>
+      </form>
+      <p class="auth-privacy">Admin access is checked by Supabase. Public visitors do not need to sign in.</p>
     </div>
     <div id="mdfAccountPanel" hidden>
-      <div class="auth-heading"><h2>My Account</h2><p id="mdfAccountEmail"></p></div>
+      <div class="auth-heading"><h2>Admin Account</h2><p id="mdfAccountEmail"></p></div>
       <div class="auth-user"><span class="auth-avatar">M</span><strong id="mdfAccountName">Account</strong></div>
       <form id="mdfProfileForm" class="auth-form">
         <label>Full name<input id="mdfProfileName" name="full_name" type="text" maxlength="100" required></label>
         <button class="btn btn-pri auth-submit" type="submit">Save profile <span>→</span></button>
       </form>
+      <a href="admin-dashboard.html" class="btn btn-pri auth-submit" style="display:flex;justify-content:center;align-items:center;text-decoration:none;margin-top:12px">Open Admin Dashboard <span style="margin-left:10px">→</span></a>
       <button class="auth-signout" id="mdfSignOutBtn" type="button">Sign out</button>
     </div>
     <p class="auth-message" id="mdfAuthMessage" role="status" aria-live="polite"></p>
@@ -359,5 +366,15 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="auth.js"></script>
+<script src="contact-form-supabase.js"></script>
+<script src="contact-form-supabase.js"></script>
+<script src="public-gallery.js"></script>
+<script src="public-travel-diary.js"></script>
+<script src="public-memories.js"></script>
+<script src="public-content.js"></script>
+<script src="public-journey-timeline.js"></script>
+<script src="public-map-explorer.js"></script>
+<script src="public-site-profile.js"></script>
+<script src="mdf-media-optimization.js"></script>
 </body>
 </html>
