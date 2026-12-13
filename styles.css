@@ -93,7 +93,7 @@ body.bn .drawer a{font-family:'Hind Siliguri';font-size:clamp(24px,5vw,34px)}
 .mist.b{width:50vw;height:18vh;right:-12vw;bottom:34vh;animation:drift 30s ease-in-out infinite alternate-reverse;opacity:.7}
 @keyframes drift{to{transform:translateX(18vw)}}
 .hero-in{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vh,80px)}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6.6vw,108px);line-height:.92;letter-spacing:-.025em;max-width:13ch;text-shadow:0 10px 60px rgba(0,0,0,.35)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6.6vw,108px);line-height:1.80;letter-spacing:-.025em;max-width:13ch;text-shadow:0 10px 60px rgba(0,0,0,.35)}
 .hero h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
 body.bn .hero h1{font-family:'Hind Siliguri';font-weight:600;font-size:clamp(42px,6.6vw,108px);line-height:1.08}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(8px);animation:wIn 1.2s cubic-bezier(.2,.7,.2,1) forwards}
