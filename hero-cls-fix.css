@@ -1,0 +1,47 @@
+/* MY DIGITAL FOOTPRINT — Hero CLS stabilizer
+   Keeps the initial hero layout reserved while app.js applies language strings
+   and Google Fonts load. Does not change colours, imagery, or other sections. */
+
+.hero #heroH {
+  display: block;
+  min-height: 3.2lh;
+}
+
+.hero p.sub {
+  min-height: 4.4lh;
+}
+
+.hero .hero-cta > .btn {
+  min-width: 210px;
+  justify-content: space-between;
+}
+
+.hero .hero-stats span {
+  display: block;
+  min-height: 2.4em;
+}
+
+/* Keep headline space stable in Bengali as well as English. */
+body.bn .hero #heroH {
+  min-height: 3.4lh;
+}
+
+@media (max-width: 560px) {
+  .hero #heroH {
+    min-height: 3.6lh;
+  }
+
+  body.bn .hero #heroH {
+    min-height: 4lh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .w,
+  .hero .fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
