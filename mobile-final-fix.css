@@ -286,3 +286,22 @@
     overflow: hidden;
   }
 }
+
+
+/* ===== DESKTOP WORDMARK FINAL WIDTH CONTROL ===== */
+@media (min-width: 601px) {
+  footer .foot-big {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 48px auto 26px !important;
+    padding: 0 10px !important;
+    font-size: clamp(42px, 4.2vw, 82px) !important;
+    line-height: .98 !important;
+    letter-spacing: -.045em !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    overflow: hidden !important;
+  }
+}
