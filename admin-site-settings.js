@@ -228,6 +228,12 @@
         put('mdfAboutEmail', p.email); put('mdfAboutPhone', p.phone);
         put('mdfAboutHeroImage', p.hero_image_url || legacyDefaults.hero);
         put('mdfAboutPortrait', p.portrait_image_url);
+        
+put('mdfAboutIntroPortrait', p.intro_portrait_image_url);
+put('mdfCurrentLocation', p.current_location);
+put('mdfLatestFrameLocation', p.latest_frame_location);
+put('mdfLatestFrameTime', p.latest_frame_time);
+
         put('mdfAboutQuote', p.quote); put('mdfAboutBio', p.biography);
         put('mdfAboutPhilosophy', p.philosophy);
         const asLines = (value) => Array.isArray(value) ? value.map(item => typeof item === 'string' ? item : (item?.en && item?.bn ? `${item.en} | ${item.bn}` : '')).filter(Boolean).join('\n') : (value || '');
@@ -282,7 +288,15 @@
       const email = val('mdfAboutEmail');
       const payload = {
         display_name, role: val('mdfAboutRole'), location: val('mdfAboutLocation'), email, phone: val('mdfAboutPhone'),
-        hero_image_url: val('mdfAboutHeroImage'), portrait_image_url: val('mdfAboutPortrait'), quote: val('mdfAboutQuote'),
+
+hero_image_url: val('mdfAboutHeroImage'),
+portrait_image_url: val('mdfAboutPortrait'),
+intro_portrait_image_url: val('mdfAboutIntroPortrait'),
+current_location: val('mdfCurrentLocation'),
+latest_frame_location: val('mdfLatestFrameLocation'),
+latest_frame_time: val('mdfLatestFrameTime'),
+quote: val('mdfAboutQuote'),
+
         biography: val('mdfAboutBio'), philosophy: val('mdfAboutPhilosophy'),
         interests: val('mdfAboutInterests').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 20),
         photography: val('mdfAboutPhotography'),
@@ -291,8 +305,8 @@
         photography_interests: val('mdfAboutPhotoInterests').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 20),
         gear: val('mdfAboutGear').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 20)
       };
-      for (const field of ['hero_image_url','portrait_image_url']) {
-        if (payload[field]) {
+for (const field of ['hero_image_url','portrait_image_url','intro_portrait_image_url']) {
+  if (payload[field]) {
           const value = payload[field].trim();
           const localImage = /^(\.?\/)?img\/[A-Za-z0-9_./-]+$/.test(value) && !value.split('/').includes('..');
           if (!localImage) { try { const u = new URL(value); if (!['http:','https:'].includes(u.protocol)) throw new Error(); } catch { setMsg('mdfAboutMsg', `${field.replaceAll('_',' ')} must be a safe img/ path or valid http(s) URL.`, 'err'); return; } }
