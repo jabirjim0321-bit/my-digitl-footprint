@@ -87,6 +87,35 @@
         setText($('.about-p .intro-role', aboutSection), p.role || '');
         setText($('#intro .intro-name'), p.display_name || '');
         setText($('#intro .intro-role'), p.role || '');
+        
+        // Intro Section: independent profile photo
+        const introPortraitUrl = safeUrl(p.intro_portrait_image_url);
+        if (introPortraitUrl) {
+          const introPortrait = $('#intro .portrait-w .portrait');
+          if (introPortrait) {
+            const img = document.createElement('img');
+            img.src = introPortraitUrl;
+            img.alt = p.display_name ? `${p.display_name} profile photo` : 'Profile photo';
+            img.loading = 'lazy';
+            img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:inherit';
+            introPortrait.replaceChildren(img);
+          }
+        }
+
+        // Intro Section: location and latest frame
+        const currentLocation = p.current_location || '';
+        const latestLocation = p.latest_frame_location || '';
+        const latestTime = p.latest_frame_time || '';
+
+        if (currentLocation) {
+          setText($('#intro [data-i18n="fc1b"]'), currentLocation);
+        }
+
+        const latestFrame = [latestLocation, latestTime].filter(Boolean).join(' · ');
+        if (latestFrame) {
+          setText($('#intro [data-i18n="fc2b"]'), latestFrame);
+        }
+
         const introText = document.body.classList.contains('bn') ? (p.intro_bio_bn || p.biography || '') : (p.intro_bio_en || p.biography || '');
         setText($('#intro .intro-bio'), introText);
         const showChips = (selector, values) => {
