@@ -14,6 +14,7 @@
     elevation: $('heroElevation'),
     image: $('heroImage'),
     heading: $('heroHeading'),
+    highlight: $('heroHighlight'),
     subtitle: $('heroSubtitle'),
     description: $('heroDescription'),
     status: $('heroStatus'),
@@ -49,6 +50,7 @@
     fields.elevation.value = data.elevation || '';
     fields.image.value = data.background_image_url || '';
     fields.heading.value = data.heading || '';
+    fields.highlight.value = data.highlight_word || '';
     fields.subtitle.value = data.subtitle || '';
     fields.description.value = data.description || '';
     fields.status.value = data.status_text || '';
@@ -115,6 +117,7 @@
       elevation: fields.elevation.value.trim(),
       background_image_url: fields.image.value.trim() || null,
       heading: fields.heading.value.trim(),
+      highlight_word: fields.highlight.value.trim(),
       subtitle: fields.subtitle.value.trim(),
       description: fields.description.value.trim(),
       status_text: fields.status.value.trim(),
