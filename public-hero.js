@@ -60,37 +60,63 @@
         }
       }
 
+
+
+
+
+
+      
       // Main heading
-        const heading = document.getElementById('heroH');
+
+
+
+
+      
+    const heading = document.getElementById('heroH');
 
 if (heading && data.heading) {
-  const text = String(data.heading);
+  const text = String(data.heading).trim();
   const highlight = String(data.highlight_word || '').trim();
 
   heading.replaceChildren();
 
-  if (highlight) {
-    const index = text.toLowerCase().indexOf(highlight.toLowerCase());
+  const index = highlight
+    ? text.toLowerCase().indexOf(highlight.toLowerCase())
+    : -1;
 
-    if (index !== -1) {
-      heading.append(
-        document.createTextNode(text.slice(0, index))
-      );
+  const parts = index >= 0
+    ? [
+        text.slice(0, index),
+        text.slice(index, index + highlight.length),
+        text.slice(index + highlight.length)
+      ]
+    : [text];
 
-      const emphasis = document.createElement('em');
-      emphasis.textContent = text.slice(index, index + highlight.length);
+  parts.forEach((part, partIndex) => {
+    if (!part) return;
 
-      heading.append(
-        emphasis,
-        document.createTextNode(text.slice(index + highlight.length))
-      );
-    } else {
-      heading.textContent = text;
-    }
-  } else {
-    heading.textContent = text;
-  }
+    const element = document.createElement(
+      index >= 0 && partIndex === 1 ? 'em' : 'span'
+    );
+
+    element.className = 'w';
+    element.textContent = part;
+    element.style.animationDelay = `${partIndex * 0.12}s`;
+
+    heading.appendChild(element);
+  });
 }
+
+
+
+    
+
+
+    
+ 
+  
+ 
+
       // Subtitle
       const subtitle = hero.querySelector('.hero-in .sub');
       if (subtitle && data.subtitle) {
