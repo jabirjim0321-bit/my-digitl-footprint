@@ -61,11 +61,36 @@
       }
 
       // Main heading
-      const heading = document.getElementById('heroH');
-      if (heading && data.heading) {
-        heading.textContent = data.heading;
-      }
+        const heading = document.getElementById('heroH');
 
+if (heading && data.heading) {
+  const text = String(data.heading);
+  const highlight = String(data.highlight_word || '').trim();
+
+  heading.replaceChildren();
+
+  if (highlight) {
+    const index = text.toLowerCase().indexOf(highlight.toLowerCase());
+
+    if (index !== -1) {
+      heading.append(
+        document.createTextNode(text.slice(0, index))
+      );
+
+      const emphasis = document.createElement('em');
+      emphasis.textContent = text.slice(index, index + highlight.length);
+
+      heading.append(
+        emphasis,
+        document.createTextNode(text.slice(index + highlight.length))
+      );
+    } else {
+      heading.textContent = text;
+    }
+  } else {
+    heading.textContent = text;
+  }
+}
       // Subtitle
       const subtitle = hero.querySelector('.hero-in .sub');
       if (subtitle && data.subtitle) {
