@@ -221,6 +221,8 @@
       const payload = {
         mdf_legacy_key: newKey,
         mdf_title: title,
+        title: title,
+trip_year: Number.parseInt(year, 10),
         mdf_title_bn: $('journeyTitleBn').value.trim(),
         mdf_year: year,
         mdf_date_en: $('journeyDateEn').value.trim(),
