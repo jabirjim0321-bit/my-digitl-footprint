@@ -664,3 +664,157 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;background:#060a12;p
     overflow-wrap: anywhere;
   }
 }
+
+/* ===== MY DIGITAL FOOTPRINT - MOBILE FINAL FIX ===== */
+
+/* Fix logo letters */
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+  /* Prevent horizontal overflow */
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .nav-in {
+    width: 100%;
+    height: 68px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .nav-in .logo {
+    flex: 1;
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .mark {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .logo-txt {
+    font-size: 9px;
+    letter-spacing: .10em;
+  }
+
+  .logo-txt span {
+    font-size: 8px;
+  }
+
+  .nav-r {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .auth-open-btn {
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .burger {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  /* Home hero: keep tagline below navbar */
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: flex-start;
+    padding-top: 100px;
+  }
+
+  .hero-in {
+    width: 100%;
+    padding-top: 15px;
+    padding-bottom: 55px;
+  }
+
+  .hero .eyebrow {
+    font-size: 9px;
+    letter-spacing: .10em;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 54px);
+    line-height: .98;
+    max-width: 100%;
+    overflow-wrap: normal;
+  }
+
+  /* Footer */
+  footer {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  footer > .wrap {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .foot-big {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(28px, 8.5vw, 54px);
+    line-height: .98;
+    letter-spacing: -.04em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    margin: 45px auto 30px;
+  }
+
+  .foot-bot {
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .foot-bot > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .nav-in {
+    padding-left: 7px;
+    padding-right: 7px;
+    gap: 4px;
+  }
+
+  .logo-txt {
+    font-size: 8px;
+    letter-spacing: .07em;
+  }
+
+  .auth-open-btn {
+    padding: 0 7px;
+    font-size: 9px;
+  }
+}
