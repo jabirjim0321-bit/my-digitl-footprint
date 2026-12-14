@@ -56,6 +56,71 @@
       <article class="card module" id="profile"><div class="module-head"><span class="module-icon">◉</span><span class="pill pill-connected">Connected</span></div><h3>My Profile</h3><p id="profileSummary">Loading your private profile…</p></article>
       <article class="card module" id="settings"><div class="module-head"><span class="module-icon">⚙</span><span class="pill">Basic</span></div><h3>Website Settings</h3><p>Public access is enabled. Owner authentication and admin access are checked by Supabase.</p></article>
     </section>
+    
+    
+<section class="content-manager" id="hero-manager">
+  <div class="section-title content-heading">
+    <div>
+      <div class="eyebrow">Homepage hero settings</div>
+      <h2>Hero Section Manager</h2>
+      <p>Update the homepage hero section. Changes will appear on your public website.</p>
+    </div>
+  </div>
+
+  <article class="card editor-card">
+    <div class="editor-heading">
+      <div>
+        <h3>Homepage Hero Settings</h3>
+        <p>Manage your homepage location, background and text.</p>
+      </div>
+      <span class="pill pill-connected">Admin only</span>
+    </div>
+
+    <form id="heroForm" class="editor-form">
+      <label for="heroLocation">Hero Location</label>
+      <input id="heroLocation" type="text" maxlength="180" placeholder="SAJEK VALLEY, RANGAMATI" required>
+
+      <label for="heroLatitude">Latitude</label>
+      <input id="heroLatitude" type="text" maxlength="50" placeholder="23.38°N">
+
+      <label for="heroLongitude">Longitude</label>
+      <input id="heroLongitude" type="text" maxlength="50" placeholder="92.29°E">
+
+      <label for="heroElevation">Elevation</label>
+      <input id="heroElevation" type="text" maxlength="50" placeholder="1,800 FT">
+
+      <label for="heroImage">Background Image URL</label>
+      <input id="heroImage" type="url" placeholder="https://example.com/image.jpg">
+
+      <label for="heroHeading">Main Heading</label>
+      <input id="heroHeading" type="text" maxlength="250" placeholder="Every Journey Leaves a Footprint." required>
+
+      <label for="heroSubtitle">Subtitle</label>
+      <textarea id="heroSubtitle" rows="3" maxlength="1000" placeholder="Discover my world..."></textarea>
+
+      <label for="heroDescription">Short Description</label>
+      <textarea id="heroDescription" rows="4" maxlength="2000" placeholder="Write a short description..."></textarea>
+
+      <label for="heroStatus">Live Status Text</label>
+      <input id="heroStatus" type="text" maxlength="50" placeholder="LIVE">
+
+      <label class="publish-toggle">
+        <input id="heroEnabled" type="checkbox" checked>
+        <span>
+          <strong>Enable Hero Section</strong>
+          <small>Uncheck to disable the homepage Hero section.</small>
+        </span>
+      </label>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" id="saveHeroBtn" type="submit">Save Hero Settings</button>
+        <button class="btn btn-secondary" id="resetHeroBtn" type="button">Reset Form</button>
+      </div>
+
+      <p id="heroMessage" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+  </article>
+</section>
 
     <section class="content-manager" id="content-editor">
       <div class="section-title content-heading"><div><div class="eyebrow">Supabase content table</div><h2>Content Management</h2><p>Save text for your public website. Visitors can read published items; only the approved owner can manage them.</p></div><button type="button" class="btn btn-secondary" id="refreshContentBtn">↻ Refresh list</button></div>
