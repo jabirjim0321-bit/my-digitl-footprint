@@ -1,0 +1,241 @@
+/* =========================================================
+   MOBILE LAYOUT FIX — MY DIGITAL FOOTPRINT
+   Loaded after all existing stylesheets to prevent overrides.
+   Desktop styles and content are unchanged.
+   ========================================================= */
+
+@media (max-width: 600px) {
+  /* Keep all logo letters on one horizontal line. */
+  .mark {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    box-sizing: border-box;
+  }
+
+  .nav-in {
+    min-height: 76px;
+    height: 76px;
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  .nav-in .logo {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-r {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .logo-txt {
+    font-size: 9px;
+    letter-spacing: .09em;
+    white-space: nowrap;
+  }
+
+  .logo-txt span {
+    font-size: 8px;
+    letter-spacing: .12em;
+  }
+
+  .auth-open-btn {
+    height: 36px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .lang button {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .burger {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+
+  /* The fixed navbar covers the top of the hero.
+     Start hero content below it instead of positioning it behind it. */
+  .hero {
+    display: block;
+    height: auto;
+    min-height: 100svh;
+    min-height: 100vh;
+    padding-top: 76px;
+    box-sizing: border-box;
+  }
+
+  .hero-meta {
+    display: none !important;
+  }
+
+  .hero-in {
+    width: 100%;
+    min-width: 0;
+    padding-top: 28px;
+    padding-bottom: 42px;
+    box-sizing: border-box;
+  }
+
+  .hero .eyebrow {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    font-size: 9px;
+    line-height: 1.7;
+    letter-spacing: .10em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero #heroH {
+    margin-top: 18px !important;
+    min-height: 0;
+    font-size: clamp(39px, 10vw, 54px);
+    line-height: .98;
+    max-width: 100%;
+    overflow-wrap: normal;
+  }
+
+  .hero p.sub {
+    min-height: 0;
+    line-height: 1.65;
+  }
+
+  .hero .hero-cta {
+    gap: 10px;
+  }
+
+  .hero .hero-cta > .btn {
+    min-width: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 24px;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Footer: make the large title fit the viewport without clipping. */
+  footer {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  footer > .wrap {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 18px;
+    padding-right: 18px;
+    box-sizing: border-box;
+  }
+
+  .foot-g {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+
+  .foot-g > div {
+    min-width: 0;
+  }
+
+  .foot-big {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 42px auto 28px;
+    font-size: clamp(18px, 6.1vw, 36px);
+    line-height: 1;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .foot-bot {
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    line-height: 1.6;
+  }
+
+  .foot-bot > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-in {
+    padding-left: 8px;
+    padding-right: 8px;
+    gap: 5px;
+  }
+
+  .nav-in .logo {
+    gap: 6px;
+  }
+
+  .mark {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-txt {
+    font-size: 8px;
+    letter-spacing: .06em;
+  }
+
+  .logo-txt span {
+    font-size: 7px;
+  }
+
+  .auth-open-btn {
+    padding: 0 7px;
+    font-size: 9px;
+  }
+
+  .lang button {
+    padding: 5px 6px;
+  }
+
+  .burger {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .foot-big {
+    font-size: clamp(17px, 5.9vw, 23px);
+  }
+}
