@@ -107,7 +107,33 @@
             <div class="mdf-field"><label for="mdfAboutEmail">Public email (optional)</label><input id="mdfAboutEmail" type="email" maxlength="180"></div>
             <div class="mdf-field"><label for="mdfAboutPhone">Public phone (optional)</label><input id="mdfAboutPhone" type="text" maxlength="60"></div>
             <div class="mdf-field"><label for="mdfAboutHeroImage">Hero image URL (optional)</label><input id="mdfAboutHeroImage" type="text" placeholder="img/bandarban2.jpg or https://…"><small class="mdf-hint">পুরোনো সাইটের Hero image: img/bandarban2.jpg (ইচ্ছা হলে নিজের ছবি দিয়ে বদলান)।</small></div>
-            <div class="mdf-field"><label for="mdfAboutPortrait">Portrait image URL (optional)</label><input id="mdfAboutPortrait" type="text" placeholder="img/your-portrait.jpg or https://…"><small class="mdf-hint">Portrait না দিতে চাইলে খালি রাখুন।</small></div>
+
+<div class="mdf-field">
+  <label for="mdfAboutIntroPortrait">Intro Section Profile Photo URL</label>
+  <input id="mdfAboutIntroPortrait" type="text" placeholder="img/intro-profile.jpg or https://…">
+  <small class="mdf-hint">শুধু Homepage Intro Section-এর Profile Photo পরিবর্তন করবে।</small>
+</div>
+
+<div class="mdf-field">
+  <label for="mdfAboutPortrait">About Me Portrait Photo URL</label>
+  <input id="mdfAboutPortrait" type="text" placeholder="img/about-portrait.jpg or https://…">
+  <small class="mdf-hint">শুধু About Me পেজের Portrait Photo পরিবর্তন করবে।</small>
+</div>
+
+<div class="mdf-field">
+  <label for="mdfCurrentLocation">Currently In</label>
+  <input id="mdfCurrentLocation" type="text" maxlength="140" placeholder="Sylhet, Bangladesh">
+</div>
+
+<div class="mdf-field">
+  <label for="mdfLatestFrameLocation">Latest Frame Location</label>
+  <input id="mdfLatestFrameLocation" type="text" maxlength="140" placeholder="Sajek Valley">
+</div>
+
+<div class="mdf-field">
+  <label for="mdfLatestFrameTime">Latest Frame Time</label>
+  <input id="mdfLatestFrameTime" type="text" maxlength="80" placeholder="5:42 AM">
+</div>
             <div class="mdf-field"><label for="mdfAboutQuote">Quote / headline</label><input id="mdfAboutQuote" type="text" maxlength="260"></div>
             <div class="mdf-field mdf-wide"><label for="mdfAboutBio">Biography</label><textarea id="mdfAboutBio" maxlength="5000" placeholder="Write your own biography…"></textarea></div>
             <div class="mdf-field mdf-wide"><label for="mdfAboutPhilosophy">Travel philosophy</label><textarea id="mdfAboutPhilosophy" maxlength="2500"></textarea></div>
