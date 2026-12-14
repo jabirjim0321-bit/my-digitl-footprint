@@ -125,11 +125,10 @@
       updated_at: new Date().toISOString()
     };
 
-    if (!payload.location || !payload.heading) {
-      showMessage('Location এবং Main Heading পূরণ করুন।', 'error');
-      return;
-    }
-
+    if (!payload.location) {
+  showMessage('Hero Location পূরণ করুন।', 'error');
+  return;
+}
     setFormDisabled(true);
     showMessage('Saving Hero Settings...');
 
