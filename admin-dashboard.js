@@ -1391,8 +1391,7 @@
     const description = $('memoryDescription').value.trim();
     const mediaType = $('memoryMediaType').value;
     const file = $('memoryFile').files?.[0] || null;
-    if (!title) {
-      setMemoryMessage('Please enter a memory title.', 'error');
+    if (!title) {setMemoryMessage('Please enter a memory title.', 'error');
       $('memoryTitle').focus();
       return;
     }
