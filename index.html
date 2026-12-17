@@ -122,18 +122,23 @@
         <div class="map-src">Boundaries: GADM v4.1, ADM2 (64 districts) · simplified for web</div>
       </div>
       <div class="side reveal">
-        <div class="search">
-          <i class="ico" style="--i:url(icons/search.svg)"></i>
-          
-<label for="diarySearch" class="sr-only">
-  Search travel diary
-</label>
+       
+<div class="search">
+  <i class="ico" style="--i:url(icons/search.svg)"></i>
 
-<input id="diarySearch"
-  type="search"
-  data-i18n-ph="dSearch">
+  <label for="dSearch" class="sr-only">
+    Search Bangladesh districts
+  </label>
 
-<div class="sugg glass" id="sugg"></div>
+  <input
+    id="dSearch"
+    type="search"
+    data-i18n-ph="dSearch"
+  >
+
+  <div class="sugg glass" id="sugg"></div>
+</div>
+
         <div class="dcard glass" id="dCard"></div>
         <div class="stat-card glass">
           <div class="ring">
