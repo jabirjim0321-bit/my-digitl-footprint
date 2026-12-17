@@ -310,13 +310,37 @@
       </div>
       <div class="mini-soc" id="miniSoc2"></div>
     </div>
-    <form class="cf glass reveal" id="cf">
-      <div class="fld"><label data-i18n="fName"></label><input required name="name"></div>
-      <div class="fld"><label data-i18n="fEmail"></label><input required type="email" name="email"></div>
-      <div class="fld full"><label data-i18n="fSub"></label><input name="subject"></div>
-      <div class="fld full"><label data-i18n="fMsg"></label><textarea required name="msg"></textarea></div>
-      <div class="send"><span class="note" id="cfNote" data-i18n="fNote"></span><button class="btn btn-pri" type="submit"><span data-i18n="fSend"></span><span class="arr">→</span></button></div>
-    </form>
+    
+<form class="cf glass reveal" id="cf">
+  <div class="fld">
+    <label for="cfName" data-i18n="fName"></label>
+    <input id="cfName" required name="name" type="text">
+  </div>
+
+  <div class="fld">
+    <label for="cfEmail" data-i18n="fEmail"></label>
+    <input id="cfEmail" required type="email" name="email">
+  </div>
+
+  <div class="fld full">
+    <label for="cfSubject" data-i18n="fSub"></label>
+    <input id="cfSubject" name="subject" type="text">
+  </div>
+
+  <div class="fld full">
+    <label for="cfMsg" data-i18n="fMsg"></label>
+    <textarea id="cfMsg" required name="msg"></textarea>
+  </div>
+
+  <div class="send">
+    <span class="note" id="cfNote" data-i18n="fNote"></span>
+    <button class="btn btn-pri" type="submit">
+      <span data-i18n="fSend"></span>
+      <span class="arr">→</span>
+    </button>
+  </div>
+</form>
+
   </div>
 </section>
 
