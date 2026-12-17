@@ -26,6 +26,7 @@
       <a href="#travel-manager"><span class="ico">⌖</span>Travel Diary</a>
       <a href="#journey-manager"><span class="ico">⌁</span>My Journey</a>
       <a href="#memories-manager"><span class="ico">♡</span>Memories</a>
+      <a href="#travel-explorer-manager"><span class="ico">✈</span>Travel Explorer</a>
       <a href="#profile"><span class="ico">◉</span>My Profile</a>
       <a href="#settings"><span class="ico">⚙</span>Settings</a>
       <a href="#bangladesh-map-manager">
@@ -363,6 +364,55 @@
         </article>
       </div>
     </section>
+
+<!-- Travel Explorer Manager -->
+<section id="travel-explorer-manager" class="section">
+  <div class="section-title">
+    <div><h2>Travel Explorer Manager</h2><p>Add, edit, publish or remove destinations shown in the public Travel Explorer.</p></div>
+    <button type="button" class="btn btn-secondary" id="refreshExplorerDestinations">↻ Refresh destinations</button>
+  </div>
+  <div class="content-layout">
+    <article class="card editor-card">
+      <div class="editor-heading"><div><h3 id="explorerFormHeading">Add a destination</h3><p>All fields except Bengali text and photo are required.</p></div><span class="pill pill-connected">Admin only</span></div>
+      <form id="explorerDestinationForm" class="editor-form" enctype="multipart/form-data">
+        <input type="hidden" id="explorerDestinationId">
+        <input type="hidden" id="explorerExistingImage">
+        <input type="hidden" id="explorerExistingImagePath">
+        <label for="explorerName">Destination name (English) <span>Required</span></label>
+        <input id="explorerName" maxlength="160" required>
+        <label for="explorerNameBn">Destination name (বাংলা)</label>
+        <input id="explorerNameBn" maxlength="160">
+        <label for="explorerDistrict">District <span>Required</span></label>
+        <select id="explorerDistrict" required><option value="">Select district</option></select>
+        <label for="explorerCategory">Category <span>Required</span></label>
+        <select id="explorerCategory" required>
+          <option value="1">Mountains</option><option value="2">Rivers</option><option value="3">Beaches</option><option value="4">Forests</option><option value="5">Waterfalls</option><option value="6">Historical Places</option><option value="7">Parks</option><option value="8">Natural Attractions</option>
+        </select>
+        <label for="explorerDescription">Description (English) <span>Required</span></label>
+        <textarea id="explorerDescription" rows="4" maxlength="2500" required></textarea>
+        <label for="explorerDescriptionBn">Description (বাংলা)</label>
+        <textarea id="explorerDescriptionBn" rows="4" maxlength="2500"></textarea>
+        <div class="journey-facts-grid">
+          <div><label for="explorerBest">Best time</label><input id="explorerBest" maxlength="120" placeholder="Nov – Mar"></div>
+          <div><label for="explorerStay">Ideal stay</label><input id="explorerStay" maxlength="120" placeholder="2–3 days"></div>
+        </div>
+        <label for="explorerReach">Getting there</label><input id="explorerReach" maxlength="300">
+        <label for="explorerImage">Destination image</label><input id="explorerImage" type="file" accept="image/jpeg,image/png,image/webp">
+        <small class="field-hint" id="explorerImageHint">Use a clear JPG, PNG or WebP image up to 8 MB. Leave blank while editing to keep the current image.</small>
+        <div id="explorerCurrentImageWrap" class="journey-current-cover hidden"><img id="explorerCurrentImage" alt="Current destination image"><span>Current image</span></div>
+        <label class="publish-toggle"><input id="explorerPublished" type="checkbox" checked><span><strong>Publish this destination</strong><small>Only published destinations appear on the public Travel Explorer. Turn off to save as a draft.</small></span></label>
+        <div class="form-actions"><button class="btn btn-primary" id="saveExplorerDestination" type="submit">Save destination</button><button class="btn btn-secondary" id="resetExplorerDestination" type="button">Clear form</button></div>
+        <p id="explorerDestinationMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </article>
+    <article class="card content-list-card">
+      <div class="editor-heading"><div><h3>Saved destinations</h3><p id="explorerDestinationHint">Loading destinations…</p></div><span class="count-pill" id="explorerDestinationCount">0</span></div>
+      <div id="explorerDestinationList" class="memory-list" aria-live="polite"><p class="empty-state">Loading destinations…</p></div>
+    </article>
+  </div>
+</section>
+<!-- End Travel Explorer Manager -->
+
 <!-- Bangladesh Map Manager -->
 <section id="bangladesh-map-manager" class="section">
   <div class="section-title">
@@ -412,5 +462,6 @@
 <script src="admin-overview-stats.js"></script>
 <script src="data/bd-map.js"></script>
 <script src="bangladesh-map-manager.js"></script>
+<script src="admin-travel-explorer.js"></script>
 </body>
 </html>

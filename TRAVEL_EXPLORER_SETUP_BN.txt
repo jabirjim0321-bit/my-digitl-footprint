@@ -1,0 +1,16 @@
+TRAVEL EXPLORER MANAGER — SETUP (বাংলা)
+
+১) Supabase Dashboard → SQL Editor খুলুন।
+২) এই প্রজেক্টের travel-explorer-manager.sql ফাইলের সম্পূর্ণ SQL কপি করে Run করুন।
+   এটি পুরোনো ১২টি Travel Explorer destination-কে আগের image path-সহ Published অবস্থায় migrate করবে।
+৩) GitHub repository-তে ZIP-এর ভেতরের project files আপলোড/replace করে main branch-এ commit করুন।
+৪) GitHub Pages deploy শেষ হলে Admin Dashboard খুলে sign in করুন।
+৫) বাম পাশের Travel Explorer menu-তে যান। এখানে destination add/edit, image replace,
+   delete এবং Publish/Unpublish করা যাবে।
+৬) Public homepage-এর Travel Explorer section-এ শুধু Published destination দেখা যাবে।
+
+ছবি: JPG, PNG বা WebP; সর্বোচ্চ ৮ MB।
+নিরাপত্তা: browser code-এ service-role/secret key যোগ করবেন না। SQL-এ admin_users allow-list
+দিয়ে database ও Storage write permission সীমাবদ্ধ করা হয়েছে।
+
+যদি SQL Run করার সময় error আসে, error message না দেখে অনুমান করে পরের ধাপে যাবেন না।
