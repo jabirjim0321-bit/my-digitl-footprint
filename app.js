@@ -125,21 +125,84 @@ function renderDCard(){
   $('#tglV').onclick=()=>{ v?visited.delete(k):visited.add(k); LS('visited',[...visited]); paintMap(); toast(`${L(nm)} — ${visited.has(k)?T().visited:T().unvisited}`); };
 }
 function selectD(k){ st.sel = st.sel===k?null:k; paintMap(); }
+
 function mapEvents(){
-  $('#divChips').addEventListener('click',e=>{const b=e.target.closest('[data-div]'); if(b){st.div=b.dataset.div; paintMap();}});
-  $('#progRows').addEventListener('click',e=>{const b=e.target.closest('[data-div]'); if(b){st.div=st.div===b.dataset.div?'all':b.dataset.div; paintMap();}});
-  const inp=$('#dSearch'), sg=$('#sugg');
-  inp.addEventListener('input',()=>{
-    const q=inp.value.trim().toLowerCase();
-    M.districts.forEach(d=>d.el.classList.remove('hit'));
-    if(!q){sg.classList.remove('show');return;}
-    const res=M.districts.filter(d=>{const n=dn(d.n); return n[0].toLowerCase().includes(q)||n[1].includes(q)||d.n.toLowerCase().includes(q);});
-    res.forEach(d=>d.el.classList.add('hit'));
-    sg.innerHTML = res.length? res.slice(0,10).map(d=>`<button data-k="${d.n}"><span>${dn(d.n)[0]} · <span style="font-family:'Hind Siliguri'">${dn(d.n)[1]}</span></span><small>${MDF.divisions[d.div].en}</small></button>`).join('') : `<div class="dempty">—</div>`;
-    sg.classList.add('show');
-  });
-  sg.addEventListener('click',e=>{const b=e.target.closest('[data-k]'); if(!b)return; st.sel=b.dataset.k; st.div='all'; inp.value=dn(b.dataset.k)[lang==='bn'?1:0]; sg.classList.remove('show'); M.districts.forEach(d=>d.el.classList.remove('hit')); paintMap();});
-  document.addEventListener('click',e=>{ if(!e.target.closest('.search')) sg.classList.remove('show'); });
+  const divChips = $('#divChips');
+  const progRows = $('#progRows');
+  const inp = $('#dSearch');
+  const sg = $('#sugg');
+
+  if(divChips){
+    divChips.addEventListener('click',e=>{
+      const b=e.target.closest('[data-div]');
+      if(b){
+        st.div=b.dataset.div;
+        paintMap();
+      }
+    });
+  }
+
+  if(progRows){
+    progRows.addEventListener('click',e=>{
+      const b=e.target.closest('[data-div]');
+      if(b){
+        st.div=st.div===b.dataset.div?'all':b.dataset.div;
+        paintMap();
+      }
+    });
+  }
+
+  if(inp && sg){
+    inp.addEventListener('input',()=>{
+      const q=inp.value.trim().toLowerCase();
+
+      M.districts.forEach(d=>d.el.classList.remove('hit'));
+
+      if(!q){
+        sg.classList.remove('show');
+        return;
+      }
+
+      const res=M.districts.filter(d=>{
+        const n=dn(d.n);
+        return n[0].toLowerCase().includes(q)||
+          n[1].includes(q)||
+          d.n.toLowerCase().includes(q);
+      });
+
+      res.forEach(d=>d.el.classList.add('hit'));
+
+      sg.innerHTML = res.length
+        ? res.slice(0,10).map(d=>
+          `<button data-k="${d.n}">
+            <span>${dn(d.n)[0]} · <span style="font-family:'Hind Siliguri'">${dn(d.n)[1]}</span></span>
+            <small>${MDF.divisions[d.div].en}</small>
+          </button>`
+        ).join('')
+        : `<div class="dempty">—</div>`;
+
+      sg.classList.add('show');
+    });
+
+    sg.addEventListener('click',e=>{
+      const b=e.target.closest('[data-k]');
+      if(!b)return;
+
+      st.sel=b.dataset.k;
+      st.div='all';
+      inp.value=dn(b.dataset.k)[lang==='bn'?1:0];
+      sg.classList.remove('show');
+
+      M.districts.forEach(d=>d.el.classList.remove('hit'));
+      paintMap();
+    });
+
+    document.addEventListener('click',e=>{
+      if(!e.target.closest('.search')){
+        sg.classList.remove('show');
+      }
+    });
+  }
 }
 
 /* ---------------- EXPLORER ---------------- */
