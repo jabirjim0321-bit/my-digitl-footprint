@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Owner Dashboard — MY DIGITAL FOOTPRINT</title>
 <link rel="stylesheet" href="admin-dashboard.css">
+<link rel="stylesheet" href="bangladesh-map-manager.css">
 </head>
 <body>
 <div id="loading" class="main loading">Verifying owner access…</div>
@@ -27,6 +28,9 @@
       <a href="#memories-manager"><span class="ico">♡</span>Memories</a>
       <a href="#profile"><span class="ico">◉</span>My Profile</a>
       <a href="#settings"><span class="ico">⚙</span>Settings</a>
+      <a href="#bangladesh-map-manager">
+  <span class="ico">🗺</span>Bangladesh Map Manager
+</a>
     </nav></div>
     <div class="side-bottom"><a href="index.html">← View public website</a><button id="logoutBtn" type="button">Sign out</button></div>
   </aside>
@@ -359,7 +363,29 @@
         </article>
       </div>
     </section>
+<!-- Bangladesh Map Manager -->
+<section id="bangladesh-map-manager" class="section">
+  <div class="section-title">
+    <div>
+      <h2>Bangladesh Map Manager</h2>
+      <p>Manage divisions, districts, tourist places, photo albums and video galleries.</p>
+    </div>
+  </div>
 
+  <div class="grid">
+    <article class="card wide">
+      <h3>Explore Bangladesh</h3>
+      <p>Select a division and district to manage tourist places.</p>
+
+      <div id="bdMapManager">
+        <p class="empty-state">
+          Bangladesh Map Manager is being configured...
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+<!-- End Bangladesh Map Manager -->
     <div class="section-title"><div><h2>Security status</h2><p>Current owner access checks.</p></div></div>
     <section class="grid">
       <article class="card wide"><div class="status-list">
@@ -384,5 +410,7 @@
 <script src="admin-site-settings.js"></script>
 <script src="journey-manager.js"></script>
 <script src="admin-overview-stats.js"></script>
+<script src="data/bd-map.js"></script>
+<script src="bangladesh-map-manager.js"></script>
 </body>
 </html>
