@@ -25,10 +25,18 @@
     <div class="nav-r">
       <button class="auth-open-btn" id="authOpenBtn" type="button">Admin Login</button>
       <div class="lang" role="group" aria-label="Language">
-        <button data-lang="en" class="on">EN</button><button data-lang="bn">বাং</button>
+<button type="button" data-lang="en" class="on"
+  aria-pressed="true">EN</button>
+<button type="button" data-lang="bn"
+  aria-pressed="false">বাং</button>     
       </div>
-      <button class="burger" id="burger" aria-label="Menu"><i></i></button>
-    </div>
+<button class="burger" id="burger"
+  type="button"
+  aria-label="Open navigation menu"
+  aria-controls="drawer"
+  aria-expanded="false">
+  <i aria-hidden="true"></i>
+</button>    </div>
   </div>
 </header>
 <div class="drawer" id="drawer"><button class="drawer-x" id="drawerX" aria-label="Close">✕</button><div id="drawerLinks"></div></div>
@@ -82,8 +90,8 @@
       <div class="intro-role" data-i18n="introRole"></div>
       <p class="intro-bio" data-i18n="introBio"></p>
       <div class="intro-cols">
-        <div><h4 data-i18n="tInt"></h4><div class="chips" id="intT"></div></div>
-        <div><h4 data-i18n="pInt"></h4><div class="chips" id="phT"></div></div>
+        <div><h3 data-i18n="tInt"></h3><div class="chips" id="intT"></div></div>
+        <div><h3 data-i18n="pInt"></h3><div class="chips" id="phT"></div></div>
       </div>
       <a href="#about" class="btn btn-ghost"><span data-i18n="more"></span><span class="arr">→</span></a>
     </div>
@@ -105,8 +113,10 @@
             <span><i style="background:#334155"></i><span data-i18n="unvisited"></span></span>
             <span><i style="background:#38BDF8"></i><span data-i18n="selected"></span></span>
           </div>
-          <label class="chip" style="cursor:pointer"><input type="checkbox" id="lblT" style="accent-color:#10B981"> Labels</label>
-        </div>
+<label class="chip" for="lblT" style="cursor:pointer">
+  <input type="checkbox" id="lblT" style="accent-color:#10B981">
+  Labels
+</label>        </div>
         <svg class="map-svg" id="mapSvg" role="img" aria-label="Map of Bangladesh districts"></svg>
         <div class="map-tip glass" id="mapTip"></div>
         <div class="map-src">Boundaries: GADM v4.1, ADM2 (64 districts) · simplified for web</div>
@@ -114,8 +124,10 @@
       <div class="side reveal">
         <div class="search">
           <i class="ico" style="--i:url(icons/search.svg)"></i>
-          <input id="dSearch" autocomplete="off" data-i18n-ph="search">
-          <div class="sugg glass" id="sugg"></div>
+<input id="diarySearch"
+  type="search"
+  aria-label="Search travel diary"
+  data-i18n-ph="dSearch">          <div class="sugg glass" id="sugg"></div>
         </div>
         <div class="dcard glass" id="dCard"></div>
         <div class="stat-card glass">
@@ -313,7 +325,12 @@
 <!-- overlays -->
 <div class="lb" id="lb">
   <div class="lb-top"><span class="tag" id="lbN"></span><button class="iconbtn" id="lbX" aria-label="Close">✕</button></div>
-  <div class="lb-stage"><button class="lb-nav lb-prev" id="lbP">←</button><img id="lbImg" alt=""><button class="lb-nav lb-next" id="lbNx">→</button></div>
+  <div class="lb-stage"><button type="button" class="lb-nav lb-prev"
+  id="lbP" aria-label="Previous image">←</button>
+
+<button type="button" class="lb-nav lb-next"
+  id="lbNx" aria-label="Next image">→</button>
+  </div>
   <div class="lb-bot"><div class="lb-cap"><b id="lbT"></b><small id="lbL"></small></div><div class="lb-thumbs" id="lbTh"></div></div>
 </div>
 <div class="modal" id="modal"><div class="modal-c" id="modalC"></div></div>
