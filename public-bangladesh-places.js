@@ -26,18 +26,20 @@
       .mdf-media-grid>div{min-width:0;overflow:hidden;padding:5px;border:1px solid rgba(148,163,184,.15);border-radius:12px;background:rgba(255,255,255,.035);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
       .mdf-media-grid>div:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.45);box-shadow:0 10px 22px rgba(0,0,0,.18)}
       .mdf-media-grid img,.mdf-media-grid video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#080d17}
-      .mdf-media-grid img{cursor:zoom-in}
+      .mdf-media-grid img{cursor:zoom-in;pointer-events:auto;user-select:none;-webkit-user-drag:none}
       .mdf-media-caption{font-size:11px;font-weight:650;color:var(--tx);padding:8px 5px 5px;line-height:1.45;overflow-wrap:anywhere}
       .mdf-public-empty{font-size:12px;color:var(--mu);margin:8px 0;line-height:1.6}
       .mdf-photo-viewer{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(2,6,12,.92);backdrop-filter:blur(10px)}
-      .mdf-photo-viewer.is-open{display:flex}.mdf-photo-viewer img{max-width:min(1100px,94vw);max-height:82vh;object-fit:contain;border-radius:12px;box-shadow:0 25px 80px #0009}.mdf-photo-viewer button{position:absolute;top:18px;right:22px;width:42px;height:42px;border:1px solid #ffffff44;border-radius:50%;background:#ffffff18;color:white;font-size:25px;cursor:pointer}
+      .mdf-photo-viewer.is-open{display:flex!important;visibility:visible!important;opacity:1!important}.mdf-photo-viewer img{max-width:min(1100px,94vw);max-height:82vh;object-fit:contain;border-radius:12px;box-shadow:0 25px 80px #0009}.mdf-photo-viewer button{position:absolute;top:18px;right:22px;width:42px;height:42px;border:1px solid #ffffff44;border-radius:50%;background:#ffffff18;color:white;font-size:25px;cursor:pointer}
       @media(min-width:560px){.mdf-media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
       @media(min-width:900px){.mdf-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(prefers-reduced-motion:reduce){.mdf-media-grid>div{transition:none}}
     `; document.head.append(s);
     const viewer=document.createElement('div');viewer.className='mdf-photo-viewer';viewer.id='mdfPhotoViewer';viewer.innerHTML='<button type="button" aria-label="Close photo">×</button><img alt="Expanded gallery photo">';document.body.append(viewer);
-    viewer.addEventListener('click',e=>{if(e.target===viewer||e.target.tagName==='BUTTON')viewer.classList.remove('is-open');});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')viewer.classList.remove('is-open');});
+    const closeViewer=()=>{viewer.classList.remove('is-open');viewer.style.display='none';viewer.setAttribute('aria-hidden','true');};
+    viewer.addEventListener('click',e=>{if(e.target===viewer||e.target.tagName==='BUTTON')closeViewer();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+    document.addEventListener('click',e=>{const photo=e.target.closest('.mdf-media-grid img');if(!photo)return;const big=$('img',viewer);big.src=photo.currentSrc||photo.src;big.alt=photo.alt||'Gallery photo';viewer.style.display='flex';viewer.style.visibility='visible';viewer.style.opacity='1';viewer.setAttribute('aria-hidden','false');viewer.classList.add('is-open');});
   }
   async function signedMedia(row) {
     const { data, error } = await client.storage.from(BUCKET).createSignedUrl(row.storage_path, 3600);
@@ -80,7 +82,7 @@
           const wrap=document.createElement('div');
           const el=document.createElement(item.media_type==='video'?'video':'img');
           if(item.media_type==='video'){el.src=url;el.controls=true;el.preload='metadata';}else{el.src=url;el.alt=item.title||place.name;el.loading='lazy';}
-          if(item.media_type!=='video')el.addEventListener('click',()=>{const viewer=$('#mdfPhotoViewer');const big=$('img',viewer);big.src=url;big.alt=item.title||place.name;viewer.classList.add('is-open');});
+          if(item.media_type!=='video'){el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',lang('Open photo: ','ছবি বড় করে দেখুন: ')+(item.title||place.name));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});}
           wrap.append(el);const cap=document.createElement('div');cap.className='mdf-media-caption';cap.textContent=item.title||'';wrap.append(cap);grid.append(wrap);
         }
         if(!media?.length){const p=document.createElement('p');p.className='mdf-public-empty';p.textContent=lang('No published photos or videos in this album.','এই অ্যালবামে কোনো প্রকাশিত ছবি বা ভিডিও নেই।');section.append(p);}
