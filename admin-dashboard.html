@@ -51,7 +51,7 @@
     <div class="section-title"><div><h2>Website management</h2><p>Content, Photo/Video Gallery, Travel Diary and My Memories are connected to Supabase.</p></div></div>
     <section class="grid">
 
-      <article class="card module"> <div class="module-head"> <span class="module-icon">⌂</span> <span class="pill pill-connected">Connected</span> </div> <h3>Hero Section Manager</h3> <p>Update homepage location, coordinates, background image, heading and description.</p> <a class="module-link" href="#hero-manager">Open Hero Manager →</a></article>
+      <article class="card module"> <div class="module-head"> <span class="module-icon">⌂</span> <span class="pill pill-connected">Connected</span> </div> <h3>Hero Section Manager</h3> <p>Update homepage location, coordinates, background image and live status.</p> <a class="module-link" href="#hero-manager">Open Hero Manager →</a></article>
 
       <article class="card module"><div class="module-head"><span class="module-icon">✧</span><span class="pill pill-connected">Connected</span></div><h3>Content Management</h3><p>Create, edit, publish and remove website text content. Use the Content section in the left menu.</p><a class="module-link" href="#content-editor">Open Content Manager →</a></article>
       <article class="card module" id="media-card"><div class="module-head"><span class="module-icon">▧</span><span class="pill pill-connected">Connected</span></div><h3>Photo & Video Gallery</h3><p>Upload public photos and videos. Only the approved owner can manage gallery items.</p><a class="module-link" href="#media">Open Gallery Manager →</a></article>
@@ -76,7 +76,7 @@
     <div class="editor-heading">
       <div>
         <h3>Homepage Hero Settings</h3>
-        <p>Manage your homepage location, background and text.</p>
+        <p>Manage your homepage location, coordinates, background image and live status.</p>
       </div>
       <span class="pill pill-connected">Admin only</span>
     </div>
@@ -91,21 +91,11 @@
       <label for="heroLongitude">Longitude</label>
       <input id="heroLongitude" type="text" maxlength="50" placeholder="92.29°E">
 
-      <label for="heroElevation">Elevation</label>
-      <input id="heroElevation" type="text" maxlength="50" placeholder="1,800 FT">
-
       <label for="heroImage">Background Image URL</label>
       <input id="heroImage" type="url" placeholder="https://example.com/image.jpg">
 
-
-      <label for="heroSubtitle">Subtitle</label>
-      <textarea id="heroSubtitle" rows="3" maxlength="1000" placeholder="Discover my world..."></textarea>
-
-      <label for="heroDescription">Short Description</label>
-      <textarea id="heroDescription" rows="4" maxlength="2000" placeholder="Write a short description..."></textarea>
-
       <label for="heroStatus">Live Status Text</label>
-      <input id="heroStatus" type="text" maxlength="50" placeholder="LIVE">
+      <input id="heroStatus" type="text" maxlength="80" placeholder="LIVE">
 
       <label class="publish-toggle">
         <input id="heroEnabled" type="checkbox" checked>
