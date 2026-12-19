@@ -26,39 +26,7 @@ MDF.districts = {
 };
 
 /* ---- visited districts (GADM keys) with a short note ---- */
-MDF.visited = {
-  Dhaka:'Home base — where every journey begins.',
-  "Cox'SBazar":'Three trips. Longest sunsets of my life.',
-  Bandarban:'Nilgiri at sunrise, Boga Lake by night.',
-  Rangamati:'Kaptai Lake by wooden boat.',
-  Khagrachhari:'Gateway to Sajek Valley.',
-  Chittagong:'Patenga, Foy\'s Lake and the hill roads.',
-  Sylhet:'Jaflong, Bisnakandi and Ratargul.',
-  Maulvibazar:'Sreemangal tea estates and seven-layer tea.',
-  Sunamganj:'Tanguar Haor houseboat, monsoon 2023.',
-  Habiganj:'Satchari forest walk.',
-  Khulna:'Launch to the Sundarbans.',
-  Bagerhat:'Sixty Dome Mosque at golden hour.',
-  Satkhira:'Mangrove edges at Munshiganj.',
-  Patuakhali:'Kuakata — sunrise and sunset from one beach.',
-  Barisal:'Overnight launch on the Kirtankhola.',
-  Bhola:'Char lands and endless sky.',
-  Gazipur:'Bhawal forest weekends.',
-  Narayanganj:'Panam Nagar, Sonargaon.',
-  Munshiganj:'Padma riverbanks.',
-  Tangail:'Mohera Zamindar Bari.',
-  Mymensingh:'Brahmaputra evenings.',
-  Netrakona:'Birishiri\'s blue lake.',
-  Comilla:'Mainamati ruins.',
-  Rajshahi:'Padma riverfront and mango season.',
-  Bogra:'Mahasthangarh, oldest city of Bengal.',
-  Dinajpur:'Kantajew Temple terracotta.',
-  Panchagarh:'Kanchenjunga from Tetulia.',
-  Kushtia:'Lalon\'s shrine at dusk.',
-  Chandpur:'Where three rivers meet.',
-  Feni:'Muhuri project dam.',
-  Sirajganj:'Jamuna bridge crossing at dawn.'
-};
+MDF.visited = {};
 
 /* ---- bilingual UI strings ---- */
 MDF.i18n = {
