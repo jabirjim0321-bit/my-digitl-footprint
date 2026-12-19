@@ -117,140 +117,22 @@ MDF.i18n = {
 };
 
 /* ---- destinations ---- */
-MDF.destinations = [
-  {id:'cox', img:'img/cox2.jpg', cat:3, name:["Cox's Bazar",'কক্সবাজার'], d:"Cox'SBazar",
-   desc:['The world\'s longest unbroken natural sea beach — 120 km of sand meeting the Bay of Bengal.','বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত — ১২০ কিমি বালুকাবেলা মিশেছে বঙ্গোপসাগরে।'],
-   best:'Nov – Mar', reach:'Flight or overnight bus from Dhaka', stay:'3–4 days'},
-  {id:'sajek', img:'img/sajek2.jpg', cat:1, name:['Sajek Valley','সাজেক ভ্যালি'], d:'Rangamati',
-   desc:['The “Kingdom of Clouds” — a ridge-top village where mornings begin above a sea of mist.','“মেঘের রাজ্য” — পাহাড়চূড়ার গ্রাম, যেখানে সকাল শুরু হয় কুয়াশার সমুদ্রের ওপরে।'],
-   best:'Jun – Nov', reach:'Via Khagrachhari by jeep (chander gari)', stay:'2 days'},
-  {id:'sylhet', img:'img/sylhet-tea.jpg', cat:8, name:['Sylhet','সিলেট'], d:'Sylhet',
-   desc:['Rolling tea estates, sacred shrines and emerald hills along the Meghalaya border.','ঢেউখেলানো চা বাগান, পবিত্র মাজার আর মেঘালয় সীমান্তের সবুজ পাহাড়।'],
-   best:'Jun – Oct', reach:'Train (Parabat Express) or flight', stay:'3 days'},
-  {id:'bandarban', img:'img/bandarban.jpg', cat:1, name:['Bandarban','বান্দরবান'], d:'Bandarban',
-   desc:['The country\'s highest peaks, Nilgiri\'s cloud viewpoints and the Sangu river\'s quiet bends.','দেশের সর্বোচ্চ শৃঙ্গ, নীলগিরির মেঘ আর সাঙ্গু নদীর নিরব বাঁক।'],
-   best:'Oct – Feb', reach:'Bus from Dhaka / Chattogram', stay:'3–4 days'},
-  {id:'sundarbans', img:'img/sundarbans.jpg', cat:4, name:['Sundarbans','সুন্দরবন'], d:'Khulna',
-   desc:['The largest mangrove forest on Earth — tidal creeks, breathing roots and the Royal Bengal tiger.','পৃথিবীর বৃহত্তম ম্যানগ্রোভ বন — জোয়ার-ভাটার খাল, শ্বাসমূল আর রয়েল বেঙ্গল টাইগার।'],
-   best:'Nov – Feb', reach:'Launch from Khulna or Mongla', stay:'3 days on a boat'},
-  {id:'rangamati', img:'img/rangamati.jpg', cat:2, name:['Rangamati','রাঙ্গামাটি'], d:'Rangamati',
-   desc:['Kaptai Lake\'s turquoise arms wind between hills, floating markets and the iconic hanging bridge.','পাহাড়ের ফাঁকে কাপ্তাই লেকের ফিরোজা জলরাশি, ভাসমান বাজার আর ঝুলন্ত সেতু।'],
-   best:'Jul – Dec', reach:'Bus from Chattogram (2.5 h)', stay:'2 days'},
-  {id:'kuakata', img:'img/kuakata.jpg', cat:3, name:['Kuakata','কুয়াকাটা'], d:'Patuakhali',
-   desc:['“Daughter of the Sea” — one of the rare beaches where you watch both sunrise and sunset.','“সাগরকন্যা” — বিরল সৈকত যেখানে সূর্যোদয় ও সূর্যাস্ত দুটোই দেখা যায়।'],
-   best:'Oct – Mar', reach:'Via Padma Bridge by bus (6 h)', stay:'2 days'},
-  {id:'jaflong', img:'img/jaflong2.jpg', cat:2, name:['Jaflong','জাফলং'], d:'Sylhet',
-   desc:['The clear Piyain river tumbling over stones beneath the Dawki bridge and Khasi hills.','ডাউকি সেতু আর খাসিয়া পাহাড়ের নিচে পাথরের ওপর দিয়ে বয়ে চলা স্বচ্ছ পিয়াইন নদী।'],
-   best:'Jun – Sep', reach:'60 km from Sylhet city by car', stay:'1 day'},
-  {id:'bisnakandi', img:'img/bisnakandi.jpg', cat:5, name:['Bisnakandi','বিছনাকান্দি'], d:'Sylhet',
-   desc:['Layered stone beds and cascading streams where Meghalaya\'s waterfalls spill into Bangladesh.','স্তরে স্তরে পাথর আর ঝরনাধারা — যেখানে মেঘালয়ের জলপ্রপাত নেমে আসে বাংলাদেশে।'],
-   best:'Jun – Oct', reach:'Boat from Hadarpar, Sylhet', stay:'1 day'},
-  {id:'stmartin', img:'img/stmartin.jpg', cat:3, name:["Saint Martin's Island",'সেন্টমার্টিন দ্বীপ'], d:"Cox'SBazar",
-   desc:['Bangladesh\'s only coral island — coconut palms, turquoise shallows and starlit nights.','বাংলাদেশের একমাত্র প্রবাল দ্বীপ — নারকেল গাছ, ফিরোজা জল আর তারাভরা রাত।'],
-   best:'Dec – Feb (permit rules apply)', reach:'Ship from Teknaf / Cox\'s Bazar', stay:'1–2 days'},
-  {id:'ratargul', img:'img/ratargul.jpg', cat:4, name:['Ratargul Swamp Forest','রাতারগুল জলাবন'], d:'Sylhet',
-   desc:['A freshwater swamp forest where boats drift between half-submerged trees in monsoon.','মিঠা পানির জলাবন — বর্ষায় অর্ধনিমজ্জিত গাছের ফাঁকে ভেসে চলে নৌকা।'],
-   best:'Jul – Oct', reach:'26 km from Sylhet city', stay:'Half day'},
-  {id:'tanguar', img:'img/tanguar.jpg', cat:7, name:['Tanguar Haor','টাঙ্গুয়ার হাওর'], d:'Sunamganj',
-   desc:['A vast Ramsar wetland — houseboats, migratory birds and the Meghalaya hills on the horizon.','বিশাল রামসার জলাভূমি — হাউসবোট, পরিযায়ী পাখি আর দিগন্তে মেঘালয়ের পাহাড়।'],
-   best:'Jun – Sep', reach:'Houseboat from Tahirpur', stay:'2 days'}
-];
+MDF.destinations = [];
 
 /* ---- journey timeline ---- */
-MDF.trips = [
-  {yr:'2025', img:'img/sajek.jpg', date:['Aug 14 – 17, 2025','১৪–১৭ আগস্ট, ২০২৫'], t:['Above the Clouds','মেঘের ওপরে'], loc:'Sajek Valley · Khagrachhari · Rangamati',
-   p:['Four friends, one rattling chander gari and a 4:30 AM alarm. We watched the valley fill with cloud like a bowl of milk — and then the sun broke through.','চার বন্ধু, একটা ঝাঁকুনি খাওয়া চাঁদের গাড়ি আর ভোর ৪:৩০-এর অ্যালার্ম। মেঘে ভরে উঠল উপত্যকা — তারপর সূর্য উঠল।'],
-   days:4, dists:3, with:'Rafi, Nabila, Tanvir',
-   plan:[['Day 1','Dhaka → Khagrachhari overnight bus'],['Day 2','Army escort convoy to Sajek, Konglak hike at sunset'],['Day 3','Sunrise at Helipad, Ruilui Para village walk'],['Day 4','Alutila cave & Richhang waterfall on the way back']]},
-  {yr:'2024', img:'img/sundarbans-boat.jpg', date:['Dec 20 – 23, 2024','২০–২৩ ডিসেম্বর, ২০২৪'], t:['Into the Mangroves','ম্যানগ্রোভের গভীরে'], loc:'Sundarbans · Khulna · Bagerhat',
-   p:['Three nights on a wooden launch, no signal, the forest breathing on both sides. We saw tiger pugmarks at Kotka — fresh, the forest guard said.','তিন রাত কাঠের লঞ্চে, নেটওয়ার্ক নেই, দুই পাশে শ্বাস নিচ্ছে বন। কটকায় দেখলাম বাঘের পায়ের ছাপ — একদম তাজা।'],
-   days:4, dists:3, with:'Family',
-   plan:[['Day 1','Khulna jetty, cruise via Pasur river'],['Day 2','Harbaria trail, Kochikhali beach'],['Day 3','Kotka watchtower, Jamtola sea beach'],['Day 4','Karamjal wildlife centre, Sixty Dome Mosque']]},
-  {yr:'2024', img:'img/tanguar.jpg', date:['Jul 5 – 7, 2024','৫–৭ জুলাই, ২০২৪'], t:['The Floating Horizon','ভাসমান দিগন্ত'], loc:'Tanguar Haor · Sunamganj',
-   p:['Monsoon turns the haor into an inland sea. We slept on a houseboat roof, swam at Watchtower and woke to rain drumming on tin.','বর্ষায় হাওর হয়ে যায় অন্তর্দেশীয় সমুদ্র। হাউসবোটের ছাদে ঘুম, ওয়াচটাওয়ারে সাঁতার আর টিনের চালে বৃষ্টির শব্দে ঘুম ভাঙা।'],
-   days:3, dists:2, with:'University friends',
-   plan:[['Day 1','Sunamganj → Tahirpur, board houseboat'],['Day 2','Watchtower swim, Niladri Lake, Barikka Tila'],['Day 3','Jadukata river, back to Sylhet']]},
-  {yr:'2023', img:'img/bandarban.jpg', date:['Jan 10 – 14, 2023','১০–১৪ জানুয়ারি, ২০২৩'], t:['Highest Roads','সর্বোচ্চ পথ'], loc:'Bandarban · Chattogram',
-   p:['The road to Nilgiri switchbacks through cloud. My first solo trip — and the one that made me buy a proper camera.','নীলগিরির পথ মেঘ ভেদ করে এঁকেবেঁকে চলে। আমার প্রথম একা ভ্রমণ — যার পরেই কিনলাম একটা ভালো ক্যামেরা।'],
-   days:5, dists:2, with:'Solo',
-   plan:[['Day 1','Chattogram → Bandarban, Golden Temple'],['Day 2','Nilgiri & Chimbuk'],['Day 3','Boat up the Sangu to Thanchi'],['Day 4','Boga Lake trek'],['Day 5','Nilachal sunset, return']]},
-  {yr:'2022', img:'img/cox.jpg', date:['Nov 2 – 5, 2022','২–৫ নভেম্বর, ২০২২'], t:['Where the Sea Begins','যেখানে সমুদ্র শুরু'], loc:"Cox's Bazar · Inani · Himchari",
-   p:['The marine drive at golden hour is the most beautiful road in the country. I said that then and I still say it.','গোল্ডেন আওয়ারে মেরিন ড্রাইভ দেশের সবচেয়ে সুন্দর রাস্তা। তখনও বলেছি, এখনও বলি।'],
-   days:4, dists:1, with:'Family',
-   plan:[['Day 1','Arrive, Laboni beach sunset'],['Day 2','Marine drive, Himchari waterfall, Inani'],['Day 3','Day trip to Saint Martin\'s'],['Day 4','Burmese market, fly home']]}
-];
+MDF.trips = [];
 
 /* ---- photos ---- */
-MDF.photos = [
-  {src:'img/river-aerial.jpg', c:1, t:'Turquoise Channels', l:'Sylhet'},
-  {src:'img/sajek2.jpg', c:2, t:'Sea of Clouds', l:'Sajek Valley'},
-  {src:'img/cox.jpg', c:3, t:'Last Light', l:"Cox's Bazar"},
-  {src:'img/sundarbans3.jpg', c:4, t:'Mangrove Hours', l:'Sundarbans'},
-  {src:'img/boat-aerial.jpg', c:1, t:'Two on a Boat', l:'Ratargul'},
-  {src:'img/bandarban2.jpg', c:2, t:'Ridge Lines', l:'Bandarban'},
-  {src:'img/cox-man.jpg', c:5, t:'Golden Silhouette', l:"Cox's Bazar"},
-  {src:'img/meghna.jpg', c:1, t:'Meghna Crossing', l:'Chandpur'},
-  {src:'img/sundarbans-deer.jpg', c:4, t:'Spotted Deer', l:'Sundarbans'},
-  {src:'img/kuakata2.jpg', c:3, t:'Morning Haul', l:'Kuakata'},
-  {src:'img/rangamati.jpg', c:2, t:'Kaptai Blues', l:'Rangamati'},
-  {src:'img/train2.jpg', c:5, t:'Window Seat', l:'Dhaka – Sylhet line'},
-  {src:'img/jaflong.jpg', c:1, t:'Piyain Stones', l:'Jaflong'},
-  {src:'img/patuakhali.jpg', c:3, t:'Bay of Bengal', l:'Patuakhali'},
-  {src:'img/sylhet-tea.jpg', c:4, t:'Tea Rows', l:'Sreemangal'},
-  {src:'img/boat-bank.jpg', c:5, t:'Resting Boat', l:'Barishal'},
-  {src:'img/kaptai-fish.jpg', c:1, t:'Lake Fishermen', l:'Kaptai'},
-  {src:'img/ratargul.jpg', c:4, t:'Swamp Forest', l:'Ratargul'}
-];
+MDF.photos = [];
 
 /* ---- videos ---- */
-MDF.videos = [
-  {img:'img/sajek.jpg', c:5, dur:'08:42', t:['Chasing Clouds in Sajek','সাজেকে মেঘের পেছনে'], d:['A 4 AM drive, a sea of clouds, and the sunrise that made the whole trip worth it.','ভোর ৪টার যাত্রা, মেঘের সমুদ্র আর সূর্যোদয় — যার জন্য পুরো ভ্রমণ সার্থক।']},
-  {img:'img/meghna.jpg', c:3, dur:'12:15', t:['Overnight Launch to Barishal','বরিশালগামী রাতের লঞ্চ'], d:['Twelve hours on the Meghna and Kirtankhola — cabins, chai and the river at dawn.','মেঘনা আর কীর্তনখোলায় বারো ঘণ্টা — কেবিন, চা আর ভোরের নদী।']},
-  {img:'img/train.jpg', c:4, dur:'06:30', t:['Parabat Express: Window Seat','পারাবত এক্সপ্রেস: জানালার পাশে'], d:['Dhaka to Sylhet through tea gardens and paddy fields, filmed from one window.','চা বাগান আর ধানক্ষেত পেরিয়ে ঢাকা থেকে সিলেট — এক জানালা থেকে ধারণ করা।']},
-  {img:'img/sundarbans3.jpg', c:2, dur:'15:04', t:['Three Days in the Sundarbans','সুন্দরবনে তিন দিন'], d:['Tidal creeks, deer at dusk and the silence of the largest mangrove forest on Earth.','জোয়ারের খাল, সন্ধ্যার হরিণ আর পৃথিবীর বৃহত্তম ম্যানগ্রোভের নীরবতা।']},
-  {img:'img/cox2.jpg', c:1, dur:'05:18', t:["Cox's Bazar Marine Drive",'কক্সবাজার মেরিন ড্রাইভ'], d:['80 km of coastal road between hills and sea, at golden hour.','পাহাড় আর সমুদ্রের মাঝে ৮০ কিমি উপকূলীয় সড়ক, গোল্ডেন আওয়ারে।']},
-  {img:'img/bisnakandi.jpg', c:2, dur:'04:47', t:['Bisnakandi in the Rains','বর্ষার বিছনাকান্দি'], d:['Stone beds and rushing streams at the foot of Meghalaya.','মেঘালয়ের পাদদেশে পাথর আর খরস্রোতা ঝরনা।']},
-  {img:'img/cox-man.jpg', c:6, dur:'03:12', t:['A Letter to My Younger Self','তরুণ আমার কাছে চিঠি'], d:['Five years of travel in three minutes — a personal reel.','তিন মিনিটে পাঁচ বছরের ভ্রমণ — একটি ব্যক্তিগত রিল।']}
-];
+MDF.videos = [];
 
 /* ---- diary ---- */
-MDF.diary = [
-  {id:1, img:['img/tanguar.jpg','img/boat-aerial.jpg'], date:'July 6, 2024', loc:'Tanguar Haor, Sunamganj',
-   t:['The Night the Haor Turned to Stars','যে রাতে হাওর তারায় ভরে গেল'],
-   body:['The rain stopped a little after nine. Our boatman, Kalam bhai, killed the engine and the silence arrived all at once — a silence so complete I could hear water lapping against the hull and, somewhere far off, a dog barking on a village that looked like an island.',
-         'Then the clouds pulled apart. The haor is so wide and so still in July that the stars weren\'t just above us, they were below us too. We lay on the roof of the houseboat and nobody said anything for a long time. I didn\'t take a single photo. Some nights you only get to keep in your head.',
-         'At dawn the Meghalaya hills appeared on the horizon, blue on blue, and the fishermen were already out. Kalam bhai made tea on a clay stove. It was the best cup of tea I have ever had and I suspect it was mostly sugar.']},
-  {id:2, img:['img/bandarban.jpg','img/bandarban2.jpg'], date:'January 11, 2023', loc:'Nilgiri, Bandarban',
-   t:['Alone at 2,200 Feet','২,২০০ ফুট উচ্চতায় একা'],
-   body:['I had told everyone I wanted to travel alone and then spent the whole bus ride wondering why. Bandarban arrived in the dark — a smell of woodsmoke, a cold that surprised me, a hotel owner who insisted I eat before anything else.',
-         'The jeep to Nilgiri left at five. The road climbs through cloud so thick the driver navigated by memory. And then, suddenly, we were above it: the whole valley under a white ocean, ridge after ridge poking through like the backs of whales.',
-         'I understood then why people climb things. It isn\'t the view. It\'s the moment the world rearranges itself and you realise how small your worries are against all that sky.']},
-  {id:3, img:['img/sundarbans-boat.jpg','img/sundarbans-deer.jpg'], date:'December 22, 2024', loc:'Kotka, Sundarbans',
-   t:['Pugmarks in the Mud','কাদায় বাঘের পায়ের ছাপ'],
-   body:['The forest guard crouched, pointed his rifle barrel at the mud and said, very quietly, "Ajker" — today\'s. Four toes, a wide pad, each print the size of my palm. The tiger had walked this path a few hours before us.',
-         'Nobody talks loudly in the Sundarbans after that. You start hearing everything — the pop of the mud crabs, the rustle of a monitor lizard, the alarm call of a spotted deer that makes everyone freeze.',
-         'We didn\'t see the tiger. Almost nobody does. But I have never felt so clearly that I was a guest somewhere.']},
-  {id:4, img:['img/train2.jpg','img/sylhet-tea.jpg'], date:'March 3, 2024', loc:'Parabat Express, Dhaka → Sylhet',
-   t:['Seven Hours, One Window','সাত ঘণ্টা, এক জানালা'],
-   body:['I booked a window seat on purpose and refused to give it up even when an uncle asked nicely. Forgive me, uncle. The light at Bhairab bridge was worth it.',
-         'Trains are the most honest way to see Bangladesh. Paddy fields, then a bazaar, then children waving, then tea — suddenly, endlessly, tea — rolling up the hills of Sreemangal.',
-         'A jhalmuri seller got on at Akhaura and off at Shaistaganj. I bought three. I regret nothing.']},
-  {id:5, img:['img/kuakata.jpg','img/kuakata2.jpg'], date:'February 14, 2025', loc:'Kuakata, Patuakhali',
-   t:['Sunrise and Sunset, Same Sand','একই বালুতে সূর্যোদয় ও সূর্যাস্ত'],
-   body:['Kuakata promises both a sunrise and a sunset from the same beach and somehow I had never believed it until I stood there at 6 AM watching the sun lift out of the sea to the east.',
-         'By evening we walked west to Lebur Char, and there it was again, sinking into the Bay of Bengal, orange then red then gone.',
-         'Twelve hours, one beach, two suns. Some places are generous like that.']}
-];
+MDF.diary = [];
 
 /* ---- memories ---- */
-MDF.memories = [
-  {img:'img/cox-man.jpg', t:['First Sea','প্রথম সমুদ্র'], d:['The first time I saw the sea, I was nine. This time I brought my father back.','প্রথম সমুদ্র দেখেছিলাম নয় বছর বয়সে। এবার বাবাকে নিয়ে ফিরলাম।'], date:'Nov 2022', loc:"Cox's Bazar", fav:true},
-  {img:'img/sajek2.jpg', t:['4:30 AM Club','ভোর ৪:৩০ ক্লাব'], d:['Four friends, two blankets, one thermos — waiting for the clouds to roll in.','চার বন্ধু, দুটো কম্বল, একটা ফ্লাস্ক — মেঘের অপেক্ষায়।'], date:'Aug 2025', loc:'Sajek', fav:true},
-  {img:'img/kaptai-fish.jpg', t:['The Fisherman\'s Song','জেলের গান'], d:['He sang a Chakma folk song while rowing us across Kaptai. I still hum it.','কাপ্তাই পার হতে হতে তিনি চাকমা লোকগান গাইছিলেন। এখনও গুনগুন করি।'], date:'Oct 2023', loc:'Rangamati', fav:false},
-  {img:'img/train.jpg', t:['Missed Train, Found Friends','ট্রেন মিস, বন্ধু পেলাম'], d:['We missed the 6:40 and spent the day with a tea-stall family in Sreemangal.','৬:৪০-এর ট্রেন মিস করে সারা দিন কাটালাম শ্রীমঙ্গলের এক চায়ের দোকানির পরিবারের সাথে।'], date:'Mar 2024', loc:'Sreemangal', fav:false},
-  {img:'img/patuakhali.jpg', t:['Mother\'s Village','মায়ের গ্রাম'], d:['Walking the river path where my mother grew up, hearing her stories in place.','মায়ের বেড়ে ওঠার নদীপথ ধরে হাঁটা, জায়গায় দাঁড়িয়ে তাঁর গল্প শোনা।'], date:'Apr 2024', loc:'Patuakhali', fav:true},
-  {img:'img/jaflong2.jpg', t:['Cold Water, Warm Hearts','ঠান্ডা জল, উষ্ণ হৃদয়'], d:['The river was freezing. We stayed in for an hour anyway.','নদীর পানি ছিল বরফঠান্ডা। তবুও এক ঘণ্টা ছিলাম।'], date:'Jun 2023', loc:'Jaflong', fav:false}
-];
+MDF.memories = [];
 
 /* ---- social ---- */
 MDF.social = [
