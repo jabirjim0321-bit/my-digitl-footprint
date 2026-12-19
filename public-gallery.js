@@ -180,12 +180,19 @@
       return;
     }
     const rows = Array.isArray(data) ? data : [];
-    if (!rows.length) return;
     const photos = rows.filter(item => item.media_type === 'image');
     const videoRows = rows.filter(item => item.media_type === 'video');
-    // Once the legacy import has been run, make the database the source of truth for the old gallery.
-    if (photos.length) renderDbPhotos(photos);
-    if (videoRows.length) renderDbVideos(videoRows);
+    // An empty published table means an intentionally empty public gallery; never fall back to bundled demo media.
+    renderDbPhotos(photos);
+    renderDbVideos(videoRows);
+    if (!videoRows.length) {
+      videos = [];
+      window.MDF.videos = [];
+      $('#vlist') && ($('#vlist').innerHTML = '<div class="dempty">No videos have been published yet.</div>');
+      $('#vChips') && ($('#vChips').innerHTML = '');
+      const parts = getPlayerParts();
+      if (parts) { parts.realVideo.pause(); parts.realVideo.removeAttribute('src'); parts.realVideo.load(); parts.realVideo.hidden = true; parts.pImg.hidden = true; parts.pBig?.classList.add('mdf-disabled'); parts.pCtrl?.classList.add('mdf-disabled'); }
+    }
   }
 
   // The existing app handles language/filter selection. Re-sync the native DB-backed video player afterward.

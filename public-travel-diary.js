@@ -89,11 +89,15 @@
         .limit(100);
       if (error) throw error;
       cachedRows = Array.isArray(data) ? data : [];
+      // Supabase is the source of truth, including when the published table is empty.
+      if (legacyDiaryGrid) legacyDiaryGrid.hidden = true;
       render();
     } catch (error) {
       console.warn('[MDF Travel Diary] Could not load published entries:', error?.message || error);
-      // Leave the original, static diary visible if the new table is not ready.
-      block.hidden = true;
+      // Do not resurrect bundled demo/personal entries when the database read fails.
+      if (legacyDiaryGrid) legacyDiaryGrid.hidden = true;
+      block.hidden = false;
+      grid.innerHTML = '<div class="mdf-travel-empty">No published travel stories yet.</div>';
     }
   }
 

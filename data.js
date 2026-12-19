@@ -213,26 +213,7 @@ MDF.trips = [
 ];
 
 /* ---- photos ---- */
-MDF.photos = [
-  {src:'img/river-aerial.jpg', c:1, t:'Turquoise Channels', l:'Sylhet'},
-  {src:'img/sajek2.jpg', c:2, t:'Sea of Clouds', l:'Sajek Valley'},
-  {src:'img/cox.jpg', c:3, t:'Last Light', l:"Cox's Bazar"},
-  {src:'img/sundarbans3.jpg', c:4, t:'Mangrove Hours', l:'Sundarbans'},
-  {src:'img/boat-aerial.jpg', c:1, t:'Two on a Boat', l:'Ratargul'},
-  {src:'img/bandarban2.jpg', c:2, t:'Ridge Lines', l:'Bandarban'},
-  {src:'img/cox-man.jpg', c:5, t:'Golden Silhouette', l:"Cox's Bazar"},
-  {src:'img/meghna.jpg', c:1, t:'Meghna Crossing', l:'Chandpur'},
-  {src:'img/sundarbans-deer.jpg', c:4, t:'Spotted Deer', l:'Sundarbans'},
-  {src:'img/kuakata2.jpg', c:3, t:'Morning Haul', l:'Kuakata'},
-  {src:'img/rangamati.jpg', c:2, t:'Kaptai Blues', l:'Rangamati'},
-  {src:'img/train2.jpg', c:5, t:'Window Seat', l:'Dhaka – Sylhet line'},
-  {src:'img/jaflong.jpg', c:1, t:'Piyain Stones', l:'Jaflong'},
-  {src:'img/patuakhali.jpg', c:3, t:'Bay of Bengal', l:'Patuakhali'},
-  {src:'img/sylhet-tea.jpg', c:4, t:'Tea Rows', l:'Sreemangal'},
-  {src:'img/boat-bank.jpg', c:5, t:'Resting Boat', l:'Barishal'},
-  {src:'img/kaptai-fish.jpg', c:1, t:'Lake Fishermen', l:'Kaptai'},
-  {src:'img/ratargul.jpg', c:4, t:'Swamp Forest', l:'Ratargul'}
-];
+MDF.photos = [];
 
 /* ---- videos ---- */
 MDF.videos = [
@@ -246,43 +227,10 @@ MDF.videos = [
 ];
 
 /* ---- diary ---- */
-MDF.diary = [
-  {id:1, img:['img/tanguar.jpg','img/boat-aerial.jpg'], date:'July 6, 2024', loc:'Tanguar Haor, Sunamganj',
-   t:['The Night the Haor Turned to Stars','যে রাতে হাওর তারায় ভরে গেল'],
-   body:['The rain stopped a little after nine. Our boatman, Kalam bhai, killed the engine and the silence arrived all at once — a silence so complete I could hear water lapping against the hull and, somewhere far off, a dog barking on a village that looked like an island.',
-         'Then the clouds pulled apart. The haor is so wide and so still in July that the stars weren\'t just above us, they were below us too. We lay on the roof of the houseboat and nobody said anything for a long time. I didn\'t take a single photo. Some nights you only get to keep in your head.',
-         'At dawn the Meghalaya hills appeared on the horizon, blue on blue, and the fishermen were already out. Kalam bhai made tea on a clay stove. It was the best cup of tea I have ever had and I suspect it was mostly sugar.']},
-  {id:2, img:['img/bandarban.jpg','img/bandarban2.jpg'], date:'January 11, 2023', loc:'Nilgiri, Bandarban',
-   t:['Alone at 2,200 Feet','২,২০০ ফুট উচ্চতায় একা'],
-   body:['I had told everyone I wanted to travel alone and then spent the whole bus ride wondering why. Bandarban arrived in the dark — a smell of woodsmoke, a cold that surprised me, a hotel owner who insisted I eat before anything else.',
-         'The jeep to Nilgiri left at five. The road climbs through cloud so thick the driver navigated by memory. And then, suddenly, we were above it: the whole valley under a white ocean, ridge after ridge poking through like the backs of whales.',
-         'I understood then why people climb things. It isn\'t the view. It\'s the moment the world rearranges itself and you realise how small your worries are against all that sky.']},
-  {id:3, img:['img/sundarbans-boat.jpg','img/sundarbans-deer.jpg'], date:'December 22, 2024', loc:'Kotka, Sundarbans',
-   t:['Pugmarks in the Mud','কাদায় বাঘের পায়ের ছাপ'],
-   body:['The forest guard crouched, pointed his rifle barrel at the mud and said, very quietly, "Ajker" — today\'s. Four toes, a wide pad, each print the size of my palm. The tiger had walked this path a few hours before us.',
-         'Nobody talks loudly in the Sundarbans after that. You start hearing everything — the pop of the mud crabs, the rustle of a monitor lizard, the alarm call of a spotted deer that makes everyone freeze.',
-         'We didn\'t see the tiger. Almost nobody does. But I have never felt so clearly that I was a guest somewhere.']},
-  {id:4, img:['img/train2.jpg','img/sylhet-tea.jpg'], date:'March 3, 2024', loc:'Parabat Express, Dhaka → Sylhet',
-   t:['Seven Hours, One Window','সাত ঘণ্টা, এক জানালা'],
-   body:['I booked a window seat on purpose and refused to give it up even when an uncle asked nicely. Forgive me, uncle. The light at Bhairab bridge was worth it.',
-         'Trains are the most honest way to see Bangladesh. Paddy fields, then a bazaar, then children waving, then tea — suddenly, endlessly, tea — rolling up the hills of Sreemangal.',
-         'A jhalmuri seller got on at Akhaura and off at Shaistaganj. I bought three. I regret nothing.']},
-  {id:5, img:['img/kuakata.jpg','img/kuakata2.jpg'], date:'February 14, 2025', loc:'Kuakata, Patuakhali',
-   t:['Sunrise and Sunset, Same Sand','একই বালুতে সূর্যোদয় ও সূর্যাস্ত'],
-   body:['Kuakata promises both a sunrise and a sunset from the same beach and somehow I had never believed it until I stood there at 6 AM watching the sun lift out of the sea to the east.',
-         'By evening we walked west to Lebur Char, and there it was again, sinking into the Bay of Bengal, orange then red then gone.',
-         'Twelve hours, one beach, two suns. Some places are generous like that.']}
-];
+MDF.diary = [];
 
 /* ---- memories ---- */
-MDF.memories = [
-  {img:'img/cox-man.jpg', t:['First Sea','প্রথম সমুদ্র'], d:['The first time I saw the sea, I was nine. This time I brought my father back.','প্রথম সমুদ্র দেখেছিলাম নয় বছর বয়সে। এবার বাবাকে নিয়ে ফিরলাম।'], date:'Nov 2022', loc:"Cox's Bazar", fav:true},
-  {img:'img/sajek2.jpg', t:['4:30 AM Club','ভোর ৪:৩০ ক্লাব'], d:['Four friends, two blankets, one thermos — waiting for the clouds to roll in.','চার বন্ধু, দুটো কম্বল, একটা ফ্লাস্ক — মেঘের অপেক্ষায়।'], date:'Aug 2025', loc:'Sajek', fav:true},
-  {img:'img/kaptai-fish.jpg', t:['The Fisherman\'s Song','জেলের গান'], d:['He sang a Chakma folk song while rowing us across Kaptai. I still hum it.','কাপ্তাই পার হতে হতে তিনি চাকমা লোকগান গাইছিলেন। এখনও গুনগুন করি।'], date:'Oct 2023', loc:'Rangamati', fav:false},
-  {img:'img/train.jpg', t:['Missed Train, Found Friends','ট্রেন মিস, বন্ধু পেলাম'], d:['We missed the 6:40 and spent the day with a tea-stall family in Sreemangal.','৬:৪০-এর ট্রেন মিস করে সারা দিন কাটালাম শ্রীমঙ্গলের এক চায়ের দোকানির পরিবারের সাথে।'], date:'Mar 2024', loc:'Sreemangal', fav:false},
-  {img:'img/patuakhali.jpg', t:['Mother\'s Village','মায়ের গ্রাম'], d:['Walking the river path where my mother grew up, hearing her stories in place.','মায়ের বেড়ে ওঠার নদীপথ ধরে হাঁটা, জায়গায় দাঁড়িয়ে তাঁর গল্প শোনা।'], date:'Apr 2024', loc:'Patuakhali', fav:true},
-  {img:'img/jaflong2.jpg', t:['Cold Water, Warm Hearts','ঠান্ডা জল, উষ্ণ হৃদয়'], d:['The river was freezing. We stayed in for an hour anyway.','নদীর পানি ছিল বরফঠান্ডা। তবুও এক ঘণ্টা ছিলাম।'], date:'Jun 2023', loc:'Jaflong', fav:false}
-];
+MDF.memories = [];
 
 /* ---- social ---- */
 MDF.social = [
