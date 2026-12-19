@@ -189,28 +189,7 @@ MDF.destinations = [
 ];
 
 /* ---- journey timeline ---- */
-MDF.trips = [
-  {yr:'2025', img:'img/sajek.jpg', date:['Aug 14 – 17, 2025','১৪–১৭ আগস্ট, ২০২৫'], t:['Above the Clouds','মেঘের ওপরে'], loc:'Sajek Valley · Khagrachhari · Rangamati',
-   p:['Four friends, one rattling chander gari and a 4:30 AM alarm. We watched the valley fill with cloud like a bowl of milk — and then the sun broke through.','চার বন্ধু, একটা ঝাঁকুনি খাওয়া চাঁদের গাড়ি আর ভোর ৪:৩০-এর অ্যালার্ম। মেঘে ভরে উঠল উপত্যকা — তারপর সূর্য উঠল।'],
-   days:4, dists:3, with:'Rafi, Nabila, Tanvir',
-   plan:[['Day 1','Dhaka → Khagrachhari overnight bus'],['Day 2','Army escort convoy to Sajek, Konglak hike at sunset'],['Day 3','Sunrise at Helipad, Ruilui Para village walk'],['Day 4','Alutila cave & Richhang waterfall on the way back']]},
-  {yr:'2024', img:'img/sundarbans-boat.jpg', date:['Dec 20 – 23, 2024','২০–২৩ ডিসেম্বর, ২০২৪'], t:['Into the Mangroves','ম্যানগ্রোভের গভীরে'], loc:'Sundarbans · Khulna · Bagerhat',
-   p:['Three nights on a wooden launch, no signal, the forest breathing on both sides. We saw tiger pugmarks at Kotka — fresh, the forest guard said.','তিন রাত কাঠের লঞ্চে, নেটওয়ার্ক নেই, দুই পাশে শ্বাস নিচ্ছে বন। কটকায় দেখলাম বাঘের পায়ের ছাপ — একদম তাজা।'],
-   days:4, dists:3, with:'Family',
-   plan:[['Day 1','Khulna jetty, cruise via Pasur river'],['Day 2','Harbaria trail, Kochikhali beach'],['Day 3','Kotka watchtower, Jamtola sea beach'],['Day 4','Karamjal wildlife centre, Sixty Dome Mosque']]},
-  {yr:'2024', img:'img/tanguar.jpg', date:['Jul 5 – 7, 2024','৫–৭ জুলাই, ২০২৪'], t:['The Floating Horizon','ভাসমান দিগন্ত'], loc:'Tanguar Haor · Sunamganj',
-   p:['Monsoon turns the haor into an inland sea. We slept on a houseboat roof, swam at Watchtower and woke to rain drumming on tin.','বর্ষায় হাওর হয়ে যায় অন্তর্দেশীয় সমুদ্র। হাউসবোটের ছাদে ঘুম, ওয়াচটাওয়ারে সাঁতার আর টিনের চালে বৃষ্টির শব্দে ঘুম ভাঙা।'],
-   days:3, dists:2, with:'University friends',
-   plan:[['Day 1','Sunamganj → Tahirpur, board houseboat'],['Day 2','Watchtower swim, Niladri Lake, Barikka Tila'],['Day 3','Jadukata river, back to Sylhet']]},
-  {yr:'2023', img:'img/bandarban.jpg', date:['Jan 10 – 14, 2023','১০–১৪ জানুয়ারি, ২০২৩'], t:['Highest Roads','সর্বোচ্চ পথ'], loc:'Bandarban · Chattogram',
-   p:['The road to Nilgiri switchbacks through cloud. My first solo trip — and the one that made me buy a proper camera.','নীলগিরির পথ মেঘ ভেদ করে এঁকেবেঁকে চলে। আমার প্রথম একা ভ্রমণ — যার পরেই কিনলাম একটা ভালো ক্যামেরা।'],
-   days:5, dists:2, with:'Solo',
-   plan:[['Day 1','Chattogram → Bandarban, Golden Temple'],['Day 2','Nilgiri & Chimbuk'],['Day 3','Boat up the Sangu to Thanchi'],['Day 4','Boga Lake trek'],['Day 5','Nilachal sunset, return']]},
-  {yr:'2022', img:'img/cox.jpg', date:['Nov 2 – 5, 2022','২–৫ নভেম্বর, ২০২২'], t:['Where the Sea Begins','যেখানে সমুদ্র শুরু'], loc:"Cox's Bazar · Inani · Himchari",
-   p:['The marine drive at golden hour is the most beautiful road in the country. I said that then and I still say it.','গোল্ডেন আওয়ারে মেরিন ড্রাইভ দেশের সবচেয়ে সুন্দর রাস্তা। তখনও বলেছি, এখনও বলি।'],
-   days:4, dists:1, with:'Family',
-   plan:[['Day 1','Arrive, Laboni beach sunset'],['Day 2','Marine drive, Himchari waterfall, Inani'],['Day 3','Day trip to Saint Martin\'s'],['Day 4','Burmese market, fly home']]}
-];
+MDF.trips = [];
 
 /* ---- photos ---- */
 MDF.photos = [];
