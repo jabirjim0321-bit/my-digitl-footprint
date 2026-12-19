@@ -25,10 +25,8 @@
 
       if (error) throw error;
 
-      // Keep the original homepage hero and its CSS background image visible
-      // when no enabled database row is available. Database settings are optional.
       if (!data) {
-        hero.hidden = false;
+        hero.hidden = true;
         return;
       }
 

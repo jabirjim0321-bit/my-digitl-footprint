@@ -85,13 +85,10 @@
         .order('created_at', { ascending: false })
         .limit(100);
       if (error) throw error;
-      if (oldGrid) oldGrid.hidden = true;
       render(Array.isArray(data) ? data : []);
     } catch (error) {
       console.warn('[MDF Memories] Could not load published memories:', error?.message || error);
-      if (oldGrid) oldGrid.hidden = true;
-      block.hidden = false;
-      grid.innerHTML = '<div class="mdf-memory-empty">No published memories are available.</div>';
+      block.hidden = true;
     }
   }
   load();

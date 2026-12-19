@@ -8,9 +8,9 @@ const bnD = s => lang === 'bn' ? String(s).replace(/\d/g, d => '০১২৩৪�
 const IDS = ['home','map','explorer','journey','gallery','videos','diary','memories','social','about','contact'];
 const DIVKEYS = Object.keys(MDF.divisions);
 
-let visited = new Set(LS('visited') || []);
-let bucket = new Set(LS('bucket') || []);
-let favs = new Set(LS('favs') || []);
+let visited = new Set(LS('visited') || Object.keys(MDF.visited));
+let bucket = new Set(LS('bucket') || ['stmartin','sundarbans']);
+let favs = new Set(LS('favs') || MDF.memories.map((m,i)=>m.fav?i:null).filter(x=>x!==null));
 let st = { div:'all', sel:null, cat:0, gcat:0, vcat:0, vid:0, diary:1, dyear:'all', dq:'', mfav:false };
 
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
@@ -220,7 +220,6 @@ function renderExplorer(){
   $('#bkN').textContent=bnD(bucket.size);
   observe();
 }
-window.renderExplorer = renderExplorer;
 function toggleBucket(id){ const d=MDF.destinations.find(x=>x.id===id); if(bucket.has(id)){bucket.delete(id);toast(T().removed)}else{bucket.add(id);toast(T().added+' — '+L(d.name))} LS('bucket',[...bucket]); renderExplorer(); paintMap(); if($('#modal').classList.contains('open')) openDest(id); }
 function openDest(id){
   const d=MDF.destinations.find(x=>x.id===id), dv=M.districts.find(x=>x.n===d.d).div;
@@ -287,12 +286,6 @@ function stopV(){ $('#player').classList.remove('playing'); clearInterval(vTimer
 
 /* ---------------- DIARY ---------------- */
 function renderDiary(){
-  if(!Array.isArray(MDF.diary) || !MDF.diary.length){
-    $('#dYears').innerHTML='';
-    $('#dEntries').innerHTML=`<div class="dempty">${document.body.classList.contains('bn')?'এখনো কোনো ভ্রমণ ডায়েরি প্রকাশিত হয়নি।':'No travel diary entries have been published yet.'}</div>`;
-    $('#journal').innerHTML='';
-    return;
-  }
   const years=['all',...new Set(MDF.diary.map(d=>d.date.slice(-4)))].sort().reverse();
   $('#dYears').innerHTML = years.map(y=>`<button class="chip ${st.dyear===y?'on':''}" data-y="${y}" style="height:32px;font-size:13px">${y==='all'?T().all:bnD(y)}</button>`).join('');
   const q=st.dq.toLowerCase();
