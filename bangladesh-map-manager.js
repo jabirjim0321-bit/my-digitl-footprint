@@ -239,6 +239,84 @@
     setMessage(value?'Published successfully.':'Unpublished. Public visibility is disabled.','success');
     await refresh();
   }
+
+  async function loadDistrictVisited() {
+  const district = $('bdmmDistrict').value;
+  const btn = $('bdmmVisitedToggle');
+  const status = $('bdmmVisitedStatus');
+
+  btn.disabled = true;
+
+  if (!district) {
+    btn.textContent = 'Choose a district first';
+    status.textContent = 'No district selected';
+    return;
+  }
+
+  const { data, error } = await db
+    .from('mdf_visited_districts')
+    .select('district_name')
+    .eq('district_name', district)
+    .eq('is_visited', true)
+    .maybeSingle();
+
+  if (error) {
+    setMessage('Could not load visit status: ' + error.message, 'error');
+    btn.textContent = 'Status unavailable';
+    status.textContent = 'Could not load status';
+    return;
+  }
+
+  const isVisited = !!data;
+  btn.dataset.visited = String(isVisited);
+  btn.textContent = isVisited ? 'Mark as Unvisited' : 'Mark as Visited';
+  status.textContent = isVisited ? 'This district is marked as visited.' : 'This district is not marked as visited.';
+  btn.disabled = false;
+}
+
+async function toggleDistrictVisited() {
+  const district = $('bdmmDistrict').value;
+  const btn = $('bdmmVisitedToggle');
+
+  if (!district) {
+    setMessage('Please choose a district first.', 'error');
+    return;
+  }
+
+  const wasVisited = btn.dataset.visited === 'true';
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+
+  let result;
+
+  if (wasVisited) {
+    result = await db
+      .from('mdf_visited_districts')
+      .delete()
+      .eq('district_name', district);
+  } else {
+    result = await db
+      .from('mdf_visited_districts')
+      .upsert({
+        district_name: district,
+        is_visited: true,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'district_name' });
+  }
+
+  if (result.error) {
+    setMessage('Could not update visit status: ' + result.error.message, 'error');
+    await loadDistrictVisited();
+    return;
+  }
+
+  setMessage(
+    wasVisited ? 'District marked as Unvisited.' : 'District marked as Visited.',
+    'success'
+  );
+
+  await loadDistrictVisited();
+}
   async function boot() {
     const host=$(ROOT_ID); if(!host) return;
     const start=Date.now();
