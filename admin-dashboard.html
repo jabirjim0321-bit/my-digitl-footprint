@@ -215,6 +215,19 @@
           <p id="legacyTravelImportMessage" class="form-message" role="status" aria-live="polite">Not imported yet.</p>
         </div>
       </article>
+      <article class="card editor-card travel-heading-editor">
+        <div class="editor-heading"><div><h3>Travel Diary Section Heading</h3><p>Edit the heading shown above the published travel stories.</p></div><span class="pill pill-connected">Admin only</span></div>
+        <form id="travelHeaderForm" class="editor-form">
+          <label for="travelHeaderEyebrow">Small label</label>
+          <input id="travelHeaderEyebrow" type="text" maxlength="100" value="OWNER JOURNAL" placeholder="OWNER JOURNAL">
+          <label for="travelHeaderTitle">Main heading <span>Required</span></label>
+          <input id="travelHeaderTitle" type="text" maxlength="180" required value="My Travel Stories" placeholder="My Travel Stories">
+          <label for="travelHeaderDescription">Description</label>
+          <textarea id="travelHeaderDescription" rows="3" maxlength="1000" placeholder="Published journeys and memories from across Bangladesh.">Published journeys and memories from across Bangladesh.</textarea>
+          <div class="form-actions"><button class="btn btn-primary" id="saveTravelHeaderBtn" type="submit">Save heading</button></div>
+          <p id="travelHeaderMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </article>
       <div class="content-layout travel-layout">
         <article class="card editor-card">
           <div class="editor-heading"><div><h3 id="travelFormHeading">Add travel entry</h3><p>Save a trip, district, location, date, story and optional cover photo.</p></div><span class="pill pill-connected">Admin only</span></div>
