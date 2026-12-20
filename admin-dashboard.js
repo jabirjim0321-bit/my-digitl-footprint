@@ -640,6 +640,68 @@ actions.append(edit, togglePublish, remove);
     node.className = `form-message ${type}`.trim();
   }
 
+  // Travel Diary section heading — stored in the existing site_content table.
+  const TRAVEL_HEADER_KEY = 'travel_diary_header';
+  const TRAVEL_EYEBROW_KEY = 'travel_diary_eyebrow';
+
+  function setTravelHeaderMessage(message, type = '') {
+    const node = $('travelHeaderMessage');
+    if (!node) return;
+    node.textContent = message;
+    node.className = `form-message ${type}`.trim();
+  }
+
+  async function loadTravelHeader() {
+    const { data, error } = await client
+      .from('site_content')
+      .select('content_key,title,body,is_published')
+      .in('content_key', [TRAVEL_HEADER_KEY, TRAVEL_EYEBROW_KEY]);
+    if (error) {
+      setTravelHeaderMessage(`Could not load heading settings: ${error.message}`, 'error');
+      return;
+    }
+    const rows = Array.isArray(data) ? data : [];
+    const heading = rows.find(row => row.content_key === TRAVEL_HEADER_KEY);
+    const eyebrow = rows.find(row => row.content_key === TRAVEL_EYEBROW_KEY);
+    if (heading) {
+      $('travelHeaderTitle').value = heading.title || 'My Travel Stories';
+      $('travelHeaderDescription').value = heading.body || '';
+    }
+    if (eyebrow) $('travelHeaderEyebrow').value = eyebrow.title || 'OWNER JOURNAL';
+  }
+
+  async function saveTravelHeader(event) {
+    event.preventDefault();
+    const title = $('travelHeaderTitle').value.trim();
+    if (!title) {
+      setTravelHeaderMessage('Please enter the main heading.', 'error');
+      $('travelHeaderTitle').focus();
+      return;
+    }
+    const button = $('saveTravelHeaderBtn');
+    button.disabled = true;
+    button.textContent = 'Saving…';
+    setTravelHeaderMessage('Saving heading settings…', 'info');
+    const now = new Date().toISOString();
+    const published = true;
+    const rows = [
+      { content_key: TRAVEL_HEADER_KEY, title, body: $('travelHeaderDescription').value.trim(), is_published: published, updated_at: now },
+      { content_key: TRAVEL_EYEBROW_KEY, title: $('travelHeaderEyebrow').value.trim() || 'OWNER JOURNAL', body: '', is_published: published, updated_at: now }
+    ];
+    for (const row of rows) {
+      const { error } = await client.from('site_content').upsert(row, { onConflict: 'content_key' });
+      if (error) {
+        button.disabled = false;
+        button.textContent = 'Save heading';
+        setTravelHeaderMessage(`Save failed: ${error.message}`, 'error');
+        return;
+      }
+    }
+    button.disabled = false;
+    button.textContent = 'Save heading';
+    setTravelHeaderMessage('Travel Diary heading saved successfully.', 'success');
+  }
+
   function resetTravelForm() {
     $('travelForm')?.reset();
     if ($('travelId')) $('travelId').value = '';
@@ -740,6 +802,24 @@ actions.append(edit, togglePublish, remove);
         $('travel-manager').scrollIntoView({ behavior: 'smooth', block: 'start' });
         $('travelTitle').focus({ preventScroll: true });
       });
+      const togglePublish = makeElement('button', 'btn btn-secondary btn-small', item.is_published ? 'Unpublish' : 'Publish');
+      togglePublish.type = 'button';
+      togglePublish.addEventListener('click', async () => {
+        const nextStatus = !item.is_published;
+        togglePublish.disabled = true;
+        togglePublish.textContent = 'Updating…';
+        const { error: publishError } = await client.from('travel_diary')
+          .update({ is_published: nextStatus, updated_at: new Date().toISOString() })
+          .eq('id', item.id);
+        if (publishError) {
+          togglePublish.disabled = false;
+          togglePublish.textContent = item.is_published ? 'Unpublish' : 'Publish';
+          setTravelMessage(`Could not change publish status: ${publishError.message}`, 'error');
+          return;
+        }
+        setTravelMessage(nextStatus ? 'Travel story published.' : 'Travel story unpublished.', 'success');
+        await loadTravelDiary();
+      });
       const remove = makeElement('button', 'btn btn-danger btn-small', 'Delete');
       remove.type = 'button';
       remove.addEventListener('click', async () => {
@@ -757,7 +837,7 @@ actions.append(edit, togglePublish, remove);
         setTravelMessage('Travel entry deleted.', 'success');
         await loadTravelDiary();
       });
-      actions.append(edit, remove);
+      actions.append(edit, togglePublish, remove);
       body.append(top, story, actions);
       card.append(body);
       list.append(card);
@@ -1599,6 +1679,9 @@ actions.append(edit, togglePublish, remove);
     $('refreshMediaBtn')?.addEventListener('click', loadMedia);
     $('importLegacyMediaBtn')?.addEventListener('click', importLegacyMedia);
     await loadMedia();
+
+    $('travelHeaderForm')?.addEventListener('submit', saveTravelHeader);
+    await loadTravelHeader();
 
     $('importLegacyTravelBtn')?.addEventListener('click', importLegacyTravelDiary);
     $('travelForm')?.addEventListener('submit', saveTravelDiary);
