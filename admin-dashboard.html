@@ -329,7 +329,7 @@
     <section class="content-manager memories-manager" id="memories-manager">
       <div class="section-title content-heading">
         <div><div class="eyebrow">Supabase · public.my_memories</div><h2>My Memories Management</h2><p>Save meaningful moments, notes, photos and videos. Visitors can read only the memories you publish.</p></div>
-        <button type="button" class="btn btn-secondary" id="refreshMemoriesBtn">↻ Refresh memories</button>
+        <div class="form-actions"><button type="button" class="btn btn-secondary" id="importLegacyMemoriesBtn">Import original 6 memories</button><button type="button" class="btn btn-secondary" id="refreshMemoriesBtn">↻ Refresh memories</button></div>
       </div>
       <div class="content-layout memories-layout">
         <article class="card editor-card">
@@ -347,6 +347,7 @@
             <input id="memoryCategory" type="text" maxlength="80" placeholder="Family, Travel, Friends, Milestone…">
             <label for="memoryLocation">Location (optional)</label>
             <input id="memoryLocation" type="text" maxlength="180" placeholder="Dhaka, Bangladesh">
+            <label class="publish-toggle"><input id="memoryFavourite" type="checkbox"><span><strong>Mark as Favourite ★</strong><small>Show this memory in the Favourites filter.</small></span></label>
             <label for="memoryMediaType">Memory type</label>
             <select id="memoryMediaType">
               <option value="text">Text / Note only</option>
@@ -358,6 +359,7 @@
             <small class="field-hint" id="memoryFileHint">For Photo or Video memories, select a file. On edit, leave this empty to keep the existing file.</small>
             <label class="publish-toggle"><input id="memoryPublished" type="checkbox"><span><strong>Publish this memory</strong><small>Published memories can be read by public visitors. Keep private memories unpublished.</small></span></label>
             <div class="form-actions"><button class="btn btn-primary" id="saveMemoryBtn" type="submit">Save memory</button><button class="btn btn-secondary" id="resetMemoryBtn" type="button">Clear form</button></div>
+            <p id="legacyMemoriesImportMessage" class="form-message" role="status" aria-live="polite"></p>
             <p id="memoryMessage" class="form-message" role="status" aria-live="polite"></p>
           </form>
         </article>

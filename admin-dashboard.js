@@ -1130,7 +1130,7 @@ actions.append(edit, togglePublish, remove);
         storagePath = `legacy-import/memories/original-memory-${index + 1}-${safeLegacyMemoryFilename(filename)}`;
         const ext = filename.split('.').pop()?.toLowerCase();
         const contentType = blob.type || (ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : ext === 'gif' ? 'image/gif' : 'image/jpeg');
-        const { error: uploadError } = await client.storage.from(MEDIA_BUCKET).upload(storagePath, blob, {
+        const { error: uploadError } = await client.storage.from(PRIVATE_MEDIA_BUCKET).upload(storagePath, blob, {
           cacheControl: '3600', contentType, upsert: true
         });
         if (uploadError) throw new Error(`Photo upload failed: ${uploadError.message}`);
@@ -1143,7 +1143,7 @@ actions.append(edit, togglePublish, remove);
           category: item.category,
           location: item.location,
           media_type: 'image',
-          bucket_id: MEDIA_BUCKET,
+          bucket_id: PRIVATE_MEDIA_BUCKET,
           file_path: storagePath,
           is_published: false,
           sort_order: item.sort_order,
@@ -1154,7 +1154,7 @@ actions.append(edit, togglePublish, remove);
         if (insertError) throw new Error(`Database save failed: ${insertError.message}`);
         imported++;
       } catch (error) {
-        if (storagePath) await client.storage.from(MEDIA_BUCKET).remove([storagePath]).catch(() => {});
+        if (storagePath) await client.storage.from(PRIVATE_MEDIA_BUCKET).remove([storagePath]).catch(() => {});
         failures.push(`${item.title}: ${error?.message || 'Unknown error'}`);
       }
     }
@@ -1187,6 +1187,7 @@ actions.append(edit, togglePublish, remove);
     if (bucketField) bucketField.value = MEDIA_BUCKET;
     if ($('memoryMediaType')) $('memoryMediaType').value = 'text';
     if ($('memoryPublished')) $('memoryPublished').checked = false;
+    if ($('memoryFavourite')) $('memoryFavourite').checked = false;
     if ($('memoryFormHeading')) $('memoryFormHeading').textContent = 'Add a memory';
     if ($('saveMemoryBtn')) $('saveMemoryBtn').textContent = 'Save memory';
     if ($('memoryFileHint')) $('memoryFileHint').textContent = 'For Photo or Video memories, select a file. On edit, leave this empty to keep the existing file.';
@@ -1395,7 +1396,7 @@ actions.append(edit, togglePublish, remove);
     list.replaceChildren(makeElement('p', 'empty-state', 'Loading memories…'));
     const { data, error } = await client
       .from('my_memories')
-      .select('id,title,description,memory_date,category,location,media_type,bucket_id,file_path,is_published,sort_order,created_at,updated_at')
+      .select('id,title,description,memory_date,category,location,media_type,bucket_id,file_path,is_published,is_favourite,sort_order,created_at,updated_at')
       .order('memory_date', { ascending: false, nullsFirst: false })
       .order('created_at', { ascending: false })
       .limit(200);
@@ -1440,6 +1441,7 @@ actions.append(edit, togglePublish, remove);
       identity.append(makeElement('div', 'memory-item-meta', meta || (item.media_type === 'text' ? 'Text memory' : item.media_type)));
       if (item.file_path) identity.append(makeElement('div', 'memory-item-meta', item.bucket_id === PRIVATE_MEDIA_BUCKET ? 'Private Storage' : 'Public Storage'));
       const state = makeElement('span', item.is_published ? 'pill pill-published' : 'pill pill-draft', item.is_published ? 'Published' : 'Private');
+      if (item.is_favourite) identity.append(makeElement('span', 'memory-item-meta', '★ Favourite'));
       top.append(identity, state);
       const description = makeElement('p', 'content-item-body', item.description || 'No description');
       const actions = makeElement('div', 'content-item-actions');
@@ -1458,6 +1460,7 @@ actions.append(edit, togglePublish, remove);
         $('memoryMediaType').value = item.media_type || 'text';
         $('memoryFile').value = '';
         $('memoryPublished').checked = !!item.is_published;
+        $('memoryFavourite').checked = !!item.is_favourite;
         $('memoryFormHeading').textContent = 'Edit memory';
         $('saveMemoryBtn').textContent = 'Save changes';
         $('memoryFileHint').textContent = item.file_path
@@ -1591,6 +1594,7 @@ actions.append(edit, togglePublish, remove);
       bucket_id: storedBucket || targetBucket,
       file_path: nextPath,
       is_published: isPublished,
+      is_favourite: $('memoryFavourite')?.checked || false,
       updated_at: new Date().toISOString()
     };
     let result;
