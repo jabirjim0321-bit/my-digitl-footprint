@@ -207,6 +207,28 @@ function mapEvents(){
 
 /* ---------------- EXPLORER ---------------- */
 function renderExplorer(){
+  $('#catChips').innerHTML = T().cats.map((c,i)=>{ const n=i===0?MDF.destinations.length:MDF.destinations.filter(d=>d.cat===i).length; return `<button class="chip ${st.cat===i?'on':''}" data-cat="${i}">${c} <span class="n">${bnD(n)}</span></button>`; }).join('');
+  const list = MDF.destinations.filter(d=>st.cat===0||d.cat===st.cat);
+  $('#destG').innerHTML = list.length ? list.map((d,i)=>{
+    const dv=M.districts.find(x=>x.n===d.d).div;
+    return `<article class="dest reveal" style="transition-delay:${(i%3)*80}ms">
+      <div class="dest-img"><img src="${d.img}" alt="${d.name[0]}" loading="lazy"><span class="dest-cat">${T().cats[d.cat]}</span>
+        <button class="heart ${bucket.has(d.id)?'on':''}" data-bk="${d.id}" aria-label="${T().bucket}"><i class="ico" style="--i:url(icons/heart.svg)"></i></button></div>
+      <div class="dest-b"><span class="loc">${L(dn(d.d))} · ${L([MDF.divisions[dv].en,MDF.divisions[dv].bn])}</span><h3>${L(d.name)}</h3><p>${L(d.desc)}</p>
+        <div class="row"><button class="link" data-det="${d.id}">${T().details} <span>→</span></button><span class="tag">${d.best}</span></div></div>
+    </article>`;}).join('') : `<div class="dempty glass" style="grid-column:1/-1;padding:60px">${L(['Nothing here yet — this category is on the bucket list.','এখনো কিছু নেই — এই ক্যাটাগরি বাকেট লিস্টে আছে।'])}</div>`;
+  $('#bkN').textContent=bnD(bucket.size);
+  observe();
+}
+function toggleBucket(id){ const d=MDF.destinations.find(x=>x.id===id); if(bucket.has(id)){bucket.delete(id);toast(T().removed)}else{bucket.add(id);toast(T().added+' — '+L(d.name))} LS('bucket',[...bucket]); renderExplorer(); paintMap(); if($('#modal').classList.contains('open')) openDest(id); }
+function openDest(id){
+  const d=MDF.destinations.find(x=>x.id===id), dv=M.districts.find(x=>x.n===d.d).div;
+  $('#modalC').innerHTML=`<div class="modal-img"><img src="${d.img}" alt=""><button class="iconbtn modal-x" data-close>✕</button></div>
+    <div class="modal-b"><span class="tag" style="color:var(--sky)">${T().cats[d.cat]} · ${L(dn(d.d))}, ${L([MDF.divisions[dv].en,MDF.divisions[dv].bn])}</span>
+      <h3>${d.name[0]}</h3><div class="bn">${d.name[1]}</div><p>${L(d.desc)}</p>
+      <div class="mfacts"><div><span>${T().best}</span><b>${d.best}</b></div><div><span>${T().reach}</span><b>${d.reach}</b></div><div><span>${T().stay}</span><b>${d.stay}</b></div></div>
+      <div class="modal-acts"><button class="btn ${bucket.has(id)?'btn-ghost':'btn-pri'}" data-bk="${id}">${bucket.has(id)?'✓ ':'+ '}${T().bucket}</button><button class="btn btn-ghost" data-mapgo="${d.d}">${L(['Show on map','মানচিত্রে দেখুন'])}</button></div></div>`;
+  $('#modal').classList.add('open');
 }
 
 /* ---------------- JOURNEY ---------------- */
