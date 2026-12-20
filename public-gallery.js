@@ -210,6 +210,11 @@
   }
 
   renderDbVideos(videoRows);
+    const videoList = $('#vlist');
+const videoChips = $('#vChips');
+
+if (videoList) videoList.style.visibility = 'visible';
+if (videoChips) videoChips.style.visibility = 'visible';
 }
 
   // The existing app handles language/filter selection. Re-sync the native DB-backed video player afterward.
