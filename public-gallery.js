@@ -85,8 +85,10 @@
     }
     return { player, pImg, pBig, pCtrl, realVideo, posterNote };
   }
-  function renderVideoList() {
-if (!window.MDF) return;    const chips = $('#vChips');
+ function renderVideoList() {
+    if (!window.MDF) return;
+
+    const chips = $('#vChips');
     const list = $('#vlist');
     if (!chips || !list) return;
     const namesEn = window.MDF.i18n?.en?.vcats || ['All'];
