@@ -208,16 +208,6 @@ function mapEvents(){
 /* ---------------- EXPLORER ---------------- */
 function renderExplorer(){
 }
-function toggleBucket(id){ const d=MDF.destinations.find(x=>x.id===id); if(bucket.has(id)){bucket.delete(id);toast(T().removed)}else{bucket.add(id);toast(T().added+' — '+L(d.name))} LS('bucket',[...bucket]); renderExplorer(); paintMap(); if($('#modal').classList.contains('open')) openDest(id); }
-function openDest(id){
-  const d=MDF.destinations.find(x=>x.id===id), dv=M.districts.find(x=>x.n===d.d).div;
-  $('#modalC').innerHTML=`<div class="modal-img"><img src="${d.img}" alt=""><button class="iconbtn modal-x" data-close>✕</button></div>
-    <div class="modal-b"><span class="tag" style="color:var(--sky)">${T().cats[d.cat]} · ${L(dn(d.d))}, ${L([MDF.divisions[dv].en,MDF.divisions[dv].bn])}</span>
-      <h3>${d.name[0]}</h3><div class="bn">${d.name[1]}</div><p>${L(d.desc)}</p>
-      <div class="mfacts"><div><span>${T().best}</span><b>${d.best}</b></div><div><span>${T().reach}</span><b>${d.reach}</b></div><div><span>${T().stay}</span><b>${d.stay}</b></div></div>
-      <div class="modal-acts"><button class="btn ${bucket.has(id)?'btn-ghost':'btn-pri'}" data-bk="${id}">${bucket.has(id)?'✓ ':'+ '}${T().bucket}</button><button class="btn btn-ghost" data-mapgo="${d.d}">${L(['Show on map','মানচিত্রে দেখুন'])}</button></div></div>`;
-  $('#modal').classList.add('open');
-}
 
 /* ---------------- JOURNEY ---------------- */
 function renderJourney(){
