@@ -29,10 +29,17 @@
     host.innerHTML = `
       <div class="bdmm-wrap">
         <p class="bdmm-help">Select a division and district, then add tourist places. New places, albums and media are saved as unpublished drafts. Only published items are intended for public display.</p>
-        <div class="bdmm-toolbar">
-          <div><label for="bdmmDivision">Division</label><select id="bdmmDivision"><option value="">All divisions</option></select></div>
-          <div><label for="bdmmDistrict">District (64 districts)</label><select id="bdmmDistrict"><option value="">Choose district</option></select></div>
-        </div>
+       <div class="bdmm-toolbar">
+  <div><label for="bdmmDivision">Division</label><select id="bdmmDivision"><option value="">All divisions</option></select></div>
+  <div><label for="bdmmDistrict">District (64 districts)</label><select id="bdmmDistrict"><option value="">Choose district</option></select></div>
+  <div class="bdmm-visited-control">
+    <label>District Visit Status</label>
+    <button class="btn btn-secondary" type="button" id="bdmmVisitedToggle" disabled>
+      Choose a district first
+    </button>
+    <small id="bdmmVisitedStatus">No district selected</small>
+  </div>
+</div>
         <div class="bdmm-grid">
           <section class="bdmm-panel">
             <h3>Tourist places</h3>
@@ -82,6 +89,8 @@
     };
     div.addEventListener('change', fillDistricts);
     $('bdmmDistrict').addEventListener('change', loadPlaces);
+    $('bdmmVisitedToggle').addEventListener('click', toggleDistrictVisited);
+    $('bdmmDistrict').addEventListener('change', loadDistrictVisited);
     $('bdmmPlaceForm').addEventListener('submit', savePlace);
     $('bdmmAlbumForm').addEventListener('submit', createAlbum);
     $('bdmmAlbumSelect').addEventListener('change', () => {
