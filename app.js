@@ -222,6 +222,7 @@ function renderExplorer(){
   $('#bkN').textContent=bnD(bucket.size);
   observe();
 }
+  window.renderExplorer = renderExplorer;
 function toggleBucket(id){ const d=MDF.destinations.find(x=>x.id===id); if(bucket.has(id)){bucket.delete(id);toast(T().removed)}else{bucket.add(id);toast(T().added+' — '+L(d.name))} LS('bucket',[...bucket]); renderExplorer(); paintMap(); if($('#modal').classList.contains('open')) openDest(id); }
 function openDest(id){
   const d=MDF.destinations.find(x=>x.id===id), dv=M.districts.find(x=>x.n===d.d).div;
