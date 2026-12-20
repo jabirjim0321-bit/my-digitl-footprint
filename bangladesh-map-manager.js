@@ -87,8 +87,10 @@
         .forEach(d => select.add(new Option(d.name, d.name)));
       $('bdmmPlaceList').innerHTML = '<p class="empty-state">Choose a district to see places.</p>';
     };
-    div.addEventListener('change', fillDistricts);
-    $('bdmmDistrict').addEventListener('change', loadPlaces);
+div.addEventListener('change', () => {
+  fillDistricts();
+  loadDistrictVisited();
+});    $('bdmmDistrict').addEventListener('change', loadPlaces);
     $('bdmmVisitedToggle').addEventListener('click', toggleDistrictVisited);
     $('bdmmDistrict').addEventListener('change', loadDistrictVisited);
     $('bdmmPlaceForm').addEventListener('submit', savePlace);
