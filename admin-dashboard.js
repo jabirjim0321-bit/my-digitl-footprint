@@ -286,6 +286,43 @@
         $('media').scrollIntoView({ behavior: 'smooth', block: 'start' });
         $('mediaTitle').focus({ preventScroll: true });
       });
+      
+const togglePublish = makeElement(
+  'button',
+  'btn btn-secondary btn-small',
+  item.is_published ? 'Unpublish' : 'Publish'
+);
+togglePublish.type = 'button';
+
+togglePublish.addEventListener('click', async () => {
+  togglePublish.disabled = true;
+  togglePublish.textContent = 'Updating...';
+
+  const nextStatus = !item.is_published;
+
+  const { error } = await client
+    .from('media_gallery')
+    .update({
+      is_published: nextStatus,
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', item.id);
+
+  if (error) {
+    togglePublish.disabled = false;
+    togglePublish.textContent = item.is_published ? 'Unpublish' : 'Publish';
+    setMediaMessage(`Status update failed: ${error.message}`, 'error');
+    return;
+  }
+
+  setMediaMessage(
+    nextStatus ? 'Media published successfully.' : 'Media unpublished successfully.',
+    'success'
+  );
+
+  await loadMedia();
+});
+
       const remove = makeElement('button', 'btn btn-danger btn-small', 'Delete');
       remove.type = 'button';
       remove.addEventListener('click', async () => {
@@ -312,7 +349,7 @@
         if ($('mediaId').value === item.id) resetMediaForm();
         await loadMedia();
       });
-      actions.append(edit, remove);
+actions.append(edit, togglePublish, remove);
       body.append(top, description, open, actions);
       card.append(body);
       list.append(card);
