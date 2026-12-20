@@ -374,6 +374,6 @@ $('#diarySearch').addEventListener('input',e=>{st.dq=e.target.value; renderDiary
 $('#cf').addEventListener('submit',e=>{e.preventDefault(); const n=$('#cfNote'); n.textContent=T().fOk; n.classList.add('ok'); e.target.reset(); toast(T().fOk); setTimeout(()=>{n.textContent=T().fNote;n.classList.remove('ok')},5000);});
 $('#totop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',onScroll,{passive:true});
-
+MDF.destinations = [];
 buildMap(); mapEvents(); renderAll();
 })();
