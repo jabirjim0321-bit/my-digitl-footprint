@@ -8,7 +8,7 @@ const bnD = s => lang === 'bn' ? String(s).replace(/\d/g, d => '০১২৩৪�
 const IDS = ['home','map','explorer','journey','gallery','videos','diary','memories','social','about','contact'];
 const DIVKEYS = Object.keys(MDF.divisions);
 
-let visited = new Set(LS('visited') || Object.keys(MDF.visited));
+let visited = new Set();
 let bucket = new Set(LS('bucket') || ['stmartin','sundarbans']);
 let favs = new Set(LS('favs') || MDF.memories.map((m,i)=>m.fav?i:null).filter(x=>x!==null));
 let st = { div:'all', sel:null, cat:0, gcat:0, vcat:0, vid:0, diary:1, dyear:'all', dq:'', mfav:false };
@@ -122,8 +122,41 @@ function renderDCard(){
     <div class="meta"><span class="pill">${T().division}: ${L([dv.en,dv.bn])}</span><span class="pill ${v?'v':''}">${v?'● '+T().visited:'○ '+T().unvisited}</span></div>
     <div class="rel">${v&&MDF.visited[k]?`“${MDF.visited[k]}”`:''}${rel.length?`<div style="margin-top:6px">${L(['Highlights','আকর্ষণ'])}: <b>${rel.join(', ')}</b></div>`:''}</div>
     <div class="acts"><button class="btn ${v?'btn-ghost':'btn-pri'}" id="tglV">${v?T().markU:T().markV}</button>${v?`<a href="#journey" class="btn btn-ghost">${T().viewTrips}</a>`:''}</div>`;
-  $('#tglV').onclick=()=>{ v?visited.delete(k):visited.add(k); LS('visited',[...visited]); paintMap(); toast(`${L(nm)} — ${visited.has(k)?T().visited:T().unvisited}`); };
-}
+$('#tglV').onclick = async () => {
+  const next = !visited.has(k);
+  const client = window.mdfSupabase;
+
+  if (!client) {
+    toast('Please sign in as the website owner first.');
+    return;
+  }
+
+  const { data: { user } } = await client.auth.getUser();
+
+  if (!user) {
+    toast('Please sign in as the website owner first.');
+    return;
+  }
+
+  const { error } = await client
+    .from('mdf_visited_districts')
+    .upsert({
+      district_name: k,
+      is_visited: next,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'district_name' });
+
+  if (error) {
+    console.error('Visited district update failed:', error);
+    toast('Could not update visited status.');
+    return;
+  }
+
+  next ? visited.add(k) : visited.delete(k);
+  LS('visited', [...visited]);
+  paintMap();
+  toast(`${L(nm)} — ${next ? T().visited : T().unvisited}`);
+};}
 function selectD(k){ st.sel = st.sel===k?null:k; paintMap(); }
 
 function mapEvents(){
@@ -322,7 +355,35 @@ function onScroll(){
 
 /* ---------------- render all ---------------- */
 function renderAll(){ applyStatic(); renderSocial(); paintMap(); renderExplorer(); renderJourney(); renderGallery(); renderVideos(); renderDiary(); renderMemories(); observe(); onScroll(); }
+async function loadVisitedFromSupabase() {
+  let attempts = 0;
 
+  const timer = setInterval(async () => {
+    attempts++;
+
+    const client = window.mdfSupabase;
+
+    if (client) {
+      clearInterval(timer);
+
+      const { data, error } = await client
+        .from('mdf_visited_districts')
+        .select('district_name')
+        .eq('is_visited', true);
+
+      if (error) {
+        console.error('Could not load visited districts:', error);
+        return;
+      }
+
+      visited = new Set((data || []).map(row => row.district_name));
+      LS('visited', [...visited]);
+      paintMap();
+    } else if (attempts >= 120) {
+      clearInterval(timer);
+    }
+  }, 250);
+}
 /* ---------------- events ---------------- */
 document.addEventListener('click',e=>{
   const t=e.target;
@@ -375,5 +436,7 @@ $('#cf').addEventListener('submit',e=>{e.preventDefault(); const n=$('#cfNote');
 $('#totop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 addEventListener('scroll',onScroll,{passive:true});
 MDF.destinations = [];
-buildMap(); mapEvents(); renderAll();
-})();
+buildMap();
+mapEvents();
+renderAll();
+loadVisitedFromSupabase();})();
