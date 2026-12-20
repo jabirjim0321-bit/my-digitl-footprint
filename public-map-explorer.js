@@ -32,25 +32,18 @@
     Brahamanbaria: ['Brahmanbaria', 'Brahamanbaria']
   };
 
-  const districtByKey = new Map(MAP.districts.map(d => [d.n, d]));
-  const manualVisited = () => {
-    try {
-      const saved = localStorage.getItem('mdf_visited');
-      const parsed = saved ? JSON.parse(saved) : Object.keys(MDF.visited || {});
-      return new Set(Array.isArray(parsed) ? parsed : Object.keys(MDF.visited || {}));
-    } catch (_) {
-      return new Set(Object.keys(MDF.visited || {}));
-    }
-  };
+    const districtByKey = new Map(MAP.districts.map(d => [d.n, d]));
 
+  let manualVisitedSet = new Set();
   let journeyVisited = new Set();
   let publishedJourneys = [];
   let mapReady = false;
   let mapSyncQueued = false;
 
   function getVisitedSet() {
-    return new Set([...manualVisited(), ...journeyVisited]);
+    return new Set([...manualVisitedSet, ...journeyVisited]);
   }
+  
 
   function journeyDistrictsFromRows(rows) {
     const haystack = rows.map(row => [row.mdf_location, row.mdf_title, row.mdf_story_en]
@@ -375,17 +368,33 @@
       console.warn('[MDF Map & Explorer] Supabase client unavailable; the original map remains usable.');
       return;
     }
+      // Load manually visited districts from Supabase.
+    const { data: visitedData, error: visitedError } = await client
+      .from('mdf_visited_districts')
+      .select('district_name')
+      .eq('is_visited', true);
+
+    if (visitedError) {
+      console.warn('[MDF Map & Explorer] Could not load visited districts:', visitedError.message);
+    } else {
+      manualVisitedSet = new Set(
+        (visitedData || []).map(row => row.district_name)
+      );
+    }
+
+    // Load published My Journey entries.
     const { data, error } = await client.from('journey_timeline')
       .select('mdf_title,mdf_title_bn,mdf_year,mdf_location,mdf_story_en,mdf_is_published')
       .eq('mdf_is_published', true)
       .limit(100);
+
     if (error) {
       console.warn('[MDF Map & Explorer] Could not sync journey districts:', error.message);
-      return;
+    } else {
+      publishedJourneys = Array.isArray(data) ? data : [];
+      journeyVisited = journeyDistrictsFromRows(publishedJourneys);
     }
-    publishedJourneys = Array.isArray(data) ? data : [];
-    journeyVisited = journeyDistrictsFromRows(publishedJourneys);
-    // The existing localStorage marks remain intact; published journeys add a second source of visited status.
+
     syncMap();
     decorateExplorerCards();
   }
