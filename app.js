@@ -303,6 +303,8 @@ function renderDiary(){
 
 /* ---------------- MEMORIES ---------------- */
 function renderMemories(){
+  // The Supabase-powered public renderer owns this section when available.
+  if(window.mdfMemoriesManaged) return;
   $('#mChips').innerHTML = `<button class="chip ${!st.mfav?'on':''}" data-mf="0">${T().mAll} <span class="n">${bnD(MDF.memories.length)}</span></button><button class="chip ${st.mfav?'on':''}" data-mf="1">★ ${T().mFav} <span class="n">${bnD(favs.size)}</span></button>`;
   $('#memG').innerHTML = MDF.memories.map((m,i)=>`<div class="mem reveal ${st.mfav&&!favs.has(i)?'hide':''}"><span class="tape"></span><img src="${m.img}" alt="" loading="lazy"><button class="star ${favs.has(i)?'on':''}" data-fav="${i}" aria-label="Favourite">★</button><h3>${L(m.t)}</h3><p>${L(m.d)}</p><div class="mm"><span>${m.date}</span><span>◉ ${m.loc}</span></div></div>`).join('');
   observe();

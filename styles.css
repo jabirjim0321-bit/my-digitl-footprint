@@ -361,7 +361,7 @@ body.bn .journal .body{font-family:'Hind Siliguri'}
 .mem:nth-child(3n+2){transform:rotate(1.2deg)}
 .mem:nth-child(3n){transform:rotate(-.6deg)}
 .mem:hover{transform:rotate(0) translateY(-8px) scale(1.02);z-index:2}
-.mem img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
+.mem img,.mem video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
 .mem .tape{position:absolute;top:-10px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(56,189,248,.35);backdrop-filter:blur(2px)}
 .mem h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.05;margin:16px 4px 6px}
 .mem p{font-size:14px;color:#4a5263;margin:0 4px;text-wrap:pretty}

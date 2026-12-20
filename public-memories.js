@@ -1,11 +1,14 @@
 /* MY DIGITAL FOOTPRINT — Dashboard-managed Moments I'll carry cards. */
 (() => {
   'use strict';
+  // Claim the public Memories section before app.js performs its legacy render.
+  window.mdfMemoriesManaged = true;
   const client = window.mdfSupabase;
   const root = document.querySelector('#memories .wrap');
   const grid = document.getElementById('memG');
   const chips = document.getElementById('mChips');
   if (!root || !grid || !chips || !client?.from) return;
+  grid.innerHTML = '<p class="lede">Loading published memories…</p>';
   const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const urlFor = item => {
     if (!item.file_path || item.bucket_id === 'mdf-private-media') return '';
@@ -42,7 +45,8 @@
       rows = Array.isArray(data) ? data : [];
       render();
     } catch (error) {
-      console.warn('[MDF Memories] Could not load Dashboard memories. Apply my-memories-favourites.sql:', error?.message || error);
+      console.warn('[MDF Memories] Could not load published memories:', error?.message || error);
+      grid.innerHTML = '<p class="lede">Memories are temporarily unavailable. Please refresh the page.</p>';
     }
   }
   load();
