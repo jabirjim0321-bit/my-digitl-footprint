@@ -166,27 +166,52 @@
     renderVideoList();
   }
   async function load() {
-    if (!client || typeof client.from !== 'function' || !window.MDF) {
-      console.warn('[MDF Gallery] Supabase client or original website data is unavailable; static gallery remains visible.');
-      return;
-    }
-    const { data, error } = await client.from('media_gallery')
-      .select('title,title_bn,description,description_bn,media_type,bucket_id,file_path,poster_path,poster_only,category,location,duration,is_published,created_at')
-      .eq('is_published', true)
-      .order('created_at', { ascending: false })
-      .limit(250);
-    if (error) {
-      console.error('[MDF Gallery] Database gallery could not be loaded. Static gallery remains visible:', error.message);
-      return;
-    }
-    const rows = Array.isArray(data) ? data : [];
-    if (!rows.length) return;
-    const photos = rows.filter(item => item.media_type === 'image');
-    const videoRows = rows.filter(item => item.media_type === 'video');
-    // Once the legacy import has been run, make the database the source of truth for the old gallery.
-    if (photos.length) renderDbPhotos(photos);
-    if (videoRows.length) renderDbVideos(videoRows);
+  const grid = $('#mason');
+
+  if (grid) {
+    grid.innerHTML = '<p class="dempty">Loading photos...</p>';
   }
+
+  if (!client || typeof client.from !== 'function' || !window.MDF) {
+    if (grid) {
+      grid.innerHTML = '<p class="dempty">Gallery is temporarily unavailable.</p>';
+      grid.style.visibility = 'visible';
+    }
+    console.warn('[MDF Gallery] Supabase client or website data is unavailable.');
+    return;
+  }
+
+  const { data, error } = await client.from('media_gallery')
+    .select('title,title_bn,description,description_bn,media_type,bucket_id,file_path,poster_path,poster_only,category,location,duration,is_published,created_at')
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+    .limit(250);
+
+  if (error) {
+    console.error('[MDF Gallery] Database gallery could not be loaded:', error.message);
+
+    if (grid) {
+      grid.innerHTML = '<p class="dempty">Gallery could not be loaded.</p>';
+      grid.style.visibility = 'visible';
+    }
+    return;
+  }
+
+  const rows = Array.isArray(data) ? data : [];
+  const photos = rows.filter(item => item.media_type === 'image');
+  const videoRows = rows.filter(item => item.media_type === 'video');
+
+  // Always replace static photos, even when there are no published photos.
+  renderDbPhotos(photos);
+
+  if (grid) {
+    grid.style.visibility = 'visible';
+  }
+
+  if (videoRows.length) {
+    renderDbVideos(videoRows);
+  }
+}
 
   // The existing app handles language/filter selection. Re-sync the native DB-backed video player afterward.
   document.addEventListener('click', event => {
