@@ -54,6 +54,7 @@ section.innerHTML = '<div class="mdf-journey-loading">Loading journeys...</div>'
           <button class="link" data-trip="${index}">${labels[3]} <span>↓</span></button></div>
       </div>`;
     }).join('');
+    section.style.visibility = 'visible';
     section.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
       const placeholder = document.createElement('div');
       placeholder.className = 'mdf-journey-no-cover';
@@ -77,6 +78,7 @@ render(publishedRows);
     } catch (error) {
      console.error('[MDF My Journey] Could not load published timeline.', error?.message || error);
 section.innerHTML = '<div class="mdf-journey-loading">Journey data could not be loaded.</div>';
+      section.style.visibility = 'visible';
     }
   }
   document.addEventListener('click', (event) => {
