@@ -205,6 +205,8 @@ function mapEvents(){
   }
 }
 
+
+  
 /* ---------------- EXPLORER ---------------- */
 function renderExplorer(){
   $('#catChips').innerHTML = T().cats.map((c,i)=>{ const n=i===0?MDF.destinations.length:MDF.destinations.filter(d=>d.cat===i).length; return `<button class="chip ${st.cat===i?'on':''}" data-cat="${i}">${c} <span class="n">${bnD(n)}</span></button>`; }).join('');
