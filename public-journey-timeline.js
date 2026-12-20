@@ -86,5 +86,10 @@ section.innerHTML = '<div class="mdf-journey-loading">Journey data could not be 
       window.setTimeout(() => render(publishedRows), 0);
     }
   });
+  window.addEventListener('load', () => {
+  if (publishedRows.length === 0) {
+    section.style.visibility = 'visible';
+  }
+});
   load();
 })();
