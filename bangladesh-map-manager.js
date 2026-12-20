@@ -263,11 +263,11 @@ div.addEventListener('change', () => {
     .maybeSingle();
 
   if (error) {
-    setMessage('Could not load visit status: ' + error.message, 'error');
-    btn.textContent = 'Status unavailable';
-    status.textContent = 'Could not load status';
-    return;
-  }
+  setMessage('Could not load visit status: ' + error.message, 'error');
+  btn.textContent = 'Status unavailable';
+  status.textContent = error.message;
+  return;
+}
 
   const isVisited = !!data;
   btn.dataset.visited = String(isVisited);
