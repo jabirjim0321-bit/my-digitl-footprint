@@ -7,6 +7,8 @@
   const BUCKET = 'mdf-public-media';
   const section = document.getElementById('tl');
   if (!section) return;
+  // Hide old static timeline until Supabase data is loaded.
+section.innerHTML = '<div class="mdf-journey-loading">Loading journeys...</div>';
   const client = window.mdfSupabase;
   if (!client || typeof client.from !== 'function') {
     console.warn('[MDF My Journey] Supabase client unavailable; keeping the original timeline.');
@@ -70,10 +72,11 @@
         .limit(100);
       if (error) throw error;
       publishedRows = Array.isArray(data) ? data : [];
-      if (publishedRows.length) render(publishedRows);
+render(publishedRows);
+    
     } catch (error) {
-      // Keep the original static MDF.trips timeline visible if the table/columns are not ready.
-      console.warn('[MDF My Journey] Could not load the published timeline; showing original data.js trips.', error?.message || error);
+     console.error('[MDF My Journey] Could not load published timeline.', error?.message || error);
+section.innerHTML = '<div class="mdf-journey-loading">Journey data could not be loaded.</div>';
     }
   }
   document.addEventListener('click', (event) => {
