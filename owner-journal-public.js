@@ -7,6 +7,7 @@
 
   const client = window.mdfSupabase;
   const list = document.getElementById('ownerJournalPublicList');
+  const timeline = document.getElementById('ownerJournalTimeline');
 
   if (!client || !list) return;
 
@@ -84,6 +85,83 @@
     });
   }
 
+  function renderTimeline(entries) {
+  if (!timeline) return;
+
+  if (!entries.length) {
+    timeline.innerHTML = '';
+    return;
+  }
+
+  const ordered = [...entries].sort((a, b) =>
+    new Date(a.entry_date || '1970-01-01') -
+    new Date(b.entry_date || '1970-01-01')
+  );
+
+  let lastYear = '';
+
+  timeline.innerHTML = `
+    <div class="oj-timeline">
+      ${ordered.map((entry, index) => {
+        const year = (entry.entry_date || '').slice(0, 4) || 'Undated';
+        const yearLabel = year !== lastYear
+          ? `<div class="oj-timeline-year">${escapeHTML(year)}</div>`
+          : '';
+
+        lastYear = year;
+
+        const excerpt = String(entry.content || '').slice(0, 160);
+
+        return `
+          ${yearLabel}
+          <article class="oj-timeline-item"
+                   data-oj-timeline-index="${index}"
+                   tabindex="0"
+                   role="button"
+                   aria-label="Read ${escapeHTML(entry.title)}">
+
+            <div class="oj-timeline-date">
+              ${escapeHTML(entry.entry_date || '')}
+            </div>
+
+            <div class="oj-timeline-card">
+              ${entry.featured
+                ? '<span class="oj-timeline-featured">FEATURED MEMORY</span>'
+                : ''}
+
+              <h3 class="oj-timeline-title">
+                ${escapeHTML(entry.title)}
+              </h3>
+
+              <p class="oj-timeline-excerpt">
+                ${escapeHTML(excerpt)}
+              </p>
+
+              <span class="oj-read-more">READ JOURNAL →</span>
+            </div>
+          </article>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  timeline.querySelectorAll('.oj-timeline-item').forEach(item => {
+    const open = () => {
+      const entry = ordered[Number(item.dataset.ojTimelineIndex)];
+      if (entry) openDetails(entry, getCover(entry));
+    };
+
+    item.addEventListener('click', open);
+
+    item.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
   async function loadPublicJournal() {
     list.innerHTML = '<p>Loading journal...</p>';
 
@@ -99,6 +177,7 @@
       list.innerHTML = '<p>Journal is temporarily unavailable.</p>';
       return;
     }
+    renderTimeline(entries);
 
     const now = Date.now();
 
