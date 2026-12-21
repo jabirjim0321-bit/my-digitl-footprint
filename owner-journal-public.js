@@ -177,7 +177,6 @@
       list.innerHTML = '<p>Journal is temporarily unavailable.</p>';
       return;
     }
-    renderTimeline(entries);
 
     const now = Date.now();
 
@@ -185,6 +184,8 @@
       !entry.unlock_date ||
       new Date(entry.unlock_date).getTime() <= now
     );
+
+        renderTimeline(entries);
 
     if (!entries.length) {
       list.innerHTML = '<p>No public journal entries yet.</p>';
