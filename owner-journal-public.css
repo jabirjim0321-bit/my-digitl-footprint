@@ -949,3 +949,32 @@
     text-align: center;
   }
 }
+
+
+
+/* OWNER JOURNAL — VINTAGE LEATHER HERO IMAGE */
+
+#owner-journal .oj-archive-hero-image {
+  width: 100%;
+  max-width: 390px;
+  justify-self: center;
+  overflow: hidden;
+  border: 5px solid #a77b3e;
+  border-radius: 8px;
+  background: #2a190f;
+  box-shadow: 0 20px 45px rgba(0,0,0,.55);
+}
+
+#owner-journal .oj-archive-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  #owner-journal .oj-archive-hero-image {
+    max-width: 300px;
+  }
+}
