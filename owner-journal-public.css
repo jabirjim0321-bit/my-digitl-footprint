@@ -225,4 +225,34 @@
   .oj-detail-content h2 {
     font-size: 32px;
   }
+
+
+  
+/* OWNER JOURNAL — Popup Visibility Fix */
+
+html body .oj-detail-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+  background: rgba(5, 5, 5, .92) !important;
+  backdrop-filter: blur(10px);
+  overflow-y: auto !important;
+}
+
+html body .oj-detail-modal {
+  display: block !important;
+  position: relative !important;
+  width: min(850px, 100%) !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  flex-shrink: 0 !important;
+  background: linear-gradient(145deg, #211b14, #100e0b) !important;
+  border: 1px solid rgba(198, 164, 107, .4) !important;
+  border-radius: 14px !important;
+}
+
 }
