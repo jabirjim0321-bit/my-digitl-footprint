@@ -35,7 +35,7 @@
     @media(max-width:600px){#mdf-public-travel-diary .mdf-travel-grid{grid-template-columns:1fr}#mdf-public-travel-diary .mdf-travel-cover{height:220px}}
   `;
  
-`;
+
   document.head.appendChild(style);
   // Keep the unwanted extra block detached from the page.
   const block = document.createElement('section');
@@ -133,30 +133,14 @@
     if (entries && !entries.dataset.mdfBound) { entries.dataset.mdfBound='1'; entries.addEventListener('click', e => { const b=e.target.closest('[data-mdf-diary-id]'); if(!b)return; e.stopImmediatePropagation(); selectedId=b.dataset.mdfDiaryId; renderPaper(); }, true); }
     if (search && !search.dataset.mdfPublicDiaryBound) { search.dataset.mdfPublicDiaryBound='1'; search.addEventListener('input', e => { e.stopImmediatePropagation(); searchTerm=String(e.target.value||'').trim().toLocaleLowerCase(); renderPaper(); }, true); }
   }
-  function render() {
-    const rows = cachedRows;
-    const langBn = isBangla();
-    if (!rows.length) {
-      block.hidden = true;
-      return;
-    }
-    block.hidden = false;
-    const hasImportedLegacy = rows.some(item => String(item.legacy_key || '').startsWith('original-diary:'));
-    grid.innerHTML = rows.map(item => {
-      const title = langBn ? (item.title_bn || item.title || 'ভ্রমণের গল্প') : (item.title || 'Travel story');
-      const story = langBn ? (item.story_bn || item.story || '') : (item.story || '');
-      const meta = [item.visit_date, item.district, item.location].filter(Boolean).join(' · ');
-      const image = publicUrl(item.cover_image_path);
-      const cover = image
-        ? `<img class="mdf-travel-cover" src="${safe(image)}" alt="${safe(title)}" loading="lazy" decoding="async">`
-        : '<div class="mdf-travel-no-cover" aria-hidden="true">⌖</div>';
-      const bnTitle = !langBn && item.title_bn ? `<p class="mdf-travel-title-bn">${safe(item.title_bn)}</p>` : '';
-      return `<article class="mdf-travel-card">${cover}<div class="mdf-travel-body"><div class="mdf-travel-meta">${safe(meta || 'Bangladesh')}</div><h4>${safe(title)}</h4>${bnTitle}<p class="mdf-travel-story">${safe(story)}</p></div></article>`;
-    }).join('');
-    grid.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
-      img.replaceWith(Object.assign(document.createElement('div'), { className: 'mdf-travel-no-cover', textContent: '⌖' }));
-    }, { once: true }));
+    function render() {
+    // Disabled: duplicate My Travel Stories block.
+    // Original Travel Diary is rendered by renderPaper().
+    block.hidden = true;
+    grid.innerHTML = '';
   }
+   
+   
 
   async function load() {
     try {
