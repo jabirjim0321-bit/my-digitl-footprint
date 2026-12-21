@@ -585,3 +585,9 @@
     min-height: 375px !important;
   }
 }
+
+/* OWNER JOURNAL — Antique Gold Heading */
+
+#owner-journal .h2 em {
+  color: #d6b779 !important;
+}
