@@ -77,19 +77,35 @@ if (!root) return;
   }
 
   function resetForm() {
-    $('ojForm').reset();
-    $('ojId').value = '';
-    $('ojVisibility').value = 'private';
-    $('ojStatus').value = 'draft';
-    $('ojCategory').value = categories[0];
-    $('ojFeatured').checked = false;
-    $('ojUnlockDate').value = '';
-    $('ojCoverFile').value = '';
-    editingId = '';
-    $('ojFormHeading').textContent = 'Create a Journal Entry';
-    $('ojSaveBtn').textContent = 'Save Entry';
-    message('');
-  }
+  const form = $('ojForm');
+  if (!form) return;
+
+  form.reset();
+
+  const setValue = (id, value) => {
+    const node = $(id);
+    if (node) node.value = value;
+  };
+
+  setValue('ojId', '');
+  setValue('ojVisibility', 'private');
+  setValue('ojStatus', 'draft');
+  setValue('ojCategory', categories[0]);
+  setValue('ojUnlockDate', '');
+  setValue('ojFormHeading', 'Create a Journal Entry');
+
+  const featured = $('ojFeatured');
+  if (featured) featured.checked = false;
+
+  const cover = $('ojCoverFile');
+  if (cover) cover.value = '';
+
+  editingId = '';
+  const button = $('ojSaveBtn');
+  if (button) button.textContent = 'Save Entry';
+
+  message('');
+}
 
   async function loadEntries() {
     const list = $('ojList');
