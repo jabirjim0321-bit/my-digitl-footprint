@@ -4,8 +4,8 @@
   'use strict';
 
   const $ = id => document.getElementById(id);
-  const root = $('ownerJournalManager');
-  if (!root) return;
+ const root = $('owner-journal-manager');
+if (!root) return;
 
   const TABLE = 'owner_journal_entries';
   const PUBLIC_BUCKET = 'mdf-owner-journal-public';
