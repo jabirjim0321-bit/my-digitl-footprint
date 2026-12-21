@@ -25,6 +25,9 @@
       <a href="#content-editor"><span class="ico">✧</span>Content</a>
       <a href="#media"><span class="ico">▧</span>Photo & Video</a>
       <a href="#travel-manager"><span class="ico">⌖</span>Travel Diary</a>
+      <a href="#owner-journal-manager">
+  <span class="ico">▤</span>Owner Journal
+</a>
       <a href="#journey-manager"><span class="ico">⌁</span>My Journey</a>
       <a href="#memories-manager"><span class="ico">♡</span>Memories</a>
       <a href="#travel-explorer-manager"><span class="ico">✈</span>Travel Explorer</a>
@@ -57,6 +60,17 @@
       <article class="card module"><div class="module-head"><span class="module-icon">✧</span><span class="pill pill-connected">Connected</span></div><h3>Content Management</h3><p>Create, edit, publish and remove website text content. Use the Content section in the left menu.</p><a class="module-link" href="#content-editor">Open Content Manager →</a></article>
       <article class="card module" id="media-card"><div class="module-head"><span class="module-icon">▧</span><span class="pill pill-connected">Connected</span></div><h3>Photo & Video Gallery</h3><p>Upload public photos and videos. Only the approved owner can manage gallery items.</p><a class="module-link" href="#media">Open Gallery Manager →</a></article>
       <article class="card module" id="travel-card"><div class="module-head"><span class="module-icon">⌖</span><span class="pill pill-connected">Connected</span></div><h3>Travel Diary</h3><p>Create, edit, publish and manage travel stories, dates, districts, locations and cover photos.</p><a class="module-link" href="#travel-manager">Open Travel Diary Manager →</a></article>
+     <article class="card module" id="owner-journal-card">
+  <div class="module-head">
+    <span class="module-icon">📜</span>
+    <span class="pill pill-connected">Connected</span>
+  </div>
+  <h3>Owner Journal</h3>
+  <p>Manage private notes, life lessons and personal memories.</p>
+  <a class="module-link" href="#owner-journal-manager">
+    Open Owner Journal →
+  </a>
+</article>
       <article class="card module" id="journey-card"><div class="module-head"><span class="module-icon">⌁</span><span class="pill pill-connected">Connected</span></div><h3>My Journey</h3><p>Manage the original timeline trips, dates, places, companions, daily plans and cover photos.</p><a class="module-link" href="#journey-manager">Open My Journey Manager →</a></article>
       <article class="card module" id="memories-card"><div class="module-head"><span class="module-icon">♡</span><span class="pill pill-connected">Connected</span></div><h3>My Memories</h3><p>Create, edit, publish and manage personal memories with optional photos and videos.</p><a class="module-link" href="#memories-manager">Open Memories Manager →</a></article>
       <article class="card module" id="profile"><div class="module-head"><span class="module-icon">◉</span><span class="pill pill-connected">Connected</span></div><h3>My Profile</h3><p id="profileSummary">Loading your private profile…</p></article>
@@ -265,6 +279,115 @@
       </div>
     </section>
 
+    
+    <!-- OWNER JOURNAL MANAGER — Separate from Travel Diary -->
+    <section class="content-manager owner-journal-manager" id="owner-journal-manager">
+      <div class="section-title content-heading">
+        <div>
+          <div class="eyebrow">Private Archive · Owner Journal</div>
+          <h2>Owner Journal Management</h2>
+          <p>Create, edit and manage personal thoughts, memories and life lessons.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="ojRefreshBtn">↻ Refresh Journal</button>
+      </div>
+
+      <div class="content-layout">
+        <article class="card editor-card">
+          <div class="editor-heading">
+            <div>
+              <h3 id="ojFormHeading">Create Journal Entry</h3>
+              <p>Write a personal entry and choose who can read it.</p>
+            </div>
+            <span class="pill pill-connected">Admin only</span>
+          </div>
+
+          <form id="ojForm" class="editor-form">
+            <label for="ojTitle">Entry title <span>Required</span></label>
+            <input id="ojTitle" type="text" maxlength="180" required placeholder="A memory worth keeping">
+
+            <label for="ojCategory">Category</label>
+            <select id="ojCategory">
+              <option>My Thoughts</option>
+              <option>Life Lessons</option>
+              <option>Memories</option>
+              <option>Personal Notes</option>
+            </select>
+
+            <label for="ojContent">Journal content</label>
+            <textarea id="ojContent" rows="10" maxlength="30000" placeholder="Write your thoughts and memories..."></textarea>
+
+            <label for="ojEntryDate">Entry date</label>
+            <input id="ojEntryDate" type="date">
+
+            <label for="ojCoverFile">Cover image</label>
+            <input id="ojCoverFile" type="file" accept="image/*">
+
+            <label for="ojVisibility">Visibility</label>
+            <select id="ojVisibility">
+              <option value="private">Private — Only me</option>
+              <option value="public">Public — Everyone</option>
+            </select>
+
+            <label for="ojStatus">Publication status</label>
+            <select id="ojStatus">
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+
+            <label for="ojUnlockDate">Time Capsule — Unlock date (optional)</label>
+            <input id="ojUnlockDate" type="datetime-local">
+
+            <label class="publish-toggle">
+              <input id="ojFeatured" type="checkbox">
+              <span>
+                <strong>Featured memory</strong>
+                <small>Highlight this journal entry.</small>
+              </span>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" id="ojSaveBtn" type="submit">Save Entry</button>
+              <button class="btn btn-secondary" id="ojResetBtn" type="button">Clear Form</button>
+            </div>
+
+            <p id="ojMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="card content-list-card">
+          <div class="editor-heading">
+            <div>
+              <h3>My Journal Archive</h3>
+              <p id="ojCount">Loading journal entries...</p>
+            </div>
+          </div>
+
+          <input id="ojSearch" type="search" placeholder="Search journal entries...">
+
+          <div class="form-actions">
+            <select id="ojFilterCategory">
+              <option value="">All categories</option>
+              <option>My Thoughts</option>
+              <option>Life Lessons</option>
+              <option>Memories</option>
+              <option>Personal Notes</option>
+            </select>
+
+            <select id="ojFilterVisibility">
+              <option value="">All visibility</option>
+              <option value="private">Private</option>
+              <option value="public">Public</option>
+            </select>
+          </div>
+
+          <div id="ojList" class="travel-list" aria-live="polite">
+            <p class="empty-state">Loading Owner Journal...</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
     <section class="content-manager journey-manager" id="journey-manager">
       <div class="section-title content-heading">
         <div><div class="eyebrow">Supabase · public.journey_timeline</div><h2>My Journey Timeline Management</h2><p>Manage the original trip timeline separately from Travel Diary articles. Only published journeys appear on the public timeline.</p></div>
@@ -469,5 +592,6 @@
 <script src="data/bd-map.js"></script>
 <script src="bangladesh-map-manager.js"></script>
 <script src="admin-travel-explorer.js"></script>
+  <script src="admin-owner-journal.js"></script>
 </body>
 </html>
