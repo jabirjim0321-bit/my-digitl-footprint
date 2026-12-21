@@ -525,3 +525,63 @@
     min-height: 235px;
   }
 }
+
+
+
+
+/* OWNER JOURNAL — FINAL SCRAPBOOK CARD FIX */
+
+#ownerJournalPublicList {
+  align-items: stretch !important;
+  grid-auto-rows: 1fr;
+}
+
+#ownerJournalPublicList .oj-public-card {
+  align-self: stretch !important;
+  min-height: 410px !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Cover image cards */
+#ownerJournalPublicList .oj-public-card img.oj-public-cover {
+  flex: 0 0 270px !important;
+  height: 270px !important;
+}
+
+/* Cards without cover image */
+#ownerJournalPublicList .oj-public-card:not(:has(img.oj-public-cover))::before {
+  content: "A MEMORY PRESERVED" !important;
+  display: flex !important;
+  flex: 0 0 270px !important;
+  height: 270px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  border: 9px solid #f1e2c5 !important;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(105,71,44,.06) 0,
+      rgba(105,71,44,.06) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    linear-gradient(135deg,#cdb58c,#ead9b7) !important;
+  color: #79542f !important;
+  font: 12px 'JetBrains Mono', monospace !important;
+  letter-spacing: 3px !important;
+}
+
+#ownerJournalPublicList .oj-public-body {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+@media (max-width: 700px) {
+  #ownerJournalPublicList .oj-public-card {
+    min-height: 375px !important;
+  }
+}
