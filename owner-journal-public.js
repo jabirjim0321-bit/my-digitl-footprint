@@ -19,6 +19,71 @@
       "'": '&#39;'
     })[char]);
 
+  function getCover(entry) {
+    if (!entry.cover_image) return '';
+
+    const parts = entry.cover_image.split(':');
+    const bucket = parts.shift();
+    const path = parts.join(':');
+
+    if (bucket !== 'mdf-owner-journal-public' || !path) return '';
+
+    const { data } = client.storage.from(bucket).getPublicUrl(path);
+    return data?.publicUrl || '';
+  }
+
+  function closeDetails() {
+    document.querySelector('.oj-detail-overlay')?.remove();
+    document.body.style.overflow = '';
+  }
+
+  function openDetails(entry, cover) {
+    closeDetails();
+
+    const overlay = document.createElement('div');
+    overlay.className = 'oj-detail-overlay';
+
+    overlay.innerHTML = `
+      <div class="oj-detail-modal" role="dialog" aria-modal="true"
+           aria-label="${escapeHTML(entry.title)}">
+
+        <button class="oj-detail-close" type="button"
+                aria-label="Close journal details">&times;</button>
+
+        ${cover ? `
+          <img class="oj-detail-cover"
+               src="${escapeHTML(cover)}"
+               alt="${escapeHTML(entry.title)}">
+        ` : ''}
+
+        <div class="oj-detail-content">
+          <div class="oj-detail-meta">
+            ${escapeHTML(entry.category)} ·
+            ${escapeHTML(entry.entry_date || '')}
+          </div>
+
+          ${entry.featured
+            ? '<span class="oj-public-featured">FEATURED MEMORY</span>'
+            : ''}
+
+          <h2>${escapeHTML(entry.title)}</h2>
+
+          <div class="oj-detail-text">${escapeHTML(entry.content)}</div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+
+    overlay.querySelector('.oj-detail-close')
+      .addEventListener('click', closeDetails);
+
+    overlay.addEventListener('click', event => {
+      if (event.target === overlay) closeDetails();
+    });
+  }
+
   async function loadPublicJournal() {
     list.innerHTML = '<p>Loading journal...</p>';
 
@@ -47,46 +112,62 @@
       return;
     }
 
-    list.innerHTML = entries.map(entry => {
-      let cover = '';
-
-      if (entry.cover_image) {
-        const parts = entry.cover_image.split(':');
-        const bucket = parts.shift();
-        const path = parts.join(':');
-
-        if (bucket === 'mdf-owner-journal-public' && path) {
-          const { data: imageData } = client.storage
-            .from(bucket)
-            .getPublicUrl(path);
-
-          cover = imageData?.publicUrl || '';
-        }
-      }
+    list.innerHTML = entries.map((entry, index) => {
+      const cover = getCover(entry);
 
       return `
-        <article class="oj-public-card">
+        <article class="oj-public-card"
+                 data-oj-index="${index}"
+                 tabindex="0"
+                 role="button"
+                 aria-label="Read ${escapeHTML(entry.title)}">
+
           ${cover ? `
-            <img
-              class="oj-public-cover"
-              src="${escapeHTML(cover)}"
-              alt="${escapeHTML(entry.title)}"
-              loading="lazy">
+            <img class="oj-public-cover"
+                 src="${escapeHTML(cover)}"
+                 alt="${escapeHTML(entry.title)}"
+                 loading="lazy">
           ` : ''}
 
           <div class="oj-public-body">
-            ${entry.featured ? '<span class="oj-public-featured">FEATURED MEMORY</span>' : ''}
+            ${entry.featured
+              ? '<span class="oj-public-featured">FEATURED MEMORY</span>'
+              : ''}
+
             <div class="oj-public-meta">
               ${escapeHTML(entry.category)}
               · ${escapeHTML(entry.entry_date || '')}
             </div>
+
             <h3>${escapeHTML(entry.title)}</h3>
             <p>${escapeHTML(entry.content).replace(/\n/g, '<br>')}</p>
+
+            <span class="oj-read-more">READ JOURNAL →</span>
           </div>
         </article>
       `;
     }).join('');
+
+    list.querySelectorAll('.oj-public-card').forEach(card => {
+      const open = () => {
+        const entry = entries[Number(card.dataset.ojIndex)];
+        if (entry) openDetails(entry, getCover(entry));
+      };
+
+      card.addEventListener('click', open);
+
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
+    });
   }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeDetails();
+  });
 
   loadPublicJournal();
 })();
