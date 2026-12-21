@@ -274,3 +274,133 @@ html body .oj-detail-modal {
   object-fit: cover !important;
 }
 }
+
+
+
+
+/* =====================================
+   OWNER JOURNAL — VINTAGE LIFE TIMELINE
+   ===================================== */
+
+#ownerJournalTimeline {
+  margin-top: 55px;
+}
+
+#ownerJournalTimeline .oj-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 0 20px 35px;
+}
+
+#ownerJournalTimeline .oj-timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 20px;
+  left: 8px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #c6a46b,
+    #8b693c,
+    transparent
+  );
+}
+
+#ownerJournalTimeline .oj-timeline-year {
+  position: relative;
+  margin: 30px 0 22px;
+  color: #d6b779;
+  font: 25px 'Instrument Serif', serif;
+}
+
+#ownerJournalTimeline .oj-timeline-item {
+  position: relative;
+  margin: 0 0 28px;
+  cursor: pointer;
+}
+
+#ownerJournalTimeline .oj-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #d6b779;
+  border-radius: 50%;
+  background: #17130f;
+  box-shadow: 0 0 12px rgba(198,164,107,.35);
+}
+
+#ownerJournalTimeline .oj-timeline-date {
+  margin-bottom: 9px;
+  color: #b69a6e;
+  font: 11px 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+#ownerJournalTimeline .oj-timeline-card {
+  padding: 22px 25px;
+  border: 1px solid rgba(198,164,107,.23);
+  border-radius: 10px;
+  background: linear-gradient(145deg,#211b14,#15130f);
+  transition: border-color .25s ease, transform .25s ease;
+}
+
+#ownerJournalTimeline .oj-timeline-item:hover .oj-timeline-card {
+  border-color: rgba(198,164,107,.7);
+  transform: translateX(5px);
+}
+
+#ownerJournalTimeline .oj-timeline-featured {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #d6b779;
+  font: 10px 'JetBrains Mono', monospace;
+  letter-spacing: 1.5px;
+}
+
+#ownerJournalTimeline .oj-timeline-title {
+  margin: 0 0 10px;
+  color: #f2e5cd;
+  font: 25px/1.3 'Instrument Serif', serif;
+}
+
+#ownerJournalTimeline .oj-timeline-excerpt {
+  margin: 0;
+  color: #c1b29b;
+  font: 13px/1.8 'Manrope', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#ownerJournalTimeline .oj-timeline-item:focus-visible {
+  outline: 2px solid #c6a46b;
+  outline-offset: 5px;
+}
+
+@media (max-width: 600px) {
+  #ownerJournalTimeline .oj-timeline {
+    padding-left: 28px;
+  }
+
+  #ownerJournalTimeline .oj-timeline::before {
+    left: 6px;
+  }
+
+  #ownerJournalTimeline .oj-timeline-item::before {
+    left: -28px;
+    width: 10px;
+    height: 10px;
+  }
+
+  #ownerJournalTimeline .oj-timeline-card {
+    padding: 18px;
+  }
+
+  #ownerJournalTimeline .oj-timeline-title {
+    font-size: 22px;
+  }
+}
