@@ -1,160 +1,327 @@
 
-/* MY DIGITAL FOOTPRINT — Public Owner Journal */
-/* Independent styles. Travel Diary remains untouched. */
+/* =====================================================
+   MY DIGITAL FOOTPRINT
+   OWNER JOURNAL — VINTAGE MEMORY SCRAPBOOK
+   Independent CSS — Travel Diary untouched.
+   ===================================================== */
 
 #owner-journal {
+  --oj-paper: #e5d1a9;
+  --oj-paper-light: #f0dfbd;
+  --oj-ink: #493522;
+  --oj-brown: #69472c;
+  --oj-gold: #b58a4d;
+  --oj-dark: #17110c;
+
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 15% 20%, rgba(166,124,65,.10), transparent 45%),
-    linear-gradient(145deg, #100e0b, #17130f 55%, #0c111a);
+    radial-gradient(ellipse at 20% 10%, rgba(181,138,77,.15), transparent 40%),
+    radial-gradient(ellipse at 85% 80%, rgba(110,73,40,.18), transparent 45%),
+    linear-gradient(135deg, #17110c, #282017 55%, #15100c);
+  padding-bottom: 70px;
+}
+
+#owner-journal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(220,185,130,.025) 4px
+    );
 }
 
 #owner-journal .sec-head {
-  margin-bottom: 38px;
+  margin-bottom: 48px;
 }
 
 #owner-journal .eyebrow {
-  color: #c6a46b;
+  color: #c5a16b;
   letter-spacing: 3px;
+  font-size: 10px;
 }
 
 #owner-journal .h2 {
-  color: #f0dfbd;
+  color: #ead8b8;
   font-family: 'Instrument Serif', serif;
+  font-size: clamp(38px, 5vw, 58px);
 }
 
 #owner-journal .lede {
-  color: #b6a58e;
+  color: #b9a587;
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.9;
 }
+
+/* =====================================
+   MEMORY SCRAPBOOK GALLERY
+   ===================================== */
 
 #ownerJournalPublicList {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px;
-}
-
-.oj-public-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid rgba(198,164,107,.25);
-  border-radius: 14px;
-  background: linear-gradient(145deg, #211b14, #15130f);
-  box-shadow: 0 15px 40px rgba(0,0,0,.25);
-  transition: transform .3s ease, border-color .3s ease;
-}
-
-.oj-public-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(198,164,107,.65);
-}
-
-.oj-public-cover {
-  display: block;
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  background: #211b14;
-}
-
-.oj-public-body {
-  padding: 25px;
-}
-
-.oj-public-featured {
-  display: inline-block;
-  margin-bottom: 12px;
-  color: #d6b779;
-  font: 500 10px 'JetBrains Mono', monospace;
-  letter-spacing: 2px;
-}
-
-.oj-public-meta {
-  margin-bottom: 12px;
-  color: #b69a6e;
-  font: 11px 'JetBrains Mono', monospace;
-  letter-spacing: 1px;
-}
-
-.oj-public-body h3 {
-  margin: 0 0 14px;
-  color: #f2e5cd;
-  font: 28px 'Instrument Serif', serif;
-  line-height: 1.2;
-}
-
-.oj-public-body p {
-  margin: 0;
-  color: #c1b29b;
-  font: 14px/1.9 'Manrope', sans-serif;
-  overflow-wrap: anywhere;
+  gap: 42px 32px;
+  align-items: start;
+  padding: 20px 8px;
 }
 
 #ownerJournalPublicList > p {
   grid-column: 1 / -1;
-  color: #c1b29b;
+  color: #d9c29e;
   text-align: center;
   padding: 35px 15px;
 }
 
-@media (max-width: 700px) {
-  #ownerJournalPublicList {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
+/* Antique album page */
 
-  .oj-public-cover {
-    height: 220px;
-  }
-
-  .oj-public-body {
-    padding: 20px;
-  }
-}
-
-
-
-/* OWNER JOURNAL — Journal Details View */
-
-.oj-public-card {
+#ownerJournalPublicList .oj-public-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px 12px 0;
+  border: 1px solid rgba(100,69,38,.55);
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.48), transparent 55%),
+    linear-gradient(135deg, #ead9b7, #cdb58c 75%, #b99b70);
+  box-shadow:
+    0 15px 30px rgba(0,0,0,.38),
+    inset 0 0 25px rgba(107,73,39,.12);
+  transform: rotate(-.5deg);
+  transition: transform .35s ease, box-shadow .35s ease;
   cursor: pointer;
 }
 
-.oj-public-card:focus-visible {
-  outline: 2px solid #c6a46b;
+#ownerJournalPublicList .oj-public-card:nth-child(even) {
+  transform: rotate(.7deg);
+}
+
+#ownerJournalPublicList .oj-public-card:hover {
+  transform: translateY(-7px) rotate(0deg);
+  box-shadow: 0 22px 45px rgba(0,0,0,.5);
+}
+
+#ownerJournalPublicList .oj-public-card:focus-visible {
+  outline: 3px solid #d6b779;
   outline-offset: 5px;
 }
 
-.oj-read-more {
+/* Photograph frame */
+
+#ownerJournalPublicList .oj-public-cover {
+  display: block;
+  width: 100%;
+  height: 270px;
+  max-height: 270px;
+  object-fit: cover;
+  padding: 8px;
+  border: 1px solid rgba(88,60,34,.35);
+  background: #f1e2c5;
+  box-shadow: 0 4px 12px rgba(58,37,20,.2);
+  filter: sepia(.18) contrast(.96);
+}
+
+/* Handwritten journal area */
+
+#ownerJournalPublicList .oj-public-body {
+  padding: 23px 19px 25px;
+  color: var(--oj-ink);
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 29px,
+      rgba(112,83,53,.09) 30px
+    );
+}
+
+#ownerJournalPublicList .oj-public-featured {
   display: inline-block;
-  margin-top: 20px;
-  color: #d6b779;
-  font: 11px 'JetBrains Mono', monospace;
+  margin-bottom: 13px;
+  padding: 5px 9px;
+  border: 1px solid rgba(113,77,40,.4);
+  color: #79542f;
+  font: 10px 'JetBrains Mono', monospace;
   letter-spacing: 1.5px;
 }
 
+#ownerJournalPublicList .oj-public-meta {
+  margin-bottom: 12px;
+  color: #795b39;
+  font: 10px 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+#ownerJournalPublicList .oj-public-body h3 {
+  margin: 0 0 13px;
+  color: #493522;
+  font: 30px/1.2 'Instrument Serif', serif;
+}
+
+#ownerJournalPublicList .oj-public-body p {
+  margin: 0;
+  color: #604a33;
+  font: 13px/2 'Manrope', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+/* Read button */
+
+#ownerJournalPublicList .oj-read-more {
+  display: inline-block;
+  margin-top: 19px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(105,71,44,.5);
+  color: #79542f;
+  font: 10px 'JetBrains Mono', monospace;
+  letter-spacing: 1.5px;
+}
+
+/* =====================================
+   VINTAGE LIFE TIMELINE
+   ===================================== */
+
+#ownerJournalTimeline {
+  margin-top: 75px;
+}
+
+#ownerJournalTimeline .oj-timeline {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 15px 0 25px 38px;
+}
+
+#ownerJournalTimeline .oj-timeline::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  bottom: 25px;
+  left: 9px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #b58a4d,
+    #e1c28e,
+    #8b6338,
+    transparent
+  );
+}
+
+#ownerJournalTimeline .oj-timeline-year {
+  position: relative;
+  margin: 35px 0 20px;
+  color: #dfc49a;
+  font: 32px 'Instrument Serif', serif;
+}
+
+#ownerJournalTimeline .oj-timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+
+#ownerJournalTimeline .oj-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #d0ae76;
+  border-radius: 50%;
+  background: #21180f;
+  box-shadow: 0 0 12px rgba(198,164,107,.35);
+}
+
+#ownerJournalTimeline .oj-timeline-date {
+  margin-bottom: 10px;
+  color: #c4a77b;
+  font: 11px 'JetBrains Mono', monospace;
+}
+
+#ownerJournalTimeline .oj-timeline-card {
+  padding: 22px 25px;
+  border: 1px solid rgba(181,138,77,.4);
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 29px,
+      rgba(112,83,53,.08) 30px
+    ),
+    linear-gradient(135deg,#e8d5b1,#cbb38b);
+  box-shadow: 0 10px 25px rgba(0,0,0,.24);
+  transition: transform .25s ease;
+}
+
+#ownerJournalTimeline .oj-timeline-item:hover .oj-timeline-card {
+  transform: translateX(5px);
+}
+
+#ownerJournalTimeline .oj-timeline-featured {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #79542f;
+  font: 10px 'JetBrains Mono', monospace;
+}
+
+#ownerJournalTimeline .oj-timeline-title {
+  margin: 0 0 10px;
+  color: #493522;
+  font: 26px/1.3 'Instrument Serif', serif;
+}
+
+#ownerJournalTimeline .oj-timeline-excerpt {
+  margin: 0;
+  color: #604a33;
+  font: 13px/1.9 'Manrope', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#ownerJournalTimeline .oj-timeline-item:focus-visible {
+  outline: 2px solid #d6b779;
+  outline-offset: 5px;
+}
+
+/* =====================================
+   JOURNAL DETAILS — ANTIQUE OPEN BOOK
+   ===================================== */
+
 .oj-detail-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(5, 5, 5, .88);
-  backdrop-filter: blur(10px);
-  overflow-y: auto;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 22px !important;
+  background: rgba(10,7,4,.91) !important;
+  backdrop-filter: blur(9px);
+  overflow-y: auto !important;
 }
 
 .oj-detail-modal {
-  position: relative;
-  width: min(850px, 100%);
-  max-height: 90vh;
-  overflow-y: auto;
-  border: 1px solid rgba(198, 164, 107, .4);
-  border-radius: 14px;
-  background: linear-gradient(145deg, #211b14, #100e0b);
-  box-shadow: 0 25px 90px rgba(0, 0, 0, .6);
+  position: relative !important;
+  display: block !important;
+  width: min(850px,100%) !important;
+  max-height: 90vh !important;
+  flex-shrink: 0;
+  overflow-y: auto !important;
+  border: 8px solid #8b6943;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.45), transparent 60%),
+    linear-gradient(135deg,#ead9b7,#cdb58c);
+  box-shadow: 0 25px 90px rgba(0,0,0,.7);
 }
 
 .oj-detail-close {
@@ -165,9 +332,9 @@
   margin: 12px 12px -48px 0;
   width: 40px;
   height: 40px;
-  border: 1px solid rgba(214, 183, 121, .5);
+  border: 1px solid #8b6943;
   border-radius: 50%;
-  background: rgba(16, 14, 11, .85);
+  background: rgba(44,30,18,.9);
   color: #f0dfbd;
   font-size: 27px;
   cursor: pointer;
@@ -176,212 +343,68 @@
 .oj-detail-cover {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 430px;
   object-fit: cover;
-  background: #211b14;
+  padding: 10px;
+  background: #e4d0a9;
+  filter: sepia(.12);
 }
 
 .oj-detail-content {
   padding: 35px 40px 45px;
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      rgba(112,83,53,.09) 32px
+    );
 }
 
 .oj-detail-meta {
   margin-bottom: 18px;
-  color: #c6a46b;
+  color: #795b39;
   font: 11px 'JetBrains Mono', monospace;
   letter-spacing: 1.5px;
 }
 
 .oj-detail-content h2 {
   margin: 12px 0 25px;
-  color: #f2e5cd;
-  font: 42px/1.2 'Instrument Serif', serif;
+  color: #493522;
+  font: 44px/1.2 'Instrument Serif', serif;
 }
 
 .oj-detail-text {
-  color: #d0c0a7;
-  font: 15px/2 Manrope, sans-serif;
+  color: #59432e;
+  font: 15px/2.1 'Manrope', sans-serif;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 600px) {
-  .oj-detail-overlay {
-    padding: 10px;
-  }
-
-  .oj-detail-modal {
-    max-height: 94vh;
-  }
-
-  .oj-detail-cover {
-    max-height: 260px;
-  }
-
-  .oj-detail-content {
-    padding: 25px 20px 32px;
-  }
-
-  .oj-detail-content h2 {
-    font-size: 32px;
-  }
-
-
-  
-/* OWNER JOURNAL — Popup Visibility Fix */
-
-html body .oj-detail-overlay {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 999999 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 24px !important;
-  background: rgba(5, 5, 5, .92) !important;
-  backdrop-filter: blur(10px);
-  overflow-y: auto !important;
-}
-
-html body .oj-detail-modal {
-  display: block !important;
-  position: relative !important;
-  width: min(850px, 100%) !important;
-  max-height: 90vh !important;
-  overflow-y: auto !important;
-  flex-shrink: 0 !important;
-  background: linear-gradient(145deg, #211b14, #100e0b) !important;
-  border: 1px solid rgba(198, 164, 107, .4) !important;
-  border-radius: 14px !important;
-}
-
-
-  /* Owner Journal image size correction */
-
-#ownerJournalPublicList .oj-public-cover {
-  display: block !important;
-  width: 100% !important;
-  height: 250px !important;
-  max-height: 250px !important;
-  object-fit: cover !important;
-}
-
-.oj-detail-modal .oj-detail-cover {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  max-height: 430px !important;
-  object-fit: cover !important;
-}
-}
-
-
-
-
 /* =====================================
-   OWNER JOURNAL — VINTAGE LIFE TIMELINE
+   RESPONSIVE DESIGN
    ===================================== */
 
-#ownerJournalTimeline {
-  margin-top: 55px;
-}
+@media (max-width: 700px) {
+  #ownerJournalPublicList {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 10px 4px;
+  }
 
-#ownerJournalTimeline .oj-timeline {
-  position: relative;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 10px 0 20px 35px;
-}
+  #ownerJournalPublicList .oj-public-card {
+    transform: rotate(0deg);
+  }
 
-#ownerJournalTimeline .oj-timeline::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  bottom: 20px;
-  left: 8px;
-  width: 2px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    #c6a46b,
-    #8b693c,
-    transparent
-  );
-}
+  #ownerJournalPublicList .oj-public-cover {
+    height: 235px;
+    max-height: 235px;
+  }
 
-#ownerJournalTimeline .oj-timeline-year {
-  position: relative;
-  margin: 30px 0 22px;
-  color: #d6b779;
-  font: 25px 'Instrument Serif', serif;
-}
+  #ownerJournalPublicList .oj-public-body {
+    padding: 20px 16px;
+  }
 
-#ownerJournalTimeline .oj-timeline-item {
-  position: relative;
-  margin: 0 0 28px;
-  cursor: pointer;
-}
-
-#ownerJournalTimeline .oj-timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -33px;
-  top: 8px;
-  width: 12px;
-  height: 12px;
-  border: 2px solid #d6b779;
-  border-radius: 50%;
-  background: #17130f;
-  box-shadow: 0 0 12px rgba(198,164,107,.35);
-}
-
-#ownerJournalTimeline .oj-timeline-date {
-  margin-bottom: 9px;
-  color: #b69a6e;
-  font: 11px 'JetBrains Mono', monospace;
-  letter-spacing: 1px;
-}
-
-#ownerJournalTimeline .oj-timeline-card {
-  padding: 22px 25px;
-  border: 1px solid rgba(198,164,107,.23);
-  border-radius: 10px;
-  background: linear-gradient(145deg,#211b14,#15130f);
-  transition: border-color .25s ease, transform .25s ease;
-}
-
-#ownerJournalTimeline .oj-timeline-item:hover .oj-timeline-card {
-  border-color: rgba(198,164,107,.7);
-  transform: translateX(5px);
-}
-
-#ownerJournalTimeline .oj-timeline-featured {
-  display: inline-block;
-  margin-bottom: 10px;
-  color: #d6b779;
-  font: 10px 'JetBrains Mono', monospace;
-  letter-spacing: 1.5px;
-}
-
-#ownerJournalTimeline .oj-timeline-title {
-  margin: 0 0 10px;
-  color: #f2e5cd;
-  font: 25px/1.3 'Instrument Serif', serif;
-}
-
-#ownerJournalTimeline .oj-timeline-excerpt {
-  margin: 0;
-  color: #c1b29b;
-  font: 13px/1.8 'Manrope', sans-serif;
-  overflow-wrap: anywhere;
-}
-
-#ownerJournalTimeline .oj-timeline-item:focus-visible {
-  outline: 2px solid #c6a46b;
-  outline-offset: 5px;
-}
-
-@media (max-width: 600px) {
   #ownerJournalTimeline .oj-timeline {
     padding-left: 28px;
   }
@@ -391,7 +414,7 @@ html body .oj-detail-modal {
   }
 
   #ownerJournalTimeline .oj-timeline-item::before {
-    left: -28px;
+    left: -27px;
     width: 10px;
     height: 10px;
   }
@@ -401,6 +424,33 @@ html body .oj-detail-modal {
   }
 
   #ownerJournalTimeline .oj-timeline-title {
-    font-size: 22px;
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 600px) {
+  .oj-detail-overlay {
+    padding: 10px !important;
+  }
+
+  .oj-detail-modal {
+    max-height: 94vh !important;
+    border-width: 5px;
+  }
+
+  .oj-detail-cover {
+    max-height: 260px;
+  }
+
+  .oj-detail-content {
+    padding: 25px 19px 32px;
+  }
+
+  .oj-detail-content h2 {
+    font-size: 34px;
+  }
+
+  .oj-detail-text {
+    font-size: 14px;
   }
 }
