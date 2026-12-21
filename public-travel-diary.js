@@ -34,21 +34,31 @@
     @media(max-width:900px){#mdf-public-travel-diary .mdf-travel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){#mdf-public-travel-diary .mdf-travel-grid{grid-template-columns:1fr}#mdf-public-travel-diary .mdf-travel-cover{height:220px}}
   `;
+ 
+`;
   document.head.appendChild(style);
-
+  // Keep the unwanted extra block detached from the page.
   const block = document.createElement('section');
   block.id = 'mdf-public-travel-diary';
   block.hidden = true;
+
   block.innerHTML = `
-    <div class="mdf-travel-head"><div><div class="eyebrow">OWNER JOURNAL</div><h3>My Travel Stories</h3><p>Published journeys and memories from across Bangladesh.</p></div></div>
-    <div class="mdf-travel-grid" id="mdfPublicTravelGrid"></div>`;
-  const legacyDiaryGrid = section.querySelector('.diary-g');
-  if (legacyDiaryGrid) legacyDiaryGrid.insertAdjacentElement('afterend', block);
-  else section.append(block);
+    <div class="mdf-travel-head">
+      <div>
+        <div class="eyebrow">OWNER JOURNAL</div>
+        <h3>My Travel Stories</h3>
+        <p>Published journeys and memories from across Bangladesh.</p>
+      </div>
+    </div>
+    <div class="mdf-travel-grid" id="mdfPublicTravelGrid"></div>
+  `;
+
+  // Do not insert this extra block into the website.
   const grid = block.querySelector('#mdfPublicTravelGrid');
   const eyebrowNode = block.querySelector('.eyebrow');
   const headingNode = block.querySelector('.mdf-travel-head h3');
   const descriptionNode = block.querySelector('.mdf-travel-head p');
+
 
   async function loadPublicHeading() {
     try {
@@ -123,7 +133,6 @@
     if (entries && !entries.dataset.mdfBound) { entries.dataset.mdfBound='1'; entries.addEventListener('click', e => { const b=e.target.closest('[data-mdf-diary-id]'); if(!b)return; e.stopImmediatePropagation(); selectedId=b.dataset.mdfDiaryId; renderPaper(); }, true); }
     if (search && !search.dataset.mdfPublicDiaryBound) { search.dataset.mdfPublicDiaryBound='1'; search.addEventListener('input', e => { e.stopImmediatePropagation(); searchTerm=String(e.target.value||'').trim().toLocaleLowerCase(); renderPaper(); }, true); }
   }
-
   function render() {
     const rows = cachedRows;
     const langBn = isBangla();
