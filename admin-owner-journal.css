@@ -1,0 +1,130 @@
+
+/* Owner Journal Manager — isolated styles */
+.owner-journal-manager {
+  color: var(--text, #F8FAFC);
+}
+
+.owner-journal-manager .oj-intro {
+  color: var(--muted, #94A3B8);
+  line-height: 1.7;
+  max-width: 760px;
+}
+
+.owner-journal-manager .oj-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.owner-journal-manager .oj-form-card,
+.owner-journal-manager .oj-list-card {
+  min-width: 0;
+}
+
+.owner-journal-manager .oj-entry-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 13px;
+  border: 1px solid rgba(190, 150, 86, .22);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #211a15, #151b25);
+}
+
+.owner-journal-manager .oj-entry-cover {
+  width: 112px;
+  height: 125px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #30251c;
+}
+
+.owner-journal-manager .oj-entry-body {
+  min-width: 0;
+}
+
+.owner-journal-manager .oj-entry-body h3 {
+  margin: 0 0 7px;
+  color: #e8c98f;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.owner-journal-manager .oj-entry-meta,
+.owner-journal-manager .oj-entry-preview {
+  color: var(--muted, #94A3B8);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.owner-journal-manager .oj-entry-preview {
+  overflow-wrap: anywhere;
+}
+
+.owner-journal-manager .oj-entry-badges,
+.owner-journal-manager .oj-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.owner-journal-manager .oj-tag {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(190, 150, 86, .3);
+  color: #dfc18b;
+  background: rgba(190, 150, 86, .08);
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.owner-journal-manager .oj-featured {
+  color: #f6d58e;
+  border-color: rgba(246, 213, 142, .6);
+}
+
+.owner-journal-manager .oj-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.owner-journal-manager .oj-toolbar input,
+.owner-journal-manager .oj-toolbar select {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.owner-journal-manager .oj-private-note {
+  padding: 12px 14px;
+  margin: 12px 0;
+  border-left: 3px solid #b78a4b;
+  border-radius: 6px;
+  background: rgba(183, 138, 75, .09);
+  color: #d7c09a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .owner-journal-manager .oj-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .owner-journal-manager .oj-entry-card {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-journal-manager .oj-entry-cover {
+    width: 100%;
+    height: 190px;
+  }
+}
