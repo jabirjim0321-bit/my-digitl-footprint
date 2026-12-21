@@ -255,4 +255,22 @@ html body .oj-detail-modal {
   border-radius: 14px !important;
 }
 
+
+  /* Owner Journal image size correction */
+
+#ownerJournalPublicList .oj-public-cover {
+  display: block !important;
+  width: 100% !important;
+  height: 250px !important;
+  max-height: 250px !important;
+  object-fit: cover !important;
+}
+
+.oj-detail-modal .oj-detail-cover {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 430px !important;
+  object-fit: cover !important;
+}
 }
