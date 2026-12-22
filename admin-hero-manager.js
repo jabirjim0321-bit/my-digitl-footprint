@@ -48,20 +48,24 @@
     if (resetButton) resetButton.disabled = disabled;
   }
 
-  function fillForm(data) {
-    const values = {
-      location: data.location,
-      latitude: data.latitude,
-      longitude: data.longitude,
-      elevation: fields.elevation.value.trim() || null,
-      image: data.background_image_url,
-      status: data.status_text
-    };
-    Object.entries(values).forEach(([key, value]) => {
-      if (fields[key]) fields[key].value = value ?? '';
-    });
-    if (fields.enabled) fields.enabled.checked = data.is_enabled !== false;
+ function fillForm(data) {
+  const values = {
+    location: data.location,
+    latitude: data.latitude,
+    longitude: data.longitude,
+    elevation: data.elevation,
+    image: data.background_image_url,
+    status: data.status_text
+  };
+
+  Object.entries(values).forEach(([key, value]) => {
+    if (fields[key]) fields[key].value = value ?? '';
+  });
+
+  if (fields.enabled) {
+    fields.enabled.checked = data.is_enabled !== false;
   }
+}
 
   async function checkOwnerAccess() {
     const { data: sessionData, error: sessionError } = await client.auth.getSession();
@@ -122,13 +126,14 @@
       return;
     }
 
-    // Update only the six managed settings. Legacy heading, subtitle,
-    // description and elevation columns remain untouched in Supabase.
-    // Guard every field before reading it. This prevents a missing/mismatched
-    // HTML id from throwing "Cannot set properties/read properties of null".
+  // Update the managed settings, including elevation.
+// Legacy heading, subtitle and description columns remain untouched.
+// Guard every field before reading it. This prevents a missing/mismatched
+// HTML id from causing a null-element error.
     const missing = Object.entries(fields)
       .filter(([key, field]) => !field)
       .map(([key]) => key);
+    
     if (missing.length) {
       showMessage(
         'Hero form-এর প্রয়োজনীয় Field পাওয়া যায়নি: ' + missing.join(', ') +
@@ -138,15 +143,16 @@
       return;
     }
 
-    const payload = {
-      location: fields.location.value.trim(),
-      latitude: fields.latitude.value.trim(),
-      longitude: fields.longitude.value.trim(),
-      background_image_url: fields.image.value.trim() || null,
-      status_text: fields.status.value.trim(),
-      is_enabled: fields.enabled.checked,
-      updated_at: new Date().toISOString()
-    };
+   const payload = {
+  location: fields.location.value.trim(),
+  latitude: fields.latitude.value.trim(),
+  longitude: fields.longitude.value.trim(),
+  elevation: fields.elevation.value.trim() || null,
+  background_image_url: fields.image.value.trim() || null,
+  status_text: fields.status.value.trim(),
+  is_enabled: fields.enabled.checked,
+  updated_at: new Date().toISOString()
+};
 
     if (!payload.location) {
       showMessage('Hero Location পূরণ করুন।', 'error');
