@@ -7,13 +7,14 @@
 
   // These are the only fields exposed in the Hero Manager UI.
   const fields = {
-    location: $('heroLocation'),
-    latitude: $('heroLatitude'),
-    longitude: $('heroLongitude'),
-    image: $('heroImage'),
-    status: $('heroStatus'),
-    enabled: $('heroEnabled')
-  };
+  location: $('heroLocation'),
+  latitude: $('heroLatitude'),
+  longitude: $('heroLongitude'),
+  elevation: $('heroElevation'),
+  image: $('heroImage'),
+  status: $('heroStatus'),
+  enabled: $('heroEnabled')
+};
 
   const message = $('heroMessage');
   const saveButton = $('saveHeroBtn');
@@ -24,6 +25,7 @@
     heroLocation: fields.location,
     heroLatitude: fields.latitude,
     heroLongitude: fields.longitude,
+    heroElevation: fields.elevation,
     heroImage: fields.image,
     heroStatus: fields.status,
     heroEnabled: fields.enabled,
@@ -51,6 +53,7 @@
       location: data.location,
       latitude: data.latitude,
       longitude: data.longitude,
+      elevation: fields.elevation.value.trim() || null,
       image: data.background_image_url,
       status: data.status_text
     };
