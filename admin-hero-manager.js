@@ -72,17 +72,45 @@
   }
 
   async function loadHero() {
-    showMessage('Loading Hero Settings...');
-    setFormDisabled(true);
-    const { data, error } = await client
-      .from('hero_settings').select('*').eq('id', 1).maybeSingle();
+  showMessage('Loading Hero Settings...');
+  setFormDisabled(true);
+
+  try {
+    let { data, error } = await client
+      .from('hero_settings')
+      .select('*')
+      .eq('id', 1)
+      .maybeSingle();
+
     if (error) throw error;
-    if (!data) throw new Error('Hero Settings-এর initial row পাওয়া যায়নি।');
+
+    // Automatically create initial row if missing.
+    if (!data) {
+      const { data: created, error: insertError } = await client
+        .from('hero_settings')
+        .insert({ id: 1 })
+        .select('*')
+        .single();
+
+      if (insertError) throw insertError;
+      data = created;
+    }
+
     originalData = data;
     fillForm(data);
-    showMessage('Hero Settings সফলভাবে লোড হয়েছে।', 'success');
+
+    showMessage(
+      'Hero Settings সফলভাবে লোড হয়েছে।',
+      'success'
+    );
+
+  } catch (error) {
+    console.error('Hero load error:', error);
+    showMessage(error.message || 'Hero Settings Load করা যায়নি।', 'error');
+  } finally {
     setFormDisabled(false);
   }
+}
 
   async function saveHero(event) {
     event.preventDefault();
