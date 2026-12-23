@@ -978,3 +978,84 @@
     max-width: 300px;
   }
 }
+
+
+/* =========================================
+   OWNER JOURNAL — PREMIUM SCRAPBOOK FINISH
+   ========================================= */
+
+#ownerJournalPublicList .oj-public-card {
+  position: relative;
+  border: 1px solid #a98a5c !important;
+  border-radius: 4px !important;
+  padding: 13px 13px 0 !important;
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255,255,255,.5), transparent 45%),
+    linear-gradient(145deg, #f0dfbd, #d8c19a 70%, #c4a77d) !important;
+  box-shadow:
+    0 18px 35px rgba(0,0,0,.38),
+    inset 0 0 25px rgba(105,71,44,.12) !important;
+  transition: transform .35s ease, box-shadow .35s ease !important;
+}
+
+/* Inner antique paper border */
+#ownerJournalPublicList .oj-public-card::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(132,97,55,.18);
+  pointer-events: none;
+}
+
+/* Vintage photograph */
+#ownerJournalPublicList .oj-public-cover {
+  border: 8px solid #f4e8ce !important;
+  outline: 1px solid #b18a52;
+  outline-offset: -1px;
+  box-shadow: 0 7px 16px rgba(65,43,23,.24) !important;
+  filter: sepia(.12) contrast(.97);
+}
+
+/* Journal writing area */
+#ownerJournalPublicList .oj-public-body {
+  position: relative;
+  padding: 25px 20px 27px !important;
+}
+
+/* Category and date */
+#ownerJournalPublicList .oj-public-meta {
+  color: #765633 !important;
+  letter-spacing: 1.4px;
+}
+
+/* Entry title */
+#ownerJournalPublicList .oj-public-body h3 {
+  color: #493522 !important;
+  font-size: 32px !important;
+}
+
+/* Featured memory label */
+#ownerJournalPublicList .oj-public-featured {
+  background: rgba(181,138,77,.12);
+  border-color: #b58a4d !important;
+  color: #76502b !important;
+}
+
+/* Read journal decoration */
+#ownerJournalPublicList .oj-read-more {
+  color: #805a32 !important;
+  border-bottom-color: #a98553 !important;
+  letter-spacing: 2px;
+}
+
+/* Hover effect */
+#ownerJournalPublicList .oj-public-card:hover {
+  transform: translateY(-8px) rotate(0deg) !important;
+  box-shadow: 0 25px 45px rgba(0,0,0,.48) !important;
+}
+
+@media (max-width: 700px) {
+  #ownerJournalPublicList .oj-public-body h3 {
+    font-size: 27px !important;
+  }
+}
