@@ -1087,3 +1087,24 @@
   color: #b9a587;
   font: 13px 'Manrope', sans-serif;
 }
+
+/* FORCE SHOW JOURNAL GALLERY HEADING */
+
+#owner-journal .oj-gallery-heading {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  margin: 70px auto 35px;
+  padding: 20px 10px;
+}
+
+#owner-journal .oj-gallery-heading span,
+#owner-journal .oj-gallery-heading h2,
+#owner-journal .oj-gallery-heading p {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
