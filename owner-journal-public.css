@@ -1108,3 +1108,60 @@
   visibility: visible !important;
   opacity: 1 !important;
 }
+
+/* OWNER JOURNAL — SCRAPBOOK DETAILS */
+
+#ownerJournalPublicList .oj-public-card {
+  border-radius: 5px !important;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255,255,255,.55), transparent 35%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      rgba(110,80,45,.025) 4px
+    ),
+    linear-gradient(145deg,#f0dfbd,#d8c19a) !important;
+}
+
+/* Antique corner decorations */
+#ownerJournalPublicList .oj-public-card::after {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  z-index: 3;
+  color: #a47a42;
+  font-size: 17px;
+  pointer-events: none;
+}
+
+/* Photograph frame */
+#ownerJournalPublicList .oj-public-cover {
+  border: 9px solid #f7ecd5 !important;
+  outline: 1px solid #a98553;
+  outline-offset: -1px;
+  box-shadow: 0 8px 18px rgba(55,35,18,.25) !important;
+}
+
+/* Date and category stamp */
+#ownerJournalPublicList .oj-public-meta {
+  display: inline-block;
+  padding: 5px 8px;
+  border: 1px dashed #a98553;
+  background: rgba(181,138,77,.09);
+}
+
+/* Read journal link */
+#ownerJournalPublicList .oj-read-more {
+  display: inline-block;
+  padding: 9px 0;
+  color: #704923 !important;
+  border-bottom: 1px solid #a98553 !important;
+  letter-spacing: 2px;
+  transition: .25s ease;
+}
+
+#ownerJournalPublicList .oj-read-more:hover {
+  padding-left: 7px;
+  color: #a06c32 !important;
+}
