@@ -1059,3 +1059,31 @@
     font-size: 27px !important;
   }
 }
+
+/* OWNER JOURNAL — GALLERY HEADING */
+
+#owner-journal .oj-gallery-heading {
+  text-align: center;
+  margin: 70px auto 25px;
+}
+
+#owner-journal .oj-gallery-heading span {
+  color: #c6a36a;
+  font: 10px 'JetBrains Mono', monospace;
+  letter-spacing: 4px;
+}
+
+#owner-journal .oj-gallery-heading h2 {
+  margin: 13px 0;
+  color: #ead8b8;
+  font: 42px 'Instrument Serif', serif;
+}
+
+#owner-journal .oj-gallery-heading h2 em {
+  color: #d6b779;
+}
+
+#owner-journal .oj-gallery-heading p {
+  color: #b9a587;
+  font: 13px 'Manrope', sans-serif;
+}
