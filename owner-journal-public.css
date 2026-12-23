@@ -1293,3 +1293,17 @@
     font-size: 25px;
   }
 }
+
+/* TIMELINE — READ LINK CONTRAST FIX */
+
+#ownerJournalTimeline .oj-timeline-card a,
+#ownerJournalTimeline .oj-timeline-card .oj-read-more {
+  color: #704923 !important;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #a98553;
+}
+
+#ownerJournalTimeline .oj-timeline-card a:hover {
+  color: #a06c32 !important;
+}
